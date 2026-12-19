@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterworded · Afterword Club</title>
+<meta name="claude:search" content="A coming-soon page for Afterworded, an independent bilingual journal of ideas, identity and culture. A dark, finely grained screen where words in English, French, Arabic and Amazigh slowly appear around the journal's name, joined by hairline threads like a constellation, then fade and give way to others.">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#131211;--ink:#efe9de;--soft:#c9c0b2;--mute:#9d9488;--wine:#b0545b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.6 "Cormorant Garamond",Georgia,serif;display:grid;place-items:center;text-align:center;padding:24px;-webkit-font-smoothing:antialiased;overflow:hidden;position:relative}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#drift{animation:drift 70s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-10px,-6px)}to{transform:translate(10px,6px)}}
+.wd{fill:var(--ink);opacity:0;transition:opacity 2.4s ease}
+.wd.on{opacity:var(--o,.5)}
+.wd.en{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300}
+.wd.fr{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300}
+.wd.ar{font-family:Amiri,"Geeza Pro","Noto Naskh Arabic",serif}
+.wd.tz{font-family:"Noto Sans Tifinagh",sans-serif;letter-spacing:.06em}
+.nd{fill:var(--wine);opacity:0;transition:opacity 2s ease .6s}
+.nd.on{opacity:.85}
+.th{fill:none;stroke:var(--ink);stroke-width:.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 3.2s cubic-bezier(.45,0,.2,1) .5s,opacity 2.4s ease}
+.th.on{stroke-dashoffset:0;opacity:.28}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:0;pointer-events:none;opacity:.07;mix-blend-mode:screen}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 40% 34% at 50% 50%,rgba(19,18,17,.96),rgba(19,18,17,.6) 62%,rgba(19,18,17,0) 100%),radial-gradient(ellipse 120% 90% at 50% 50%,rgba(19,18,17,0) 60%,rgba(0,0,0,.45) 100%)}
+</style>
+<svg id="sky" aria-hidden="true"><g id="drift"><g id="threads"></g><g id="words"></g></g></svg>
+<svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<div class="veil"></div>
+
+<style>
+main{position:relative;z-index:1;animation:rise 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+h1{font:400 clamp(48px,10vw,110px)/1 "Cormorant Garamond",Georgia,serif;margin:0 0 22px;letter-spacing:.01em}
+p{margin:0 0 8px;font-size:clamp(18px,2vw,22px)}
+.i{font-style:italic;color:var(--soft)}
+.s{font:400 13px/1.4 Inter,system-ui,sans-serif;letter-spacing:.06em;color:var(--mute);margin-top:34px}
+</style>
+<main>
+  <h1>Afterworded</h1>
+  <p>An independent journal of ideas, identity and culture.</p>
+  <p class="i">The stories we inherit. The worlds we create.</p>
+  <p class="s">Coming soon · Bientôt</p>
+</main>
+
+<script>
+{
+  /* Mostly English, with some French, Arabic and Amazigh (Tifinagh). Each says something of its own; none translates another. */
+  const WORDS=[
+    ["memory","en"],["racines","fr"],["حكاية","ar"],["belonging","en"],["ⴰⵣⵓⵍ","tz"],["heritage","en"],
+    ["entre deux rives","fr"],["وطن","ar"],["identity","en"],["ⵜⵉⵍⵍⵉ","tz"],["mother tongue","en"],["chez soi","fr"],
+    ["غربة","ar"],["the stories we inherit","en"],["home","en"],["diaspora","en"]];
+  /* Hand-placed spots around the title, as fractions of the screen. Wide screens and tall screens get their own. */
+  const WIDE=[[.13,.17],[.34,.1],[.66,.1],[.87,.17],[.08,.42],[.92,.4],[.1,.66],[.9,.64],[.16,.88],[.38,.92],[.62,.91],[.85,.87],[.26,.3],[.75,.29],[.24,.75],[.77,.74]];
+  const TALL=[[.22,.07],[.72,.09],[.48,.16],[.15,.2],[.84,.22],[.3,.27],[.7,.3],[.2,.72],[.78,.71],[.5,.78],[.16,.85],[.82,.86],[.36,.92],[.66,.94],[.5,.88],[.28,.8]];
+  const NS="http://www.w3.org/2000/svg",sky=document.getElementById("sky"),gW=document.getElementById("words"),gT=document.getElementById("threads");
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W=0,H=0,slots=[],live=[],wi=0,timer=null;
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  function layout(){W=innerWidth;H=innerHeight;sky.setAttribute("viewBox",`0 0 ${W} ${H}`);
+    slots=(W/H>1.05?WIDE:TALL).map(([x,y],i)=>({i,x:x*W,y:y*H,busy:false}));
+    gW.textContent="";gT.textContent="";live=[];}
+  /* a thread only joins nearby words and never crosses the title */
+  function clear(a,b){const len=Math.hypot(b.x-a.x,b.y-a.y);if(len>Math.hypot(W,H)*.34)return false;
+    const rx=Math.min(W*.36,330),ry=Math.min(H*.2,190);
+    for(let t=0;t<=1;t+=.1){const x=a.x+(b.x-a.x)*t-W/2,y=a.y+12+(b.y-a.y)*t-H/2;if((x*x)/(rx*rx)+(y*y)/(ry*ry)<1)return false;}return true;}
+  function thread(a,b){const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),bend=Math.min(60,len*.18)*(a.s.i%2?1:-1);
+    const cx=(a.x+b.x)/2-dy/len*bend,cy=(a.y+b.y)/2+dx/len*bend;
+    const p=el("path",{class:"th",d:`M${a.x} ${a.y+12}Q${cx} ${cy} ${b.x} ${b.y+12}`,pathLength:"1"});gT.appendChild(p);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add("on")));return p;}
+  function add(){
+    const free=slots.filter(s=>!s.busy);if(!free.length)return;
+    const score=f=>live.length?Math.min(...live.map(n=>Math.hypot(n.x-f.x,n.y-f.y)))*(0.85+Math.random()*.3):Math.random();
+    const s=free.reduce((b,f)=>score(f)>score(b)?f:b,free[0]);s.busy=true;
+    const [t,l]=WORDS[wi++%WORDS.length],small=W<600;
+    const size=(l==="ar"?30:l==="tz"?20:t.length>12?20:26)*(small?.78:1);
+    const g=el("g",{});
+    const tx=el("text",{class:`wd ${l}`,x:s.x,y:s.y,"text-anchor":"middle","font-size":size});tx.textContent=t;
+    if(l==="ar")tx.setAttribute("direction","rtl");
+    tx.style.setProperty("--o",l==="en"?.55:.5);
+    const d=el("circle",{class:"nd",cx:s.x,cy:s.y+12,r:1.8});
+    g.append(tx,d);gW.appendChild(g);
+    const node={x:s.x,y:s.y,s,g,lines:[]};
+    const near=live.slice().sort((a,b)=>Math.hypot(a.x-s.x,a.y-s.y)-Math.hypot(b.x-s.x,b.y-s.y)).slice(0,still?2:1);
+    near.filter(n=>clear(n,node)).forEach(n=>{const p=thread(n,node);node.lines.push(p);n.lines.push(p);});
+    live.push(node);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{tx.classList.add("on");d.classList.add("on");}));
+    if(!still&&live.length>(W<600?6:8))remove(live[0]);}
+  function remove(n){live=live.filter(x=>x!==n);
+    n.g.querySelectorAll(".on").forEach(e=>e.classList.remove("on"));n.lines.forEach(p=>p.classList.remove("on"));
+    setTimeout(()=>{n.g.remove();n.lines.forEach(p=>p.remove());n.s.busy=false;},2600);}
+  function start(){clearInterval(timer);layout();
+    if(still){for(let k=0;k<(W<600?6:9);k++)add();return;}
+    add();setTimeout(add,900);setTimeout(add,1800);timer=setInterval(add,2600);}
+  let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(start,300);});
+  start();
+}
+</script>
+</body>
+</html>
