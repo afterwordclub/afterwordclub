@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://afterwordclub.net/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="read-001.webp"><link rel="preload" as="image" href="read-002.webp"><link rel="preload" as="image" href="read-003.webp"><link rel="preload" as="image" href="read-004.webp"><link rel="preload" as="image" href="read-005.webp"><link rel="preload" as="image" href="screen-001.webp"><link rel="preload" as="image" href="screen-002.webp"><link rel="preload" as="image" href="screen-003.webp">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -557,7 +558,7 @@ const screens=[
  {no:"003",by:"Michel Gondry",ti:"Eternal Sunshine of the Spotless Mind",img:"screen-003.webp",review:null,mark:null,status:"Now showing",date:"26 December"}];
 
 /* Ratings database (Firebase Firestore, free plan). hostUid: the host's Google sign-in ID (from afterwordclub.net/#host). */
-const DB={projectId:"afterword-club",apiKey:"AIzaSyCZ9SvI3hS-OOJZCCTznmlZlLZHYUOEx5I",authDomain:"afterword-club.firebaseapp.com",hostUid:""};
+const DB={projectId:"afterword-club",apiKey:"AIzaSyCZ9SvI3hS-OOJZCCTznmlZlLZHYUOEx5I",authDomain:"afterword-club.firebaseapp.com",hostUid:"3YPiLJPOrQSaiMCazqsVcsDOQuZ2"};
 const HOST="Shaïma’s mark";
 /* ============================================ */
 
@@ -566,7 +567,7 @@ const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1);
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.95 6.5.7-4.86 4.4 1.36 6.42L12 17.03l-5.75 3.24 1.36-6.42-4.86-4.4 6.5-.7z"/></svg>';
 const stars=(v,c="")=>`<span class="stars ${c}" role="img" aria-label="${fmt(v)} out of 5 stars"><span class="s0">${STAR.repeat(5)}</span><span class="s1" style="--v:${v/5*100}%">${STAR.repeat(5)}</span></span>`;
 
-const plate=w=>w.img?`<div class="plate pic">${w.status?`<span class="now">${esc(w.status)}</span>`:""}<img src="${w.img}" alt="${esc(w.ti)} cover" loading="lazy"></div>`:`<div class="plate">${esc(w.ti)}</div>`;
+const plate=w=>w.img?`<div class="plate pic">${w.status?`<span class="now">${esc(w.status)}</span>`:""}<img src="${w.img}" alt="${esc(w.ti)} cover" width="640" height="960" decoding="async" fetchpriority="high"></div>`:`<div class="plate">${esc(w.ti)}</div>`;
 const card=(k,w,i)=>`<a class="work" style="--i:${i}" href="#${k.toLowerCase()}-${w.no}"><div class="${k==="Read"?"ledge":"hang"}">${plate(w)}</div><div class="cap"><div class="no">${k} #${w.no}</div><div class="nm"><span>${esc(w.by)}</span><i>${esc(w.ti)}</i></div></div></a>`;
 document.getElementById("readsG").innerHTML=reads.map((w,i)=>card("Read",w,i)).join("");
 document.getElementById("screensG").innerHTML=screens.map((w,i)=>card("Screen",w,i+2)).join("");
@@ -651,7 +652,7 @@ function saidHTML(d){
     const ls=d.likes.filter(l=>l.mark===m.id),n=ls.length,on=!!me&&ls.some(l=>l.uid===me.uid);
     return `<li style="--i:${i}" data-m="${esc(m.id)}"><div class="who"><b>${who(m.name,m.uid)}</b>${stars(m.stars,"sm")}<time>${esc(day(m.at))}</time></div><p>${esc(m.text)}</p>
     <div class="acts"><button class="like${on?" on":""}" type="button" aria-pressed="${on}" aria-label="Like ${esc(m.name)}’s words">${HEART}<span>${n||""}</span></button><button class="rep" type="button">Reply${reps.length?` · ${reps.length}`:""}</button>${isHost?`<button class="rm" type="button" data-c="marks" data-id="${esc(m.id)}">Remove</button>`:""}</div>
-    ${reps.length?`<ol class="reps">${reps.map(r=>`<li${r.host?` class="byhost"`:""}><div class="who">${r.host?`<b class="hostname"><i class="dot"></i>Host</b>`:`<b>${who(r.name,r.uid)}</b>`}<time>${esc(day(r.at))}</time></div><p>${esc(r.text)}</p>${me&&(isHost||r.uid===me.uid)?`<div class="acts"><button class="rm" type="button" data-c="replies" data-id="${esc(r.id)}">Remove</button></div>`:""}</li>`).join("")}</ol>`:""}</li>`;}).join("")}</ol>${quiet?`<p class="quiet">And ${quiet} more mark${quiet>1?"s":""} left without words.</p>`:""}`;}
+    ${reps.length?`<ol class="reps">${reps.map(r=>`<li${r.host?` class="byhost"`:""}><div class="who">${r.host?`<b class="hostname"><i class="dot"></i><a class="wname" href="#reader-${DB.hostUid}">Host</a></b>`:`<b>${who(r.name,r.uid)}</b>`}<time>${esc(day(r.at))}</time></div><p>${esc(r.text)}</p>${me&&(isHost||r.uid===me.uid)?`<div class="acts"><button class="rm" type="button" data-c="replies" data-id="${esc(r.id)}">Remove</button></div>`:""}</li>`).join("")}</ol>`:""}</li>`;}).join("")}</ol>${quiet?`<p class="quiet">And ${quiet} more mark${quiet>1?"s":""} left without words.</p>`:""}`;}
 
 let cur={id:null,data:null};
 async function loadMarks(id,keepLeave){
@@ -911,6 +912,10 @@ async function showReader(uid){
     if(location.hash.slice(1)!=="reader-"+uid)return;
     const own=!!me&&me.uid===uid,name=p?.name||marks[0]?.name||"A reader",following=!!me&&fol.some(f=>f.from===me.uid);
     document.title=name+"’s shelf · Afterword Club";
+    const founder=!!DB.hostUid&&uid===DB.hostUid;
+    if(founder){const seen=new Set(marks.map(m=>m.work));
+      [...reads.map(w=>["read",w]),...screens.map(w=>["screen",w])].forEach(([k,w],i)=>{const id=k+"-"+w.no;if(w.mark&&!seen.has(id))marks.push({work:id,stars:w.mark,at:"2026-09-"+String(1+Number(w.no)).padStart(2,"0")+"T12:00:00Z"});
+        else if(w.mark){const m=marks.find(m=>m.work===id);m.stars=w.mark;}});}
     const all=[...marks.map(m=>{const [k,no]=m.work.split("-"),w=(k==="read"?reads:screens).find(x=>x.no===no);return w&&{kind:k==="read"?"book":"film",href:"#"+m.work,title:w.ti,by:w.by,cover:w.img,stars:m.stars,club:(k==="read"?"Read":"Screen")+" #"+no,at:m.at};}).filter(Boolean),
       ...items.map(s=>({kind:s.kind,href:"#shelf-"+s.id,title:s.title,by:s.by,cover:s.cover,stars:s.stars,club:"",at:s.at}))].sort((a,b)=>a.at<b.at?1:-1);
     const tile=(x,j,film)=>`<a class="work" style="--i:${j}" href="${esc(x.href)}"><div class="${film?"hang":"ledge"}">${coverOf(x.cover,x.title,x.by,film)}</div><div class="cap">${x.club?`<div class="no cl">${esc(x.club)}</div>`:""}${x.stars?`<div class="no">${stars(x.stars,"sm")}</div>`:""}<div class="t"><i>${esc(x.title)}</i></div><div class="b">${esc(x.by)}</div></div></a>`;
@@ -922,7 +927,7 @@ async function showReader(uid){
           :`<div class="pshelf">${list.length?`<div class="mini">${list.map((x,j)=>tile(x,j,false)).join("")}</div>`:`<div class="mini"><div class="catcell"><div class="ledge"><div class="catspot"></div></div></div></div><p class="quiet" style="margin:14px 0 0">No books here yet. He’s keeping the shelf warm.</p>`}</div>`}</section>`;};
     const n=k=>all.filter(x=>x.kind===k).length;
     B.innerHTML=`<div class="label">Library card</div><h1>${esc(name)}</h1>
-      <p class="meta">${p?.since?`Member since ${esc(p.since)}`:""}</p>
+      <p class="meta">${founder?"Founder of the club · September 2026":p?.since?`Member since ${esc(p.since)}`:""}</p>
       <div class="counts"><span><b>${n("book")}</b> read${n("book")===1?"":"s"}</span><span><b>${n("film")}</b> screen${n("film")===1?"":"s"}</span><button type="button" data-people="following"><b>${fing.length}</b> following</button><button type="button" data-people="followers"><b>${fol.length}</b> follower${fol.length===1?"":"s"}</button></div>
       <div class="pacts">${own?`<button class="linkbtn" type="button" data-rename>Change my name</button><button class="linkbtn" type="button" data-signout>Sign out</button>`
         :`<button class="btn sm${following?" ghost":""}" type="button" data-follow aria-pressed="${following}">${following?"Following":"Follow"}</button>`}</div>
@@ -1002,7 +1007,7 @@ function show(){
   body.innerHTML=`<div class="side">${plate(w)}</div><div>
    <div class="label">${K} #${w.no}</div><h1>${esc(w.ti)}</h1><p class="by">${esc(w.by)}</p>
    <div class="review"><h2>The review</h2>${review?review.map(p=>`<p>${esc(p).replace(/\*([^*]+)\*/g,"<i>$1</i>")}</p>`).join(""):`<p class="wait">The review is on its way.</p>`}
-    ${mark?`<div class="mine"><span class="nmk">${esc(HOST)}</span>${stars(mark,"big")}<span class="num">${fmt(mark)} / 5</span></div>`:""}</div>
+    ${mark?`<div class="mine"><span class="nmk">${DB.hostUid?`<a class="wname" href="#reader-${DB.hostUid}">Shaïma</a>’s mark`:esc(HOST)}</span>${stars(mark,"big")}<span class="num">${fmt(mark)} / 5</span></div>`:""}</div>
    <section class="club"${LIVE?"":" hidden"}><h2>The club’s mark</h2><div id="clubSum"><p class="quiet">Gathering the marks…</p></div>
     <div class="leave" id="leave"></div>
     <div class="said" id="said"></div></section></div>`;
