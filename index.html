@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Afterword Club</title>
-<meta name="claude:search" content="The website of Afterword Club, a literary and film club. A soft off-white editorial site with two shelves of book and film covers; each cover opens a page with a review, the founder's star mark and a place where readers leave their own star rating and comment, like a small Letterboxd or Goodreads; readers can like and reply to each other’s words. Book covers sit on drawn shelves; film posters hang on the wall. Also holds the blind date with a book series, whose wrapped parcel unties and unfolds to reveal a photo, an about page, an atelier with the Afterword Post, a monthly mail club with a drawn black cat trotting in with a wax-sealed letter that visitors can pat, its price and a waitlist, and a contact form.">
+<meta name="claude:search" content="The website of Afterword Club, a literary and film club. A soft off-white editorial site with two shelves of book and film covers; each cover opens a page with a review, the founder's star mark and a place where readers leave their own star rating and comment, like a small Letterboxd or Goodreads; members sign in with Google to leave one mark per title, like and reply, and each has a public shelf of their marks; after leaving a mark, a drawn black cat reads a book (books) or eats popcorn (films). Book covers sit on drawn shelves; film posters hang on the wall. Also holds the blind date with a book series, whose wrapped parcel unties and unfolds to reveal a photo, an about page, an atelier with the Afterword Post, a monthly mail club with a drawn black cat trotting in with a wax-sealed letter that visitors can pat, its price and a waitlist, and a contact form.">
 <meta name="description" content="Afterword Club, a literary club by Shaïma Kerkour. Books, films and the conversations that come after. Dubai, Algiers, Paris and beyond.">
 <meta property="og:title" content="Afterword Club">
 <meta property="og:description" content="A literary club for stories on the page and on the screen.">
@@ -27,8 +27,9 @@ a{color:inherit}img{max-width:100%}
 .wrap{max-width:1240px;margin:0 auto}
 .label{font:500 13px/1.4 Inter,system-ui,sans-serif;letter-spacing:.03em;color:var(--soft)}
 h2{font:400 clamp(34px,5vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;margin:6px 0 18px}
-.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin:0 0 clamp(28px,4vw,48px)}
-.sh h2{font:400 clamp(32px,4.4vw,48px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin:0 0 clamp(26px,3.5vw,40px)}
+.sh h2{font:400 14px/1.4 Inter,system-ui,sans-serif;color:var(--ink);margin:0;letter-spacing:0}
+@media(max-width:560px){.sh h2{font-size:13px}}
 .sh h2 i{color:var(--wine)}
 .sh .label a{text-decoration:none;color:var(--ink)}.sh .label a:hover{color:var(--wine)}
 #screens{padding-top:0}#screens .wrap{border-top:1px solid var(--line);padding-top:clamp(48px,8vw,110px)}
@@ -55,17 +56,26 @@ h2{font:400 clamp(34px,5vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;margin:
 .menu a::after{content:"";position:absolute;left:0;right:0;bottom:11px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .menu a:hover,.menu a.on{color:var(--ink)}
 .menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
-.bag{position:absolute;top:clamp(20px,3.5vw,34px);right:max(5vw,18px);background:none;border:0;padding:10px;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:6px;font:500 13px Inter,system-ui,sans-serif;min-height:44px}
+.tools{position:absolute;top:clamp(20px,3.5vw,34px);right:max(5vw,18px);display:flex;align-items:center;gap:2px}
+.cardbtn{background:none;border:0;padding:10px;cursor:pointer;color:var(--ink);min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;position:relative}
+.cardbtn svg{width:26px;height:26px}
+.cardbtn .cdot{position:absolute;top:9px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--wine)}
+.bag{background:none;border:0;padding:10px;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:6px;font:500 13px Inter,system-ui,sans-serif;min-height:44px}
 .bag svg{width:26px;height:26px;overflow:visible}
 .bag .bk{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
 .bag:hover .bk,.bag[aria-expanded=true] .bk{transform:translate(-.6px,-2.4px) rotate(-4deg)}
 .panel{position:absolute;right:max(5vw,18px);top:78px;width:min(300px,88vw);background:var(--bg);border:1px solid var(--ink);padding:22px;text-align:left;z-index:9;box-shadow:0 20px 40px -25px rgba(0,0,0,.4);animation:enter .3s both}
 .panel p{margin:4px 0 14px}
-@media(max-width:560px){.menu{column-gap:16px}.menu a{font-size:13px;line-height:42px}.top .logo img{width:min(250px,52vw)}.bag{top:10px;right:6px}.panel{top:62px}}
+.panel .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.panel input{margin-bottom:14px}
+.linkbtn{background:none;border:0;padding:0;min-height:44px;font:500 13px/1 Inter,system-ui,sans-serif;color:var(--soft);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.linkbtn:hover{color:var(--ink)}
+@media(max-width:560px){.cardbtn{padding:10px 4px;min-width:36px}.cardbtn svg,.bag svg{width:23px;height:23px}.menu{column-gap:22px;padding:0 max(8vw,20px)}.menu a{font-size:13px;line-height:42px}.top .logo img{width:min(250px,46vw)}.tools{top:10px;right:4px}.bag{padding:10px 6px}.panel{top:62px}}
 </style>
 <header class="top" id="top">
   <a class="logo" href="#reads" aria-label="Afterword Club, home"><img alt="Afterword Club" src="logo.webp"></a>
-  <button class="bag" id="bagBtn" aria-label="At the counter" aria-expanded="false" aria-controls="bagPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"><rect x="6" y="5.2" width="3.6" height="7.5" fill="var(--bg)"/><path d="M6 7.4h3.6" stroke="var(--wine)"/><g class="bk"><path d="M10.6 12.4 11.5 4.2l3.5.4-.9 7.8" fill="var(--bg)"/><path d="M11.3 6.2l3.5.4" stroke="var(--wine)"/></g><path d="M16 11.5c0-3.6 3.4-3.6 3.4 0"/><path d="M4 11.5h16l-1.3 9.6H5.3z" fill="var(--bg)"/></svg><span id="bagN">0</span></button>
+  <div class="tools"><button class="cardbtn" id="cardBtn" aria-label="Your library card" aria-expanded="false" aria-controls="cardPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12.5" rx="1" fill="var(--bg)"/><path d="M6.5 10h7M6.5 12.8h5M6.5 15.5h6" stroke-width=".9"/><circle cx="16.6" cy="13.3" r="2.1" stroke="var(--wine)"/></svg><i class="cdot" hidden></i></button><button class="bag" id="bagBtn" aria-label="At the counter" aria-expanded="false" aria-controls="bagPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"><rect x="6" y="5.2" width="3.6" height="7.5" fill="var(--bg)"/><path d="M6 7.4h3.6" stroke="var(--wine)"/><g class="bk"><path d="M10.6 12.4 11.5 4.2l3.5.4-.9 7.8" fill="var(--bg)"/><path d="M11.3 6.2l3.5.4" stroke="var(--wine)"/></g><path d="M16 11.5c0-3.6 3.4-3.6 3.4 0"/><path d="M4 11.5h16l-1.3 9.6H5.3z" fill="var(--bg)"/></svg><span id="bagN">0</span></button></div>
+  <div class="panel" id="cardPanel" hidden></div>
   <div class="panel" id="bagPanel" hidden><div class="label">At the counter</div><p>Nothing on the counter yet. The atelier opens soon.</p><a class="btn ghost" href="#atelier" id="bagShop">Visit the atelier</a></div>
   <nav class="menu" aria-label="Main">
     <a href="#reads">Reads</a><a href="#screens">Screens</a><a href="#rendez-vous">Rendez-vous</a><a href="#about">About</a><a href="#atelier">Atelier</a><a href="afterworded" target="_blank" rel="noopener">Afterworded ↗</a>
@@ -299,6 +309,20 @@ input,textarea{width:100%;font:16px/1.4 Inter,system-ui,sans-serif;color:var(--i
 textarea{min-height:130px;resize:vertical;border:1px solid var(--ink);padding:12px}
 @media(max-width:760px){.contact{grid-template-columns:1fr}#cform{grid-template-columns:1fr}}
 </style>
+<style>
+.shelfp{max-width:900px;margin:0 auto}
+.shelfp h1{font:400 clamp(36px,5vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;margin:8px 0 6px}
+.shelfp .meta{font:400 13px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 18px}
+.entries{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--ink)}
+.entries li{border-bottom:1px solid var(--line)}
+.entries a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:18px 0;text-decoration:none;align-items:start}
+.entries img{width:64px;aspect-ratio:2/3;object-fit:cover;display:block;box-shadow:0 10px 18px -12px rgba(40,30,20,.5)}
+.entries b{display:block;font:500 21px/1.2 "Cormorant Garamond",Georgia,serif;margin:2px 0 6px}
+.entries p{margin:8px 0 0;font-size:18px;line-height:1.5}
+.entries a:hover b{color:var(--wine)}
+</style>
+<section class="band sub" id="reader" hidden><div class="shelfp" id="readerBody"></div></section>
+
 <section class="band sub" id="host" hidden><div class="about">
   <div class="label">Host</div><h2>Sign in as host</h2>
   <p id="hostMsg">Sign in with the club’s Google account.</p>
@@ -383,6 +407,7 @@ textarea{min-height:130px;resize:vertical;border:1px solid var(--ink);padding:12
 .acts button{background:none;border:0;padding:0;min-height:36px;display:inline-flex;align-items:center;gap:6px;font:500 13px/1 Inter,system-ui,sans-serif;color:var(--soft);cursor:pointer}
 .acts button:hover{color:var(--ink)}
 .acts .rm{color:var(--wine);margin-left:auto}
+.wname{text-decoration:none;color:inherit}.wname:hover{color:var(--wine)}
 .like svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
 .like.on{color:var(--wine)}.like.on svg{fill:var(--wine);stroke:var(--wine)}
 .like.pop svg{animation:lpop .45s cubic-bezier(.3,1.8,.5,1)}@keyframes lpop{50%{transform:scale(1.35)}}
@@ -393,6 +418,25 @@ textarea{min-height:130px;resize:vertical;border:1px solid var(--ink);padding:12
 .said .reps .who b{font-size:17px}.said .reps p{font-size:17px;margin-top:4px}
 .rform{display:grid;gap:12px;margin-top:12px;max-width:52ch;animation:enter .35s both}
 .rform textarea{min-height:72px}
+.mk{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;animation:enter .5s both}
+.mk-art{width:100%;height:auto;overflow:visible}
+.mk .done{margin:0}
+.mk .sub{font:400 13px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin:6px 0 0}
+@media(max-width:420px){.mk{grid-template-columns:110px minmax(0,1fr)}}
+.mk-art .tail{transform-box:view-box;transform-origin:118px 226px;animation:sway2 4s ease-in-out infinite alternate}
+@keyframes sway2{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.reader .page{transform-box:view-box;transform-origin:268px 0;animation:turn 7s cubic-bezier(.5,0,.3,1) .6s infinite}
+@keyframes turn{0%,62%{transform:scaleX(1);opacity:1}80%{transform:scaleX(-1);opacity:1}81%,100%{transform:scaleX(-1);opacity:0}}
+.reader .head{transform-box:view-box;transform-origin:200px 150px;animation:nod 7s ease-in-out infinite}
+@keyframes nod{0%,55%,100%{transform:none}70%{transform:rotate(-4deg)}}
+.cinema .kern circle,.cinema .popk{fill:#fdf6e3;stroke:#151413;stroke-width:1}
+.cinema .popk{transform-box:fill-box;transform-origin:50% 50%;animation:pop 2.4s cubic-bezier(.3,.8,.4,1) infinite}
+.cinema .popk.p2{animation-delay:1.2s}
+@keyframes pop{0%,55%{transform:translate(0,0);opacity:0}60%{opacity:1}75%{transform:translate(-8px,-34px) rotate(90deg)}100%{transform:translate(-14px,2px) rotate(200deg);opacity:0}}
+.cinema .paw{transform-box:view-box;transform-origin:200px 224px;animation:dip 2.4s ease-in-out infinite}
+@keyframes dip{0%,40%,100%{transform:none}55%{transform:rotate(-14deg)}70%{transform:rotate(6deg)}}
+.cinema .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink2 5s 2s infinite}
+@keyframes blink2{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
 .quiet,.said .quiet{font:400 13px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin:14px 0 0}
 </style>
 <article class="detail" id="detail" hidden><div class="wrap">
@@ -437,27 +481,10 @@ const screens=[
   review:["Every once in a while, a film comes along that reminds you why you fell in love with cinema in the first place. *The Fall* is that film for me.", "Its premise is simple. In a Los Angeles hospital in the 1910s, Roy, an injured stuntman, begins telling Alexandria, a little girl recovering from a broken arm, an elaborate tale of bandits and heroes. But the story soon takes on a life of its own, shaped as much by the listener as by the teller. Alexandria misunderstands Roy’s words, so she pictures the story in her own way, and that is the version we see on screen. It is one of the loveliest ideas about storytelling I have ever seen in a film.", "I was in awe of its visual language. The cinematography, costumes, colours and landscapes are breathtaking, and I truly felt that any frame could be lifted out and hung in a gallery. Tarsem shot it across 24 countries, using real places to build a fantasy world that looks impossible. It is the kind of ambition that makes you wonder how anyone could imagine something so beautiful, let alone bring it to the screen.", "Then there are the performances. Lee Pace is wonderful (and, I’ll admit, an instant crush), but Catinca Untaru is an absolute delight. Throughout the hospital scenes, she believed Pace was truly paralysed, and so did most of the crew. Knowing that makes their scenes all the more touching. So much of what passes between them feels unscripted, and her innocence gives the film a sincerity I can’t imagine anyone recreating.", "Beneath all that colour, something much heavier is at work. Roy is a man in despair, and the story he tells becomes a way of carrying it. The film is funny, heartbreaking and, at times, utterly devastating. We cried so much at our screening, and I don’t think any of us expected to be so moved.", "It amazes me that this film went so long without the love it deserves. A recent restoration finally brought it to MUBI, which is how we were able to screen it at all. It is one of the most beautiful experiences I have had in a cinema, and sharing it with our members was a joy. Watching everyone leave as enchanted as I was, and grateful to have found it, made the evening even more special.", "Some films entertain you; others impress you. And then there are films like *The Fall*, which make you feel like a child discovering the magic of storytelling for the very first time. If you haven’t seen it yet, do yourself a favour."]},
  {no:"003",by:"Michel Gondry",ti:"Eternal Sunshine of the Spotless Mind",img:"screen-003.webp",review:null,mark:null,status:"Now showing",date:"26 December"}];
 
-/* Ratings database (Firebase Firestore, free plan). Paste the two values from Firebase here.
-   While they are empty, the site runs in preview mode: sample marks, nothing is saved for real. */
+/* Ratings database (Firebase Firestore, free plan). hostUid: the host's Google sign-in ID (from afterwordclub.net/#host). */
 const DB={projectId:"afterword-club",apiKey:"AIzaSyCZ9SvI3hS-OOJZCCTznmlZlLZHYUOEx5I",authDomain:"afterword-club.firebaseapp.com",hostUid:""};
 const HOST="Shaïma’s mark";
 /* ============================================ */
-
-/* On the live site with no database yet, the ratings section stays hidden instead of showing samples. */
-const OFF=!DB.projectId&&/afterwordclub\.net$|netlify\.app$/.test(location.hostname);
-const DEMO=!DB.projectId&&!OFF;
-const SAMPLE={
- "read-001":{list:[
-  ["Lina",4.5,"I didn’t expect a book about grief to feel this warm. I’ll be thinking about that kitchen for a long time.","2026-11-28"],
-  ["Inès",4,"","2026-11-27"],
-  ["Mehdi",3.5,"Beautiful, but the second story stayed with me more than the first.","2026-11-25"],
-  ["Sara K.",5,"Short enough to read in one sitting, and I did.","2026-11-24"],
-  ["Omar",3,"","2026-11-22"],["Noor",4.5,"","2026-11-21"],["Rania",4,"","2026-11-20"]],
-  replies:[[2,"Inès","Same! The second story is the one I keep thinking about.","2026-11-26"],[0,"Sara K.","That kitchen at night… yes.","2026-11-29"],[0,"Host","Warm is exactly the word.","2026-11-30",true]],likes:{0:6,2:3,3:2}},
- "screen-002":{list:[
-  ["Yasmine",5,"Every frame looks like a painting. I want to see it again on the biggest screen possible.","2026-11-30"],
-  ["Karim",4.5,"","2026-11-29"],
-  ["Nour",4,"The story they tell each other broke my heart a little.","2026-11-29"]],likes:{0:4}}};
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1);
@@ -472,63 +499,69 @@ const nowLine=(list,k,verb,word)=>{const n=list.find(w=>w.status);return n?`${ve
 document.getElementById("readsN").innerHTML=nowLine(reads,"read","Now reading","books");
 document.getElementById("screensN").innerHTML=nowLine(screens,"screen","Now showing","films");
 
-/* ---------- marks, replies and likes ---------- */
-const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
-const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const local={
-  async load(id){const mine=rd("aw-demo2-"+id)||{marks:[],replies:[],likes:[]},S=SAMPLE[id]||{};
-    const marks=mine.marks.concat((S.list||[]).map(([name,stars,text,at],i)=>({id:id+"-s"+i,name,stars,text,at})));
-    const replies=mine.replies.concat((S.replies||[]).map(([i,name,text,at,host])=>({parent:id+"-s"+i,name,text,at,host:!!host})));
-    const likes=[...mine.likes];Object.entries(S.likes||{}).forEach(([i,n])=>{for(let k=0;k<n;k++)likes.push(id+"-s"+i)});
-    return {marks,replies,likes};},
-  async add(coll,id,f){const mine=rd("aw-demo2-"+id)||{marks:[],replies:[],likes:[]},at=new Date().toISOString();
-    if(coll==="marks")mine.marks.unshift({id:id+"-m"+Date.now(),...f,at});
-    if(coll==="replies")mine.replies.push({...f,at});
-    if(coll==="likes")mine.likes.push(f.mark);
-    wr("aw-demo2-"+id,mine);}};
+/* ---------- members, marks, replies and likes (Firebase) ---------- */
+const LIVE=!!DB.projectId;
 const base=`https://firestore.googleapis.com/v1/projects/${DB.projectId}/databases/(default)/documents`;
 const val=v=>typeof v==="number"?{doubleValue:v}:typeof v==="boolean"?{booleanValue:v}:{stringValue:String(v)};
-const fire={
-  async q(coll,id){
-    const r=await fetch(`${base}:runQuery?key=${DB.apiKey}`,{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({structuredQuery:{from:[{collectionId:coll}],where:{fieldFilter:{field:{fieldPath:"work"},op:"EQUAL",value:{stringValue:id}}}}})});
-    if(!r.ok)throw new Error(r.status);
-    return (await r.json()).filter(x=>x.document).map(({document:d})=>{const f=d.fields||{},o={id:d.name.split("/").pop(),at:d.createTime};
-      for(const k in f)o[k]=f[k].stringValue??f[k].booleanValue??Number(f[k].doubleValue??f[k].integerValue);return o;});},
-  async load(id){const [marks,replies,likes]=await Promise.all([this.q("marks",id),this.q("replies",id),this.q("likes",id).catch(()=>[])]);
-    return {marks,replies,likes:likes.map(l=>l.mark)};},
-  async add(coll,id,f){const fields={work:{stringValue:id}};for(const k in f)fields[k]=val(f[k]);
-    const h={"Content-Type":"application/json"};if(f.host&&hostUser)h.Authorization="Bearer "+await hostUser.getIdToken();
-    const r=await fetch(`${base}/${coll}?key=${DB.apiKey}`,{method:"POST",headers:h,body:JSON.stringify({fields})});
-    if(!r.ok)throw new Error(r.status);},
-  async del(coll,docId){if(!hostUser)throw new Error("host");
-    const r=await fetch(`${base}/${coll}/${encodeURIComponent(docId)}?key=${DB.apiKey}`,{method:"DELETE",headers:{Authorization:"Bearer "+await hostUser.getIdToken()}});
-    if(!r.ok)throw new Error(r.status);}};
-local.del=async()=>{};
-const store=DEMO?local:fire;
-/* contact messages and waitlist emails go straight into Firebase (read them in Firestore) */
-async function send(coll,f){if(DEMO)return;const fields={};for(const k in f)fields[k]={stringValue:f[k]};
-  const r=await fetch(`${base}/${coll}?key=${DB.apiKey}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields})});
-  if(!r.ok)throw new Error(r.status);}
-const done=id=>{try{return localStorage.getItem("aw-marked-"+id)}catch(e){return null}};
-const setDone=id=>{try{localStorage.setItem("aw-marked-"+id,"1")}catch(e){}};
-const liked=m=>{try{return localStorage.getItem("aw-liked-"+m)}catch(e){return null}};
-const day=s=>{const d=new Date(s.length===10?s+"T12:00:00":s);return isNaN(d)?"":d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
-const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.5 15 3.5 9.2C3.5 6.3 5.7 4.3 8.2 4.3c1.6 0 3 .9 3.8 2.2.8-1.3 2.2-2.2 3.8-2.2 2.5 0 4.7 2 4.7 4.9 0 5.8-8.5 11.1-8.5 11.1z"/></svg>';
-
-/* ---------- host sign-in (Google, through Firebase) ---------- */
-let isHost=false,hostUser=null;
+let me=null,meName="",meSince="",isHost=false,authStarted=false;
 function fbAuth(){return new Promise((res,rej)=>{if(window.firebase?.auth)return res(firebase.auth());
   const load=src=>new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=no;document.head.appendChild(t);});
   load("https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js").then(()=>load("https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"))
    .then(()=>{firebase.initializeApp({apiKey:DB.apiKey,authDomain:DB.authDomain,projectId:DB.projectId});res(firebase.auth());}).catch(rej);});}
+async function api(path,opt={}){const h={"Content-Type":"application/json"};if(me)h.Authorization="Bearer "+await me.getIdToken();
+  const r=await fetch(`${base}${path}${path.includes("?")?"&":"?"}key=${DB.apiKey}`,{...opt,headers:h});
+  if(!r.ok)throw new Error(r.status);const t=await r.text();return t?JSON.parse(t):null;}
+const parse=d=>{const f=d.fields||{},o={id:d.name.split("/").pop(),at:d.createTime};for(const k in f)o[k]=f[k].stringValue??f[k].booleanValue??Number(f[k].doubleValue??f[k].integerValue);return o;};
+async function query(coll,field,value){const r=await api(":runQuery",{method:"POST",body:JSON.stringify({structuredQuery:{from:[{collectionId:coll}],where:{fieldFilter:{field:{fieldPath:field},op:"EQUAL",value:{stringValue:value}}}}})});
+  return (r||[]).filter(x=>x.document).map(x=>parse(x.document));}
+const body_=o=>{const f={};for(const k in o)f[k]=val(o[k]);return JSON.stringify({fields:f});};
+const put=(coll,docId,o)=>api(`/${coll}/${encodeURIComponent(docId)}`,{method:"PATCH",body:body_(o)});
+const add=(coll,o)=>api(`/${coll}`,{method:"POST",body:body_(o)});
+const del=(coll,docId)=>api(`/${coll}/${encodeURIComponent(docId)}`,{method:"DELETE"});
+async function getDoc(coll,docId){try{return parse(await api(`/${coll}/${encodeURIComponent(docId)}`));}catch(e){return null;}}
+/* contact messages and waitlist emails go straight into Firebase (read them in Firestore) */
+async function send(coll,f){const fields={};for(const k in f)fields[k]={stringValue:f[k]};
+  const r=await fetch(`${base}/${coll}?key=${DB.apiKey}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields})});
+  if(!r.ok)throw new Error(r.status);}
+const day=s=>{const d=new Date(s.length===10?s+"T12:00:00":s);return isNaN(d)?"":d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.5 15 3.5 9.2C3.5 6.3 5.7 4.3 8.2 4.3c1.6 0 3 .9 3.8 2.2.8-1.3 2.2-2.2 3.8-2.2 2.5 0 4.7 2 4.7 4.9 0 5.8-8.5 11.1-8.5 11.1z"/></svg>';
+const who=(name,uid)=>uid?`<a class="wname" href="#reader-${esc(uid)}">${esc(name)}</a>`:esc(name);
+
+function startAuth(){if(!LIVE||authStarted)return Promise.resolve();authStarted=true;
+  return fbAuth().then(a=>new Promise(res=>{let first=true;a.onAuthStateChanged(async u=>{await onUser(u);if(first){first=false;res();}});})).catch(()=>{});}
+async function onUser(u){me=u;isHost=!!u&&!!DB.hostUid&&u.uid===DB.hostUid;
+  try{u?localStorage.setItem("aw-member","1"):localStorage.removeItem("aw-member")}catch(e){}
+  meName="";meSince="";
+  if(u){const p=await getDoc("profiles",u.uid);if(p){meName=p.name;meSince=p.since;}}
+  paintCard();paintHost();rerender();}
+function signIn(){return startAuth().then(()=>fbAuth()).then(a=>a.signInWithPopup(new firebase.auth.GoogleAuthProvider())).catch(()=>{});}
+function signOut(){return fbAuth().then(a=>a.signOut());}
+const monthYear=()=>new Date().toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+async function saveName(n){n=n.trim().slice(0,40);if(!n||!me)return;
+  const first=!meName;await put("profiles",me.uid,{name:n,since:meSince||monthYear()});
+  if(!first&&n!==meName){const mine=await query("marks","uid",me.uid);await Promise.all(mine.map(m=>put("marks",m.id,{work:m.work,stars:m.stars,name:n,text:m.text||"",uid:me.uid})));}
+  meName=n;if(!meSince)meSince=monthYear();paintCard();rerender();}
+
+/* the library card in the corner */
+const cb=document.getElementById("cardBtn"),cp=document.getElementById("cardPanel");
+function paintCard(){cb.querySelector(".cdot").hidden=!me;
+  if(!LIVE){cp.innerHTML=`<div class="label">Your library card</div><p>Member cards open soon.</p>`;return;}
+  if(!me)cp.innerHTML=`<div class="label">Your library card</div><p>Sign in to leave your marks, and keep them all on your own shelf.</p><button class="btn" type="button" data-signin>Continue with Google</button>`;
+  else if(!meName)cp.innerHTML=`<div class="label">Your library card</div><p>What should we call you on the shelves?</p><form id="nameForm" novalidate><label for="nmIn">Your name or a nickname</label><input id="nmIn" maxlength="40" autocomplete="nickname" value="${esc((me.displayName||"").split(" ")[0])}"><div class="row"><button class="btn" type="submit">Save</button><button class="linkbtn" type="button" data-signout>Sign out</button></div></form>`;
+  else cp.innerHTML=`<div class="label">Your library card</div><p>Signed in as <b>${esc(meName)}</b>.</p><div class="row"><a class="btn ghost" href="#reader-${esc(me.uid)}" data-close>Your shelf</a><button class="linkbtn" type="button" data-signout>Sign out</button></div>`;}
+const openCard=()=>{cp.hidden=false;cb.setAttribute("aria-expanded","true");bp.hidden=true;};
+cb.addEventListener("click",()=>{if(cp.hidden){startAuth();openCard();}else{cp.hidden=true;cb.setAttribute("aria-expanded","false");}});
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-signin]")){e.preventDefault();signIn();return;}
+  if(e.target.closest("[data-signout]")){e.preventDefault();signOut();cp.hidden=true;return;}
+  if(e.target.closest("[data-close]")){cp.hidden=true;return;}
+  if(!cp.hidden&&!cp.contains(e.target)&&!cb.contains(e.target)){cp.hidden=true;cb.setAttribute("aria-expanded","false");}});
+document.addEventListener("submit",e=>{if(e.target.id==="nameForm"||e.target.id==="nameForm2"){e.preventDefault();const i=e.target.querySelector("input");saveName(i.value);if(e.target.id==="nameForm")cp.hidden=true;}});
+
+/* host page */
 function paintHost(){const m=document.getElementById("hostMsg"),i=document.getElementById("hostIn"),o=document.getElementById("hostOut");if(!m)return;
-  if(DEMO||OFF){m.textContent="Host sign-in works once the ratings database is connected.";i.hidden=true;o.hidden=true;return;}
-  i.hidden=!!hostUser;o.hidden=!hostUser;
-  m.textContent=!hostUser?"Sign in with the club’s Google account.":isHost?"You’re signed in as host. Your replies will show as Host.":`Signed in as ${hostUser.email}. Your host ID is ${hostUser.uid}. Send it to Claude to switch on the Host mark.`;}
-function hostInit(){if(DEMO||OFF)return paintHost();fbAuth().then(a=>a.onAuthStateChanged(u=>{hostUser=u;isHost=!!u&&!!DB.hostUid&&u.uid===DB.hostUid;
-  try{u?localStorage.setItem("aw-host","1"):localStorage.removeItem("aw-host")}catch(e){}paintHost();const h=location.hash.slice(1);if(/^(read|screen)-\d{3}$/.test(h))loadMarks(h);})).catch(()=>{});}
-{let w=null;try{w=localStorage.getItem("aw-host")}catch(e){}if(w||location.hash==="#host")hostInit();}
+  i.hidden=!!me;o.hidden=!me;
+  m.textContent=!me?"Sign in with the club’s Google account.":isHost?"You’re signed in as host. Your replies show as Host, and you can remove any mark or reply.":`Signed in as ${me.email}. Your host ID is ${me.uid}. Send it to Claude to switch on the Host mark.`;}
 
 function clubHTML(list){
   if(!list.length)return `<div class="sum" style="grid-template-columns:1fr"><p class="quiet" style="margin:0">No marks yet. Be the first to leave yours.</p></div>`;
@@ -541,112 +574,190 @@ function clubHTML(list){
 function saidHTML(d){
   const list=d.marks,w=list.filter(m=>m.text),quiet=list.length-w.length;
   if(!w.length)return quiet?`<p class="quiet">${quiet} mark${quiet>1?"s":""} left without words, so far.</p>`:"";
-  const count=m=>d.likes.filter(x=>x===m).length;
-  return `<h3>What the club said</h3><ol>${w.map((m,i)=>{const reps=d.replies.filter(r=>r.parent===m.id).sort((a,b)=>a.at<b.at?-1:1),n=count(m.id),on=liked(m.id);
-    return `<li style="--i:${i}" data-m="${esc(m.id)}"><div class="who"><b>${esc(m.name)}</b>${stars(m.stars,"sm")}<time>${esc(day(m.at))}</time></div><p>${esc(m.text)}</p>
-    <div class="acts"><button class="like${on?" on":""}" type="button" aria-pressed="${on?"true":"false"}" aria-label="Like ${esc(m.name)}’s words">${HEART}<span>${n||""}</span></button><button class="rep" type="button">Reply${reps.length?` · ${reps.length}`:""}</button>${isHost?`<button class="rm" type="button" data-c="marks" data-id="${esc(m.id)}">Remove</button>`:""}</div>
-    ${reps.length?`<ol class="reps">${reps.map(r=>`<li${r.host?` class="byhost"`:""}${r.id?` data-r="${esc(r.id)}"`:""}><div class="who">${r.host?`<b class="hostname"><i class="dot"></i>Host</b>`:`<b>${esc(r.name)}</b>`}<time>${esc(day(r.at))}</time></div><p>${esc(r.text)}</p>${isHost&&r.id?`<div class="acts"><button class="rm" type="button" data-c="replies" data-id="${esc(r.id)}">Remove</button></div>`:""}</li>`).join("")}</ol>`:""}</li>`;}).join("")}</ol>${quiet?`<p class="quiet">And ${quiet} more mark${quiet>1?"s":""} left without words.</p>`:""}`;}
+  return `<h3>What the club said</h3><ol>${w.map((m,i)=>{const reps=d.replies.filter(r=>r.parent===m.id).sort((a,b)=>a.at<b.at?-1:1);
+    const ls=d.likes.filter(l=>l.mark===m.id),n=ls.length,on=!!me&&ls.some(l=>l.uid===me.uid);
+    return `<li style="--i:${i}" data-m="${esc(m.id)}"><div class="who"><b>${who(m.name,m.uid)}</b>${stars(m.stars,"sm")}<time>${esc(day(m.at))}</time></div><p>${esc(m.text)}</p>
+    <div class="acts"><button class="like${on?" on":""}" type="button" aria-pressed="${on}" aria-label="Like ${esc(m.name)}’s words">${HEART}<span>${n||""}</span></button><button class="rep" type="button">Reply${reps.length?` · ${reps.length}`:""}</button>${isHost?`<button class="rm" type="button" data-c="marks" data-id="${esc(m.id)}">Remove</button>`:""}</div>
+    ${reps.length?`<ol class="reps">${reps.map(r=>`<li${r.host?` class="byhost"`:""}><div class="who">${r.host?`<b class="hostname"><i class="dot"></i>Host</b>`:`<b>${who(r.name,r.uid)}</b>`}<time>${esc(day(r.at))}</time></div><p>${esc(r.text)}</p>${me&&(isHost||r.uid===me.uid)?`<div class="acts"><button class="rm" type="button" data-c="replies" data-id="${esc(r.id)}">Remove</button></div>`:""}</li>`).join("")}</ol>`:""}</li>`;}).join("")}</ol>${quiet?`<p class="quiet">And ${quiet} more mark${quiet>1?"s":""} left without words.</p>`:""}`;}
 
-async function loadMarks(id){
+let cur={id:null,data:null};
+async function loadMarks(id,keepLeave){
   const c=document.getElementById("clubSum"),s=document.getElementById("said");if(!c)return;
-  try{const d=await store.load(id);if(location.hash.slice(1)!==id)return;
-    d.marks.sort((a,b)=>a.at<b.at?1:-1);c.innerHTML=clubHTML(d.marks);s.innerHTML=saidHTML(d);}
+  try{const [marks,replies,likes]=await Promise.all([query("marks","work",id),query("replies","work",id),query("likes","work",id).catch(()=>[])]);
+    if(location.hash.slice(1)!==id)return;
+    marks.sort((a,b)=>a.at<b.at?1:-1);cur={id,data:{marks,replies,likes}};
+    c.innerHTML=clubHTML(marks);s.innerHTML=saidHTML(cur.data);if(!keepLeave)paintLeave(id);}
   catch(e){c.innerHTML=`<p class="quiet">The marks couldn’t load just now. Please try again later.</p>`;}}
 
 function talk(id){
   const said=document.getElementById("said");
   said.addEventListener("click",async e=>{
+    if(e.target.closest(".wname"))return;
     const rm=e.target.closest(".rm");
-    if(rm){if(!isHost)return;if(!rm.dataset.sure){rm.dataset.sure="1";rm.textContent="Remove for good? Tap again";return;}
+    if(rm){if(!me)return;if(!rm.dataset.sure){rm.dataset.sure="1";rm.textContent="Remove for good? Tap again";return;}
       rm.disabled=true;rm.textContent="Removing…";
-      try{await store.del(rm.dataset.c,rm.dataset.id);loadMarks(id);}catch(x){rm.disabled=false;rm.textContent="Couldn’t remove. Try again";delete rm.dataset.sure;}return;}
+      try{await del(rm.dataset.c,rm.dataset.id);loadMarks(id,true);}catch(x){rm.disabled=false;rm.textContent="Couldn’t remove. Try again";delete rm.dataset.sure;}return;}
     const li=e.target.closest("li[data-m]");if(!li)return;const m=li.dataset.m;
     const lb=e.target.closest(".like");
-    if(lb){if(liked(m))return;try{localStorage.setItem("aw-liked-"+m,"1")}catch(x){}
-      lb.classList.add("on","pop");lb.setAttribute("aria-pressed","true");const sp=lb.querySelector("span");sp.textContent=(+sp.textContent||0)+1;
-      try{await store.add("likes",id,{mark:m});}catch(x){}return;}
-    if(e.target.closest(".rep")){let f=li.querySelector(".rform");if(f){f.remove();return;}
-      li.querySelector(".acts").insertAdjacentHTML("afterend",`<form class="rform" novalidate>${isHost?`<p class="quiet" style="margin:0">Replying as Host</p><input name="rname" type="hidden" value="Host">`:`<input name="rname" maxlength="40" placeholder="Your name or a nickname" aria-label="Your name or a nickname" autocomplete="nickname">`}<textarea name="rtext" maxlength="800" placeholder="Your reply" aria-label="Your reply"></textarea><p class="err" hidden></p><div><button class="btn" type="submit">Reply</button></div></form>`);
-      li.querySelector(".rform input").focus();}});
+    if(lb){if(!me){startAuth();openCard();return;}
+      const lid=m+"_"+me.uid,on=lb.classList.contains("on"),sp=lb.querySelector("span");
+      lb.classList.toggle("on",!on);lb.classList.remove("pop");void lb.offsetWidth;if(!on)lb.classList.add("pop");lb.setAttribute("aria-pressed",String(!on));
+      sp.textContent=Math.max(0,(+sp.textContent||0)+(on?-1:1))||"";
+      try{on?await del("likes",lid):await put("likes",lid,{work:id,mark:m,uid:me.uid});}catch(x){}return;}
+    if(e.target.closest(".rep")){if(!me||(!meName&&!isHost)){startAuth();openCard();return;}
+      let f=li.querySelector(".rform");if(f){f.remove();return;}
+      li.querySelector(".acts").insertAdjacentHTML("afterend",`<form class="rform" novalidate><p class="quiet" style="margin:0">Replying as ${isHost?"Host":esc(meName)}</p><textarea name="rtext" maxlength="800" placeholder="Your reply" aria-label="Your reply"></textarea><p class="err" hidden></p><div><button class="btn" type="submit">Reply</button></div></form>`);
+      li.querySelector(".rform textarea").focus();}});
   said.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,li=f.closest("li[data-m]"),err=f.querySelector(".err");
-    const name=f.rname.value.trim(),text=f.rtext.value.trim();
-    if(!name||!text){err.textContent=!name?"Please add your name or a nickname.":"Write a few words first.";err.hidden=false;return;}
+    const text=f.rtext.value.trim();if(!text){err.textContent="Write a few words first.";err.hidden=false;return;}
     const b=f.querySelector("button");b.disabled=true;b.textContent="Sending…";
-    try{await store.add("replies",id,isHost?{parent:li.dataset.m,name:"Host",text:text.slice(0,800),host:true}:{parent:li.dataset.m,name:name.slice(0,40),text:text.slice(0,800)});loadMarks(id);}
+    try{await add("replies",isHost?{work:id,parent:li.dataset.m,name:"Host",text:text.slice(0,800),uid:me.uid,host:true}:{work:id,parent:li.dataset.m,name:meName,text:text.slice(0,800),uid:me.uid});loadMarks(id,true);}
     catch(x){b.disabled=false;b.textContent="Reply";err.textContent="Something went wrong. Please try again.";err.hidden=false;}});}
 
-function picker(id){
+const ART_READ=`<svg class="mk-art reader" viewBox="0 0 360 260" role="img" aria-label="A black cat sitting with an open book, turning its pages">
+    <path d="M24 240c40-3 78 2 120-1s88-2 130 0 44-2 62 1" fill="none" stroke="#151413" stroke-width="1.3" stroke-linecap="round"/>
+    <ellipse cx="200" cy="240" rx="120" ry="6" fill="#151413" opacity=".08"/>
+    <path class="tail" d="M118 226c-26 2-44-8-48-26-3-14 6-22 12-16 5 5-3 12 3 20 6 8 20 10 33 10" fill="#151413"/>
+    <path d="M110 236c-8-34 0-74 30-92 26-16 58-10 70 12 10 20 8 52 2 80z" fill="#151413"/>
+    <path d="M182 196l4 40M200 196l2 40" stroke="#151413" stroke-width="14" stroke-linecap="round"/>
+    <g transform="rotate(16 200 160)"><g class="head">
+      <path d="M176 112l-4-30 24 16zM212 98l20-18 2 32z" fill="#151413" stroke="#151413" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M178 106l-2-16 11 9zM219 99l10-8 1 13z" fill="#6b2328" opacity=".75"/>
+      <path d="M170 132c-2-24 13-38 34-38 22 0 36 14 34 36-2 20-16 32-34 32-19 0-32-11-34-30z" fill="#151413"/>
+      <path d="M184 129c3 6 11 6 14 0zM210 129c3 6 11 6 14 0z" fill="#efe2a8"/>
+      <path d="M183 128.5h16M209 128.5h16" stroke="#151413" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="194" cy="132.4" r="1.9" fill="#151413"/><circle cx="220" cy="132.4" r="1.9" fill="#151413"/>
+      <path d="M201 140l4 3 4-3z" fill="#d89aa0"/>
+      <path d="M186 142l-20-2M186 146l-19 4M222 142l20-3M222 146l19 3" stroke="#f5f4f0" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+    </g></g>
+    <!-- the open book -->
+    <path d="M268 222c-18-10-36-12-56-8v18c20-4 38-2 56 8z" fill="#fbf8f1" stroke="#151413" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M268 222c18-10 36-12 56-8v18c-20-4-38-2-56 8z" fill="#fbf8f1" stroke="#151413" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M222 220c14-2 28 0 40 5M222 226c14-2 28 0 40 5M276 225c12-5 26-7 40-5M276 231c12-5 26-7 40-5" fill="none" stroke="#151413" stroke-width=".7" opacity=".45"/>
+    <path d="M270 238l2 14 3-5 3 5 1-15" fill="#6b2328"/>
+    <path class="page" d="M268 222c18-10 36-12 56-8v18c-20-4-38-2-56 8z" fill="#fffdf8" stroke="#151413" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M200 230c4-6 10-8 16-6" fill="none" stroke="#151413" stroke-width="12" stroke-linecap="round"/>
+  </svg>`;
+const ART_SCREEN=`<svg class="mk-art cinema" viewBox="0 0 360 260" role="img" aria-label="A black cat with a striped bucket of popcorn, watching a film">
+    <path d="M24 240c40-3 78 2 120-1s88-2 130 0 44-2 62 1" fill="none" stroke="#151413" stroke-width="1.3" stroke-linecap="round"/>
+    <ellipse cx="200" cy="240" rx="120" ry="6" fill="#151413" opacity=".08"/>
+    <path class="tail" d="M118 226c-26 2-44-8-48-26-3-14 6-22 12-16 5 5-3 12 3 20 6 8 20 10 33 10" fill="#151413"/>
+    <path d="M110 236c-8-34 0-74 30-92 26-16 58-10 70 12 10 20 8 52 2 80z" fill="#151413"/>
+    <path d="M182 196l4 40M200 196l2 40" stroke="#151413" stroke-width="14" stroke-linecap="round"/>
+    <g transform="rotate(2 200 160)"><g class="head">
+      <path d="M176 112l-4-30 24 16zM212 98l20-18 2 32z" fill="#151413" stroke="#151413" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M178 106l-2-16 11 9zM219 99l10-8 1 13z" fill="#6b2328" opacity=".75"/>
+      <path d="M170 132c-2-24 13-38 34-38 22 0 36 14 34 36-2 20-16 32-34 32-19 0-32-11-34-30z" fill="#151413"/>
+      <g class="eyes"><path d="M183 128c4-7 13-7 17 0-4 6-13 6-17 0zM209 128c4-7 13-7 17 0-4 6-13 6-17 0z" fill="#efe2a8"/><path d="M195 123v10M221 123v10" stroke="#151413" stroke-width="2.6" stroke-linecap="round"/></g>
+      <path d="M201 140l4 3 4-3z" fill="#d89aa0"/>
+      <path d="M186 142l-20-2M186 146l-19 4M222 142l20-3M222 146l19 3" stroke="#f5f4f0" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+    </g></g>
+    <!-- popcorn -->
+    <defs><clipPath id="bkt"><path d="M222 188h56l-7 50h-42z"/></clipPath></defs>
+    <g class="kern"><circle cx="236" cy="184" r="6"/><circle cx="246" cy="180" r="6.5"/><circle cx="257" cy="183" r="6"/><circle cx="266" cy="181" r="6"/><circle cx="241" cy="176" r="5.5"/><circle cx="260" cy="174" r="5.5"/></g>
+    <g clip-path="url(#bkt)"><rect x="220" y="186" width="60" height="54" fill="#fbf8f1"/><path d="M228 186v54M244 186v54M260 186v54M276 186v54" stroke="#6b2328" stroke-width="7"/></g>
+    <path d="M222 188h56l-7 50h-42z" fill="none" stroke="#151413" stroke-width="1.3" stroke-linejoin="round"/>
+    <circle class="popk" cx="250" cy="176" r="4.5"/>
+    <circle class="popk p2" cx="262" cy="178" r="4"/>
+    <path class="paw" d="M200 224c6-14 16-24 30-30" fill="none" stroke="#151413" stroke-width="12" stroke-linecap="round"/>
+    </svg>`;
+function paintLeave(id){
+  const L=document.getElementById("leave");if(!L)return;
+  if(!me){L.innerHTML=`<h3>Leave your mark</h3><p class="quiet" style="margin:0 0 16px">Sign in with Google to leave your mark. Every mark you leave stays on your own shelf.</p><button class="btn" type="button" data-signin>Continue with Google</button>`;return;}
+  if(!meName){L.innerHTML=`<h3>Leave your mark</h3><form id="nameForm2" novalidate style="max-width:52ch"><label for="nmIn2">First, what should we call you on the shelves?</label><input id="nmIn2" maxlength="40" autocomplete="nickname" value="${esc((me.displayName||"").split(" ")[0])}"><div style="margin-top:16px"><button class="btn" type="submit">Save</button></div></form>`;return;}
+  const mine=cur.id===id?cur.data.marks.find(m=>m.uid===me.uid):null;
+  L.innerHTML=`<h3>${mine?"Your mark":"Leave your mark"}</h3>
+     <form id="mform" novalidate>
+      <div><label>Your stars *</label><div class="pickrow"><div class="pick" id="pick" role="slider" tabindex="0" aria-label="Your stars" aria-valuemin="0.5" aria-valuemax="5" aria-valuenow="0">${stars(0,"big")}</div><span class="num" id="pickN"></span></div></div>
+      <div><label for="mtext">A few words <span class="opt">(optional)</span></label><textarea id="mtext" name="mtext" maxlength="1500">${mine?esc(mine.text||""):""}</textarea></div>
+      <p class="quiet" style="margin:-6px 0 0">Marking as <a class="wname" href="#reader-${esc(me.uid)}">${esc(meName)}</a></p>
+      <p class="err" id="merr" hidden></p>
+      <div class="row" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit" ${mine?"":"disabled"}>${mine?"Update my mark":"Leave my mark"}</button>${mine?`<button class="linkbtn" type="button" id="mdel">Remove my mark</button>`:""}</div>
+     </form>`;
+  picker(id,mine);}
+function picker(id,mine){
   const p=document.getElementById("pick"),out=document.getElementById("pickN"),fill=p.querySelector(".s1"),f=document.getElementById("mform");
-  let val=0;
+  let val=mine?mine.stars:0;
   const show=v=>{fill.style.setProperty("--v",v/5*100+"%");out.textContent=v?fmt(v)+" / 5":"Choose your stars";};
   const at=e=>{const r=p.querySelector(".stars").getBoundingClientRect();return Math.min(5,Math.max(.5,Math.ceil((e.clientX-r.left)/r.width*10)/2));};
   const set=v=>{val=v;p.setAttribute("aria-valuenow",v);p.setAttribute("aria-valuetext",fmt(v)+" out of 5 stars");show(v);
-    p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),260);f.querySelector("button").disabled=false;};
+    p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop");setTimeout(()=>p.classList.remove("pop"),260);f.querySelector('button[type="submit"]').disabled=false;};
   p.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")show(at(e));});
   p.addEventListener("pointerleave",()=>show(val));
   p.addEventListener("pointerdown",e=>set(at(e)));
   p.addEventListener("keydown",e=>{const d={ArrowRight:.5,ArrowUp:.5,ArrowLeft:-.5,ArrowDown:-.5}[e.key];if(d){e.preventDefault();set(Math.min(5,Math.max(.5,(val||0)+d)));}});
-  show(0);
+  show(val);if(val)p.setAttribute("aria-valuenow",val);
+  const docId=id+"_"+me.uid,err=document.getElementById("merr");
+  const md=document.getElementById("mdel");
+  if(md)md.addEventListener("click",async()=>{if(!md.dataset.sure){md.dataset.sure="1";md.textContent="Remove for good? Tap again";return;}
+    md.disabled=true;md.textContent="Removing…";try{await del("marks",docId);loadMarks(id);}catch(x){md.disabled=false;md.textContent="Couldn’t remove. Try again";delete md.dataset.sure;}});
   f.addEventListener("submit",async e=>{e.preventDefault();
-    const name=f.mname.value.trim(),text=f.mtext.value.trim(),err=document.getElementById("merr");
-    if(f.company.value)return;
+    const text=f.mtext.value.trim();
     if(!val){err.textContent="Choose how many stars first.";err.hidden=false;return;}
-    if(!name){err.textContent="Please add your name or a nickname.";err.hidden=false;f.mname.focus();return;}
-    err.hidden=true;const btn=f.querySelector("button");btn.disabled=true;btn.textContent="Leaving your mark…";
-    try{await store.add("marks",id,{name:name.slice(0,40),stars:val,text:text.slice(0,1500)});setDone(id);
-      document.getElementById("leave").innerHTML=`<p class="done">Thank you, ${esc(name)}. Your mark is on the page.</p>`;loadMarks(id);}
-    catch(x){btn.disabled=false;btn.textContent="Leave my mark";err.textContent="Something went wrong. Please try again.";err.hidden=false;}});}
+    err.hidden=true;const btn=f.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent=mine?"Updating…":"Leaving your mark…";
+    try{await put("marks",docId,{work:id,stars:val,name:meName,text:text.slice(0,1500),uid:me.uid});
+      {const film=id.startsWith("screen");document.getElementById("leave").innerHTML=`<div class="mk" role="status">${film?ART_SCREEN:ART_READ}<div><p class="done">Thank you, ${esc(meName)}.</p><p class="sub">${mine?"Your mark has been updated.":film?"Your mark is up on the screen.":"Your mark is on the shelf."}</p></div></div>`;}loadMarks(id,true);}
+    catch(x){btn.disabled=false;btn.textContent=mine?"Update my mark":"Leave my mark";err.textContent="Something went wrong. Please try again.";err.hidden=false;}});}
+
+/* a member's public shelf */
+async function showReader(uid){
+  const B=document.getElementById("readerBody");B.innerHTML=`<p class="quiet">Opening the shelf…</p>`;
+  try{const [p,marks]=await Promise.all([getDoc("profiles",uid),query("marks","uid",uid)]);
+    if(location.hash.slice(1)!=="reader-"+uid)return;
+    marks.sort((a,b)=>a.at<b.at?1:-1);
+    const own=me&&me.uid===uid,name=p?.name||marks[0]?.name||"A reader";
+    document.title=name+"’s shelf · Afterword Club";
+    const work=w=>{const [k,no]=w.split("-"),list=k==="read"?reads:screens;return {w:list.find(x=>x.no===no),K:k==="read"?"Read":"Screen"};};
+    B.innerHTML=`<div class="label">Library card</div><h1>${esc(name)}</h1>
+      <p class="meta">${p?.since?`Member since ${esc(p.since)} · `:""}${marks.length} mark${marks.length===1?"":"s"}</p>
+      ${own?`<form id="nameForm2" novalidate style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;max-width:520px"><div style="flex:1;min-width:180px"><label for="nmIn2">Your name on the shelves</label><input id="nmIn2" maxlength="40" value="${esc(meName)}"></div><button class="btn ghost" type="submit">Save</button></form><p style="margin:10px 0 0"><button class="linkbtn" type="button" data-signout>Sign out</button></p>`:""}
+      ${marks.length?`<ul class="entries">${marks.map(m=>{const {w,K}=work(m.work);if(!w)return "";return `<li><a href="#${esc(m.work)}"><img src="${w.img}" alt="${esc(w.ti)} cover" loading="lazy"><div><div class="label">${K} #${w.no} · ${esc(day(m.at))}</div><b>${esc(w.ti)}</b>${stars(m.stars,"sm")}${m.text?`<p>${esc(m.text)}</p>`:""}</div></a></li>`;}).join("")}</ul>`:`<p class="quiet" style="margin-top:28px">${own?"Your shelf is empty for now. Open any book or film and leave your first mark.":"No marks on this shelf yet."}</p>`}`;}
+  catch(e){B.innerHTML=`<p class="quiet">This shelf couldn’t open just now. Please try again later.</p>`;}}
 
 /* ---------- pages ---------- */
 const home=document.getElementById("home"),det=document.getElementById("detail"),body=document.getElementById("dbody"),back=document.getElementById("dback");
 const subs=[...document.querySelectorAll(".sub")],gals=[...document.querySelectorAll(".g")],links=[...document.querySelectorAll(".menu a")];
-const names={"rendez-vous":"Rendez-vous",about:"About",atelier:"Atelier",contact:"Contact",host:"Host"};
+const names={"rendez-vous":"Rendez-vous",about:"About",atelier:"Atelier",contact:"Contact",host:"Host",reader:"Shelf"};
 const play=el=>{el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter");};
 let last=null;
 function show(){
   let h=location.hash.slice(1);if(h==="shop"){history.replaceState(null,"","#atelier");h="atelier";}
   links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));
-  const m=h.match(/^(read|screen)-(\d{3})$/);
+  const m=h.match(/^(read|screen)-(\d{3})$/),rd=h.match(/^reader-([A-Za-z0-9]+)$/);
   if(!m){det.hidden=true;home.hidden=false;
-    const sub=subs.find(x=>x.id===h);
+    const sub=subs.find(x=>x.id===(rd?"reader":h));
     subs.forEach(x=>x.hidden=x!==sub);gals.forEach(x=>x.hidden=!!sub);
     document.title=sub?names[h]+" · Afterword Club":"Afterword Club";
     const view=sub?h:"home";if(view!==last){play(sub||home);last=view;}
     if(sub)window.scrollTo(0,0);else if(h)document.getElementById(h)?.scrollIntoView();
+    if(rd){if(LIVE)showReader(rd[1]);else document.getElementById("readerBody").innerHTML="";}
     return;}
   const list=m[1]==="read"?reads:screens,w=list.find(x=>x.no===m[2]);
   if(!w){location.hash="";return;}
-  const id=h,K=m[1]==="read"?"Reads":"Screens",sm=DEMO?SAMPLE[id]:null;
-  const mark=w.mark??sm?.mark??null,review=w.review??sm?.review??null;
+  const id=h,K=m[1]==="read"?"Reads":"Screens";
+  const mark=w.mark,review=w.review;
   back.href="#"+(m[1]==="read"?"reads":"screens");back.textContent="← All "+K.toLowerCase();
   document.title=w.ti+" · Afterword Club";
   body.innerHTML=`<div class="side">${plate(w)}</div><div>
    <div class="label">${K} #${w.no}</div><h1>${esc(w.ti)}</h1><p class="by">${esc(w.by)}</p>
    <div class="review"><h2>The review</h2>${review?review.map(p=>`<p>${esc(p).replace(/\*([^*]+)\*/g,"<i>$1</i>")}</p>`).join(""):`<p class="wait">The review is on its way.</p>`}
     ${mark?`<div class="mine"><span class="nmk">${esc(HOST)}</span>${stars(mark,"big")}<span class="num">${fmt(mark)} / 5</span></div>`:""}</div>
-   <section class="club"${OFF?" hidden":""}><h2>The club’s mark</h2><div id="clubSum"><p class="quiet">Gathering the marks…</p></div>
-    ${DEMO?`<p class="sample">Sample marks for this preview. The real ones appear once ratings are switched on.</p>`:""}
-    <div class="leave" id="leave">${done(id)?`<p class="done">You’ve left your mark here. Thank you.</p>`:`
-     <h3>Leave your mark</h3>
-     <form id="mform" novalidate><p hidden><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
-      <div><label>Your stars *</label><div class="pickrow"><div class="pick" id="pick" role="slider" tabindex="0" aria-label="Your stars" aria-valuemin="0.5" aria-valuemax="5" aria-valuenow="0">${stars(0,"big")}</div><span class="num" id="pickN"></span></div></div>
-      <div><label for="mname">Your name or a nickname *</label><input id="mname" name="mname" maxlength="40" autocomplete="nickname"></div>
-      <div><label for="mtext">A few words <span class="opt">(optional)</span></label><textarea id="mtext" name="mtext" maxlength="1500"></textarea></div>
-      <p class="quiet" style="margin:-6px 0 0">Your name, stars and words will appear on this page.</p>
-      <p class="err" id="merr" hidden></p>
-      <div><button class="btn" type="submit" disabled>Leave my mark</button></div>
-     </form>`}</div>
+   <section class="club"${LIVE?"":" hidden"}><h2>The club’s mark</h2><div id="clubSum"><p class="quiet">Gathering the marks…</p></div>
+    <div class="leave" id="leave"></div>
     <div class="said" id="said"></div></section></div>`;
   home.hidden=true;det.hidden=false;play(det);last=id;window.scrollTo(0,0);
-  if(OFF)return;
-  if(!done(id))picker(id);
+  if(!LIVE)return;
   talk(id);
   loadMarks(id);
 }
+let reTimer;function rerender(){clearTimeout(reTimer);reTimer=setTimeout(()=>{const h=location.hash.slice(1);
+  if(/^(read|screen)-\d{3}$/.test(h)){if(cur.id===h)paintLeave(h);loadMarks(h,true);}
+  else if(/^reader-/.test(h))showReader(h.slice(7));},60);}
 addEventListener("hashchange",show);show();
+{let w=null;try{w=localStorage.getItem("aw-member")||localStorage.getItem("aw-host")}catch(e){}if(w||location.hash==="#host")startAuth();else paintCard();}
 
 const bb=document.getElementById("bagBtn"),bp=document.getElementById("bagPanel");
-bb.addEventListener("click",()=>{bp.hidden=!bp.hidden;bb.setAttribute("aria-expanded",String(!bp.hidden));});
+bb.addEventListener("click",()=>{bp.hidden=!bp.hidden;bb.setAttribute("aria-expanded",String(!bp.hidden));cp.hidden=true;});
 document.getElementById("bagShop").addEventListener("click",()=>{bp.hidden=true;bb.setAttribute("aria-expanded","false");});
 document.addEventListener("click",e=>{if(!bp.hidden&&!bp.contains(e.target)&&!bb.contains(e.target)){bp.hidden=true;bb.setAttribute("aria-expanded","false");}});
 
@@ -672,9 +783,9 @@ if(cat){const hs=document.getElementById("hearts"),purr=document.getElementById(
   cat.addEventListener("click",e=>{pat();if(e.detail)cat.blur();});
   cat.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&e.buttons)pat();});
   cat.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pat();}});}
-document.getElementById("hostIn").addEventListener("click",()=>fbAuth().then(a=>a.signInWithPopup(new firebase.auth.GoogleAuthProvider())).catch(()=>{}));
-document.getElementById("hostOut").addEventListener("click",()=>fbAuth().then(a=>a.signOut()));
-addEventListener("hashchange",()=>{if(location.hash==="#host")hostInit();});
+document.getElementById("hostIn").addEventListener("click",signIn);
+document.getElementById("hostOut").addEventListener("click",signOut);
+addEventListener("hashchange",()=>{if(location.hash==="#host")startAuth().then(paintHost);});
 {const y=new Date().getFullYear();if(y>2026)document.getElementById("yr").textContent="2026–"+y;}
 {const pc=document.getElementById("parcel"),ub=document.getElementById("unwrap");
  const set=o=>{pc.classList.toggle("open",o);pc.setAttribute("aria-pressed",String(o));pc.setAttribute("aria-label",o?"The parcel, unwrapped":"Unwrap the parcel");ub.textContent=o?"Wrap it up again":"Untie the string";};
@@ -685,7 +796,7 @@ const pf=document.getElementById("pform"),pok=document.getElementById("pok");
 pf.addEventListener("submit",async e=>{e.preventDefault();if(!pf.checkValidity()){pf.reportValidity();return;}
   if(pf.company.value)return;
   try{await send("waitlist",{email:pf.email.value.trim().slice(0,200)});thanks();return;}
-  catch(x){if(DEMO){thanks();return;}pok.textContent="Something went wrong. Please try again.";}
+  catch(x){pok.textContent="Something went wrong. Please try again.";}
   pok.hidden=false;});
 function thanks(){const box=pf.parentNode,c=document.getElementById("cat").cloneNode(true);
   c.removeAttribute("id");c.removeAttribute("tabindex");c.setAttribute("role","img");c.setAttribute("aria-label","The black cat, carrying your letter");c.querySelector("#hearts")?.remove();c.classList.add("still");
