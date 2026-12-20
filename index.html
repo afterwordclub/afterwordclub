@@ -613,6 +613,7 @@ function signOut(){return fbAuth().then(a=>a.signOut());}
 const monthYear=()=>new Date().toLocaleDateString("en-GB",{month:"long",year:"numeric"});
 async function saveName(n){n=n.trim().slice(0,40);if(!n||!me)return;
   const first=!meName;await put("profiles",me.uid,{name:n,since:meSince||monthYear()});
+  if(first&&DB.hostUid&&me.uid!==DB.hostUid)try{await put("follows",me.uid+"_"+DB.hostUid,{from:me.uid,to:DB.hostUid});}catch(e){}
   if(!first&&n!==meName){const mine=await query("marks","uid",me.uid);await Promise.all(mine.map(m=>put("marks",m.id,{work:m.work,stars:m.stars,name:n,text:m.text||"",uid:me.uid})));}
   meName=n;if(!meSince)meSince=monthYear();paintCard();rerender();}
 
@@ -927,7 +928,7 @@ async function showReader(uid){
           :`<div class="pshelf">${list.length?`<div class="mini">${list.map((x,j)=>tile(x,j,false)).join("")}</div>`:`<div class="mini"><div class="catcell"><div class="ledge"><div class="catspot"></div></div></div></div><p class="quiet" style="margin:14px 0 0">No books here yet. He’s keeping the shelf warm.</p>`}</div>`}</section>`;};
     const n=k=>all.filter(x=>x.kind===k).length;
     B.innerHTML=`<div class="label">Library card</div><h1>${esc(name)}</h1>
-      <p class="meta">${founder?"Founder of the club · September 2026":p?.since?`Member since ${esc(p.since)}`:""}</p>
+      <p class="meta">${founder?"Founder of the club":p?.since?`Member since ${esc(p.since)}`:""}</p>
       <div class="counts"><span><b>${n("book")}</b> read${n("book")===1?"":"s"}</span><span><b>${n("film")}</b> screen${n("film")===1?"":"s"}</span><button type="button" data-people="following"><b>${fing.length}</b> following</button><button type="button" data-people="followers"><b>${fol.length}</b> follower${fol.length===1?"":"s"}</button></div>
       <div class="pacts">${own?`<button class="linkbtn" type="button" data-rename>Change my name</button><button class="linkbtn" type="button" data-signout>Sign out</button>`
         :`<button class="btn sm${following?" ghost":""}" type="button" data-follow aria-pressed="${following}">${following?"Following":"Follow"}</button>`}</div>
