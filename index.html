@@ -28,7 +28,7 @@ a{color:inherit}img{max-width:100%}
 .label{font:500 13px/1.4 Inter,system-ui,sans-serif;letter-spacing:.03em;color:var(--soft)}
 h2{font:400 clamp(34px,5vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;margin:6px 0 18px}
 .sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin:0 0 clamp(26px,3.5vw,40px)}
-.sh h2{font:400 14px/1.4 Inter,system-ui,sans-serif;color:var(--ink);margin:0;letter-spacing:0}
+.sh h2{font:500 14px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin:0;letter-spacing:0}
 @media(max-width:560px){.sh h2{font-size:13px}}
 .sh h2 i{color:var(--wine)}
 .sh .label a{text-decoration:none;color:var(--ink)}.sh .label a:hover{color:var(--wine)}
@@ -496,8 +496,6 @@ const card=(k,w,i)=>`<a class="work" style="--i:${i}" href="#${k.toLowerCase()}-
 document.getElementById("readsG").innerHTML=reads.map((w,i)=>card("Read",w,i)).join("");
 document.getElementById("screensG").innerHTML=screens.map((w,i)=>card("Screen",w,i+2)).join("");
 const nowLine=(list,k,verb,word)=>{const n=list.find(w=>w.status);return n?`${verb} <a href="#${k}-${n.no}"><i>${esc(n.ti)}</i></a>${n.date?` · ${esc(n.date)}`:""}`:`${list.length} ${word}`;};
-document.getElementById("readsN").innerHTML=nowLine(reads,"read","Now reading","books");
-document.getElementById("screensN").innerHTML=nowLine(screens,"screen","Now showing","films");
 
 /* ---------- members, marks, replies and likes (Firebase) ---------- */
 const LIVE=!!DB.projectId;
