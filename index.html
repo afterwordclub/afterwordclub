@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&text=A&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f5f4f0;--paper:#ece9e1;--ink:#151413;--soft:#6d675f;--line:#d9d3c6;--wine:#6b2328;--empty:#c9c0b0}
@@ -75,7 +75,7 @@ h2{font:400 clamp(34px,5vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;margin:
 </style>
 <header class="top" id="top">
   <a class="logo" href="#reads" aria-label="Afterword Club, home"><img alt="Afterword Club" src="logo.webp"></a>
-  <div class="tools"><button class="cardbtn" id="cardBtn" aria-label="Your library card" aria-expanded="false" aria-controls="cardPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12.5" rx="1" fill="var(--bg)"/><path d="M6.5 10h7M6.5 12.8h5M6.5 15.5h6" stroke-width=".9"/><circle cx="16.6" cy="13.3" r="2.1" stroke="var(--wine)"/></svg><i class="cdot" hidden></i></button><button class="bag" id="bagBtn" aria-label="At the counter" aria-expanded="false" aria-controls="bagPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"><rect x="6" y="5.2" width="3.6" height="7.5" fill="var(--bg)"/><path d="M6 7.4h3.6" stroke="var(--wine)"/><g class="bk"><path d="M10.6 12.4 11.5 4.2l3.5.4-.9 7.8" fill="var(--bg)"/><path d="M11.3 6.2l3.5.4" stroke="var(--wine)"/></g><path d="M16 11.5c0-3.6 3.4-3.6 3.4 0"/><path d="M4 11.5h16l-1.3 9.6H5.3z" fill="var(--bg)"/></svg><span id="bagN">0</span></button></div>
+  <div class="tools"><a class="cardbtn" id="mediaBtn" href="#mediatheque" aria-label="La Médiathèque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7" fill="var(--bg)"/><path d="M6.5 11.8V8.2c1.3-.6 2.5-.6 3.5.3 1-.9 2.2-.9 3.5-.3v3.6c-1.3-.6-2.5-.6-3.5.3-1-.9-2.2-.9-3.5-.3z" stroke="var(--wine)" stroke-width=".9"/><path d="M15.2 15.2L21 21" stroke-width="2"/></svg></a><button class="cardbtn" id="cardBtn" aria-label="Your library card" aria-expanded="false" aria-controls="cardPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12.5" rx="1" fill="var(--bg)"/><path d="M6.5 10h7M6.5 12.8h5M6.5 15.5h6" stroke-width=".9"/><circle cx="16.6" cy="13.3" r="2.1" stroke="var(--wine)"/></svg><i class="cdot" hidden></i></button><button class="bag" id="bagBtn" aria-label="At the counter" aria-expanded="false" aria-controls="bagPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"><rect x="6" y="5.2" width="3.6" height="7.5" fill="var(--bg)"/><path d="M6 7.4h3.6" stroke="var(--wine)"/><g class="bk"><path d="M10.6 12.4 11.5 4.2l3.5.4-.9 7.8" fill="var(--bg)"/><path d="M11.3 6.2l3.5.4" stroke="var(--wine)"/></g><path d="M16 11.5c0-3.6 3.4-3.6 3.4 0"/><path d="M4 11.5h16l-1.3 9.6H5.3z" fill="var(--bg)"/></svg><span id="bagN">0</span></button></div>
   <div class="panel" id="cardPanel" hidden></div>
   <div class="panel" id="bagPanel" hidden><div class="label">At the counter</div><p>Nothing on the counter yet. The atelier opens soon.</p><a class="btn ghost" href="#atelier" id="bagShop">Visit the atelier</a></div>
   <nav class="menu" aria-label="Main">
@@ -360,6 +360,54 @@ textarea{min-height:130px;resize:vertical;border:1px solid var(--ink);padding:12
 @keyframes prr{0%{opacity:0;transform:translateY(6px)}20%,70%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 @keyframes purr{0%{transform:translate(0,0)}50%{transform:translate(.6px,-.4px)}100%{transform:translate(-.5px,.3px)}}
 @media(prefers-reduced-motion:reduce){.rcat *{animation:none!important}}
+.mline{font:italic 400 17px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--soft)}
+.mstage{display:flex;justify-content:center;align-items:flex-start;gap:0;margin-top:clamp(70px,9vw,96px);transition:gap .6s cubic-bezier(.2,.7,.2,1)}
+.desk{flex:0 1 880px;min-width:0;position:relative;transition:flex-basis .7s cubic-bezier(.2,.7,.2,1)}
+.mstage.has{gap:clamp(36px,5vw,64px)}.mstage.has .desk{flex-basis:600px}
+.mprev{flex:0 0 0;width:0;opacity:0;overflow:hidden;transition:flex-basis .7s cubic-bezier(.2,.7,.2,1),opacity .4s .25s}
+.mstage.has .mprev{flex-basis:250px;opacity:1;overflow:visible}
+.mprev .plate{width:250px;max-width:100%}
+.mprev .ti{font:400 26px/1.15 "Cormorant Garamond",Georgia,serif;margin:18px 0 4px}
+.mprev .by{font:italic 400 17px "Cormorant Garamond",Georgia,serif;color:var(--soft);margin:0}
+.mprev .on{font:500 12px/1.4 Inter,system-ui,sans-serif;color:var(--wine);margin:10px 0 0}
+.mprev .open{display:inline-block;margin-top:16px;font:500 13px Inter,system-ui,sans-serif;color:var(--ink);text-underline-offset:3px}
+.mprev .peek{--gap:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;margin:18px 0 4px}
+.mprev .peek .plate{width:auto}.mprev .peek .plate.type{padding:12% 9%}.mprev .peek .plate.type .ti{font-size:11px;margin:0}.mprev .peek .plate.type .au{font-size:8px}
+.mprev .handle{margin:2px 0 0}
+.mprev .pcard{width:250px;aspect-ratio:2/3;border:1px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center;font:italic 400 64px "Cormorant Garamond",Georgia,serif;color:var(--wine)}
+.mprev .plate,.mprev .pcard{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+@media(max-width:900px){.mstage.has{gap:0}.mstage.has .desk{flex-basis:880px}.mstage .mprev,.mstage.has .mprev{display:none}}
+.mcat{position:absolute;right:56px;top:-50px;width:110px;cursor:pointer}.mcat svg{width:100%;height:auto;display:block;overflow:visible}
+.mon{border:1.5px solid var(--ink);border-radius:12px;padding:13px;background:#efe9dc}
+.scr{background:#151413;border-radius:5px;padding:clamp(20px,3vw,30px) clamp(22px,3vw,34px);font:400 15px/1.65 "IBM Plex Mono",ui-monospace,Menlo,monospace;color:#e8dcc0;min-height:clamp(300px,34vw,430px)}
+.mtabs{display:flex;gap:24px;margin-bottom:18px}
+.mtabs button{background:none;border:0;padding:0 0 3px;font:inherit;color:#8f8670;cursor:pointer;border-bottom:1px solid transparent;min-height:32px}
+.mtabs button[aria-selected=true]{color:#e8dcc0;border-color:#d9b44a}.mtabs button:hover{color:#e8dcc0}
+.mq{display:flex;align-items:center;gap:10px;border-bottom:1px solid #3a352d;padding-bottom:8px;position:relative}
+.mq label{color:#d9b44a;font:inherit;margin:0;flex:none}
+.mq input{flex:1;background:none;border:0;color:#e8dcc0;font:inherit;padding:2px 0;caret-color:#d9b44a;min-width:0}
+.mq input:focus-visible{outline:none}
+.mq .cur{position:absolute;left:calc(8.4ch + 10px);width:8px;height:15px;background:#d9b44a;animation:blink 1s steps(1) infinite;pointer-events:none}
+.mq.typing .cur,.mq:focus-within .cur{display:none}
+@keyframes blink{50%{opacity:0}}
+.mst{color:#8f8670;margin:12px 0 4px;font-size:13px}
+.mres{list-style:none;margin:0;padding:0}
+.mres a{display:flex;justify-content:space-between;gap:14px;padding:7px 10px;margin:0 -10px;text-decoration:none;color:#e8dcc0;border-radius:2px}
+.mres a:hover,.mres a.sel,.mres a:focus-visible{background:#262219;outline:none}
+.mres .by{color:#8f8670}.mres .on{color:#d9b44a;flex:none}.mres .cl{color:#d9b44a}
+.mled{position:absolute;right:22px;bottom:32px;width:5px;height:5px;border-radius:50%;background:var(--wine)}
+.neck{width:38px;height:18px;border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink);margin:0 auto}
+.foot{width:150px;border-top:1.5px solid var(--ink);margin:0 auto}
+@media(max-width:600px){.mon{border:0;padding:0;background:none;border-radius:0}.scr{border-radius:6px}.neck,.foot,.mled{display:none}.mstage{margin-top:64px}}
+@media(max-width:560px){.tools{left:4px;pointer-events:none}.tools>*{pointer-events:auto}#mediaBtn{margin-right:auto}.scr{padding:16px 14px 18px;font-size:13px;min-height:260px}.mtabs{gap:18px}.mcat{width:80px;right:22px;top:-37px}.mres a{flex-wrap:wrap;gap:0 10px}}
+.handle{font:400 13px/1.4 Inter,system-ui,sans-serif;color:var(--soft)}
+.ulist{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--ink)}
+.ulist li{border-bottom:1px solid var(--line);padding:18px 0}
+.ulist .who{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ulist .who b{font:500 20px/1.2 "Cormorant Garamond",Georgia,serif}
+.ulist p{margin:8px 0 0;font-size:18px;line-height:1.5}
+.ulist .more{font:400 13px Inter,system-ui,sans-serif;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+#unSt.uok{color:#3b6d11}#unSt.uno{color:var(--wine)}
 .psec{margin-top:clamp(40px,6vw,64px)}
 .psh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px}
 .psh h2{font:500 14px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin:0}
@@ -397,6 +445,18 @@ textarea{min-height:130px;resize:vertical;border:1px solid var(--ink);padding:12
 .entries p{margin:8px 0 0;font-size:18px;line-height:1.5}
 .entries a:hover b{color:var(--wine)}
 </style>
+<section class="band sub" id="mediatheque" hidden><div class="wrap">
+  <div class="sh"><h2>La Médiathèque</h2><span class="mline">Every book, every film, every reader.</span></div>
+  <div class="mstage" id="mStage"><div class="desk">
+   <span class="mcat" aria-hidden="true"></span>
+   <div class="mon"><div class="scr">
+    <div class="mtabs" role="tablist" aria-label="What to look for"><button type="button" role="tab" aria-selected="true" data-k="book">Books</button><button type="button" role="tab" aria-selected="false" data-k="film">Films</button><button type="button" role="tab" aria-selected="false" data-k="member">Members</button></div>
+    <form class="mq" id="mForm" novalidate role="search"><label for="mIn">Search ›</label><input id="mIn" autocomplete="off" spellcheck="false" enterkeyhint="search"><span class="cur" aria-hidden="true"></span></form>
+    <p class="mst" id="mSt" aria-live="polite">Type a title or an author.</p>
+    <ul class="mres" id="mRes"></ul>
+   </div></div><i class="mled" aria-hidden="true"></i>
+   <div class="neck"></div><div class="foot"></div>
+  </div><aside class="mprev" id="mPrev" aria-live="polite"></aside></div></div></section>
 <section class="band sub" id="reader" hidden><div class="shelfp" id="readerBody"></div></section>
 
 <section class="band sub" id="host" hidden><div class="about">
@@ -577,7 +637,7 @@ const nowLine=(list,k,verb,word)=>{const n=list.find(w=>w.status);return n?`${ve
 const LIVE=!!DB.projectId;
 const base=`https://firestore.googleapis.com/v1/projects/${DB.projectId}/databases/(default)/documents`;
 const val=v=>typeof v==="number"?{doubleValue:v}:typeof v==="boolean"?{booleanValue:v}:{stringValue:String(v)};
-let me=null,meName="",meSince="",isHost=false,authStarted=false;
+let me=null,meName="",meSince="",meUser="",isHost=false,authStarted=false;
 function fbAuth(){return new Promise((res,rej)=>{if(window.firebase?.auth)return res(firebase.auth());
   const load=src=>new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=no;document.head.appendChild(t);});
   load("https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js").then(()=>load("https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"))
@@ -605,14 +665,14 @@ function startAuth(){if(!LIVE||authStarted)return Promise.resolve();authStarted=
   return fbAuth().then(a=>new Promise(res=>{let first=true;a.onAuthStateChanged(async u=>{await onUser(u);if(first){first=false;res();}});})).catch(()=>{});}
 async function onUser(u){me=u;isHost=!!u&&!!DB.hostUid&&u.uid===DB.hostUid;
   try{u?localStorage.setItem("aw-member","1"):localStorage.removeItem("aw-member")}catch(e){}
-  meName="";meSince="";
-  if(u){const p=await getDoc("profiles",u.uid);if(p){meName=p.name;meSince=p.since;}}
+  meName="";meSince="";meUser="";
+  if(u){const p=await getDoc("profiles",u.uid);if(p){meName=p.name;meSince=p.since;meUser=p.user||"";}}
   paintCard();paintHost();rerender();}
 function signIn(){return startAuth().then(()=>fbAuth()).then(a=>a.signInWithPopup(new firebase.auth.GoogleAuthProvider())).catch(()=>{});}
 function signOut(){return fbAuth().then(a=>a.signOut());}
 const monthYear=()=>new Date().toLocaleDateString("en-GB",{month:"long",year:"numeric"});
 async function saveName(n){n=n.trim().slice(0,40);if(!n||!me)return;
-  const first=!meName;await put("profiles",me.uid,{name:n,since:meSince||monthYear()});
+  const first=!meName;await put("profiles",me.uid,meUser?{name:n,since:meSince||monthYear(),user:meUser}:{name:n,since:meSince||monthYear()});
   if(first&&DB.hostUid&&me.uid!==DB.hostUid)try{await put("follows",me.uid+"_"+DB.hostUid,{from:me.uid,to:DB.hostUid});}catch(e){}
   if(!first&&n!==meName){const mine=await query("marks","uid",me.uid);await Promise.all(mine.map(m=>put("marks",m.id,{work:m.work,stars:m.stars,name:n,text:m.text||"",uid:me.uid})));}
   meName=n;if(!meSince)meSince=monthYear();paintCard();rerender();}
@@ -622,16 +682,34 @@ const cb=document.getElementById("cardBtn"),cp=document.getElementById("cardPane
 function paintCard(){cb.querySelector(".cdot").hidden=!me;
   if(!LIVE){cp.innerHTML=`<div class="label">Your library card</div><p>Member cards open soon.</p>`;return;}
   if(!me)cp.innerHTML=`<div class="label">Your library card</div><p>Sign in to leave your marks, and keep them all on your own shelf.</p><button class="btn" type="button" data-signin>Continue with Google</button>`;
-  else if(!meName)cp.innerHTML=`<div class="label">Your library card</div><p>What should we call you on the shelves?</p><form id="nameForm" novalidate><label for="nmIn">Your name or a nickname</label><input id="nmIn" maxlength="40" autocomplete="nickname" value="${esc((me.displayName||"").split(" ")[0])}"><div class="row"><button class="btn" type="submit">Save</button><button class="linkbtn" type="button" data-signout>Sign out</button></div></form>`;
+  else if(!meName||!meUser)cp.innerHTML=`<div class="label">Your library card</div><p>${meName?"One last thing: choose a username, so friends can find you.":"Welcome. Two small things for your card."}</p><form id="cardForm" novalidate><label for="nmIn">Your name or a nickname</label><input id="nmIn" maxlength="40" autocomplete="nickname" value="${esc(meName||(me.displayName||"").split(" ")[0])}"><label for="unIn">Your username</label><input id="unIn" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(suggestUser(meName||(me.displayName||"").split(" ")[0]))}"><p class="quiet" id="unSt" style="margin:-8px 0 14px"></p><div class="row"><button class="btn" type="submit">Save my card</button><button class="linkbtn" type="button" data-signout>Sign out</button></div></form>`;
   else cp.innerHTML=`<div class="label">Your library card</div><p>Signed in as <b>${esc(meName)}</b>.</p><div class="row"><a class="btn ghost" href="#reader-${esc(me.uid)}" data-close>My shelf</a><button class="linkbtn" type="button" data-signout>Sign out</button></div>`;}
-const openCard=()=>{cp.hidden=false;cb.setAttribute("aria-expanded","true");bp.hidden=true;};
+let cardAt=0;const openCard=()=>{cardAt=Date.now();cp.hidden=false;cb.setAttribute("aria-expanded","true");bp.hidden=true;};
 cb.addEventListener("click",()=>{if(cp.hidden){startAuth();openCard();}else{cp.hidden=true;cb.setAttribute("aria-expanded","false");}});
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-signin]")){e.preventDefault();signIn();return;}
   if(e.target.closest("[data-signout]")){e.preventDefault();signOut();cp.hidden=true;return;}
   if(e.target.closest("[data-close]")){cp.hidden=true;return;}
-  if(!cp.hidden&&!cp.contains(e.target)&&!cb.contains(e.target)){cp.hidden=true;cb.setAttribute("aria-expanded","false");}});
-document.addEventListener("submit",e=>{if(e.target.id==="nameForm"||e.target.id==="nameForm2"){e.preventDefault();const i=e.target.querySelector("input");saveName(i.value);if(e.target.id==="nameForm")cp.hidden=true;}});
+  if(e.target.closest("[data-opencard]")){e.preventDefault();e.stopPropagation();startAuth();openCard();window.scrollTo({top:0,behavior:"smooth"});return;}
+  if(!cp.hidden&&Date.now()-cardAt>300&&!cp.contains(e.target)&&!cb.contains(e.target)){cp.hidden=true;cb.setAttribute("aria-expanded","false");}});
+const suggestUser=n=>String(n||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9._]/g,"").replace(/^[._]+/,"").slice(0,20);
+const goodUser=u=>/^[a-z0-9][a-z0-9._]{1,19}$/.test(u);
+let unT=0;
+document.addEventListener("input",e=>{if(e.target.id!=="unIn")return;const i=e.target,st=document.getElementById("unSt");i.value=suggestUser(i.value);clearTimeout(unT);
+  if(!goodUser(i.value)){st.className="quiet";st.textContent=i.value?"At least 2 letters or numbers.":"";return;}
+  unT=setTimeout(async()=>{const d=await getDoc("usernames",i.value);if(i.value!==d?.id&&d)return;st.className="quiet "+(d&&d.uid!==me?.uid?"uno":"uok");st.textContent=d&&d.uid!==me?.uid?`@${i.value} is taken. Try another.`:`@${i.value} is yours.`;},350);});
+async function saveCard(f){const n=f.nmIn.value.trim().slice(0,40),u=suggestUser(f.unIn.value),st=document.getElementById("unSt"),b=f.querySelector('button[type="submit"]');
+  if(!n){st.className="quiet uno";st.textContent="Add your name first.";return;}
+  if(!goodUser(u)){st.className="quiet uno";st.textContent="Choose a username of at least 2 letters or numbers.";return;}
+  b.disabled=true;b.textContent="Saving…";
+  try{const d=await getDoc("usernames",u);if(d&&d.uid!==me.uid)throw "taken";if(!d)await put("usernames",u,{uid:me.uid});
+    const first=!meName;await put("profiles",me.uid,{name:n,since:meSince||monthYear(),user:u});
+    if(first&&DB.hostUid&&me.uid!==DB.hostUid)try{await put("follows",me.uid+"_"+DB.hostUid,{from:me.uid,to:DB.hostUid});}catch(e){}
+    if(!first&&n!==meName){const mine=await query("marks","uid",me.uid);await Promise.all(mine.map(m=>put("marks",m.id,{work:m.work,stars:m.stars,name:n,text:m.text||"",uid:me.uid})));}
+    meName=n;meUser=u;if(!meSince)meSince=monthYear();delete pc[me.uid];paintCard();rerender();}
+  catch(x){b.disabled=false;b.textContent="Save my card";st.className="quiet uno";st.textContent=x==="taken"?`@${u} is taken. Try another.`:"Something went wrong. Please try again.";}}
+document.addEventListener("submit",e=>{if(e.target.id==="cardForm"){e.preventDefault();saveCard(e.target);return;}
+  if(e.target.id==="nameForm"||e.target.id==="nameForm2"){e.preventDefault();const i=e.target.querySelector("input");saveName(i.value);if(e.target.id==="nameForm")cp.hidden=true;}});
 
 /* host page */
 function paintHost(){const m=document.getElementById("hostMsg"),i=document.getElementById("hostIn"),o=document.getElementById("hostOut");if(!m)return;
@@ -739,7 +817,7 @@ const ART_SCREEN=`<svg class="mk-art cinema" viewBox="0 0 360 260" role="img" ar
 function paintLeave(id){
   const L=document.getElementById("leave");if(!L)return;
   if(!me){L.innerHTML=`<h3>Leave your mark</h3><p class="quiet" style="margin:0 0 16px">Sign in with Google to leave your mark. Every mark you leave stays on your own shelf.</p><button class="btn" type="button" data-signin>Continue with Google</button>`;return;}
-  if(!meName){L.innerHTML=`<h3>Leave your mark</h3><form id="nameForm2" novalidate style="max-width:52ch"><label for="nmIn2">First, what should we call you on the shelves?</label><input id="nmIn2" maxlength="40" autocomplete="nickname" value="${esc((me.displayName||"").split(" ")[0])}"><div style="margin-top:16px"><button class="btn" type="submit">Save</button></div></form>`;return;}
+  if(!meName||!meUser){L.innerHTML=`<h3>Leave your mark</h3><p class="quiet" style="margin:0 0 16px">First, a name and a username for your library card.</p><button class="btn" type="button" data-opencard>Set up my card</button>`;return;}
   const mine=cur.id===id?cur.data.marks.find(m=>m.uid===me.uid):null;
   L.innerHTML=`<h3>${mine?"Your mark":"Leave your mark"}</h3>
      <form id="mform" novalidate>
@@ -806,7 +884,7 @@ const ROAM_CAT=`<svg class="scat" viewBox="0 0 140 84" aria-hidden="true">
   <g class="kick" stroke="#151413" stroke-width="7" fill="none" stroke-linecap="round"><path d="M46 58q-6-12 2-19"/><path d="M60 52q-1-13 8-16"/><path d="M84 51q1-12 11-13"/><path d="M96 56q5-10 13-9"/></g>
   <ellipse cx="68" cy="66" rx="40" ry="17"/>
   <path d="M30 70 C16 66 12 78 4 76" fill="none" stroke="#151413" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="110" cy="67" r="15"/><path d="M119 56 L134 50 L127 64Z M121 78 L135 84 L122 85Z"/>
+  <path d="M113 56 L129 47 L124 63Z M115 79 L130 87 L123 72Z"/><circle cx="110" cy="67" r="15"/>
   <path d="M104 63q3-3 6 0M104 72q3-3 6 0" stroke="#efe9dc" stroke-width="1.7" fill="none" stroke-linecap="round"/>
  </g>
 </svg>`;
@@ -840,7 +918,9 @@ function roam(sh){
   if(still)return;
   if(wakeCat){const p0=pos(0);const far=Math.max(0,spots().length-1);put(far,0);later(()=>walkTo(0),900);}else rest();}
 const pn={};
-const nameOf=uid=>(pn[uid]??=getDoc("profiles",uid).then(p=>p?.name||"A reader"));
+const pc={};
+const profOf=uid=>(pc[uid]??=getDoc("profiles",uid).then(p=>({name:p?.name||"A reader",user:p?.user||""})));
+const nameOf=uid=>profOf(uid).then(p=>p.name);
 const typeset=(t,b,film)=>`<div class="plate type${film?" film":""}"><span class="ti">${esc(t)}</span><span class="au">${esc(b)}</span></div>`;
 const coverOf=(c,t,b,film)=>c?`<div class="plate pic"><img src="${esc(c)}" alt="${esc(t)} cover" loading="lazy" referrerpolicy="no-referrer" data-t="${esc(t)}" data-b="${esc(b)}" data-f="${film?1:""}"></div>`:typeset(t,b,film);
 document.addEventListener("error",e=>{const i=e.target;if(i.tagName==="IMG"&&i.dataset.t!==undefined&&i.closest(".plate"))i.closest(".plate").outerHTML=typeset(i.dataset.t,i.dataset.b,!!i.dataset.f);},true);
@@ -855,16 +935,16 @@ function starInput(box,v){
   p.addEventListener("pointerdown",e=>set(at(e)));
   p.addEventListener("keydown",e=>{const d={ArrowRight:.5,ArrowUp:.5,ArrowLeft:-.5,ArrowDown:-.5}[e.key];if(d){e.preventDefault();set(Math.min(5,Math.max(0,st.v+d)));}});
   clr.addEventListener("click",()=>set(0));set(v||0);return st;}
-async function findBooks(q){const r=await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=8&fields=title,author_name,first_publish_year,cover_i`);if(!r.ok)throw 0;const j=await r.json();
-  return (j.docs||[]).map(d=>({title:String(d.title||"").slice(0,200),by:(d.author_name||[]).slice(0,2).join(", ").slice(0,200),year:d.first_publish_year?String(d.first_publish_year):"",cover:d.cover_i?`https://covers.openlibrary.org/b/id/${Number(d.cover_i)}-L.jpg`:""}));}
+async function findBooks(q){const r=await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=8&fields=key,title,author_name,first_publish_year,cover_i`);if(!r.ok)throw 0;const j=await r.json();
+  return (j.docs||[]).map(d=>({ref:/^\/works\/OL\d+W$/.test(d.key||"")?"ol-"+d.key.slice(7):"",title:String(d.title||"").slice(0,200),by:(d.author_name||[]).slice(0,2).join(", ").slice(0,200),year:d.first_publish_year?String(d.first_publish_year):"",cover:d.cover_i?`https://covers.openlibrary.org/b/id/${Number(d.cover_i)}-L.jpg`:""}));}
 const okCover=c=>/^https:\/\/(covers\.openlibrary\.org|upload\.wikimedia\.org)\/[A-Za-z0-9\/._%,()~+-]+$/.test(c)&&c.length<=300?c:"";
 async function findFilms(q){
   const r=await fetch(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(q+" film")}&gsrlimit=12&prop=pageimages%7Cdescription&piprop=thumbnail&pithumbsize=330`);if(!r.ok)throw 0;
   const j=await r.json(),pages=Object.values(j.query?.pages||{}).sort((a,b)=>a.index-b.index);
   return pages.filter(p=>/\bfilm\b/i.test(p.description||"")&&!/\bfilm series\b|\bfranchise\b/i.test(p.description||"")).slice(0,8).map(p=>{const d=p.description||"",y=(d.match(/\b(18|19|20)\d{2}\b/)||[""])[0],by=(d.match(/\bby (.+)$/i)||["",""])[1];
-    return {title:String(p.title||"").replace(/ \((\d{4} )?(American |British |French )?film\)$/i,"").slice(0,200),by:by.replace(/\.$/,"").slice(0,200),year:y,cover:okCover(p.thumbnail?.source||"")};});}
+    return {ref:p.pageid?"wp-"+Number(p.pageid):"",title:String(p.title||"").replace(/ \((\d{4} )?(American |British |French )?film\)$/i,"").slice(0,200),by:by.replace(/\.$/,"").slice(0,200),year:y,cover:okCover(p.thumbnail?.source||"")};});}
 
-function adder(box,kind,done){
+function adder(box,kind,done,pre){
   const film=kind==="film",canSearch=true;
   box.innerHTML=`<div class="adder">
     ${canSearch?`<form class="sform" novalidate><label for="q-${kind}">${film?"Search for a film":"Search for a book"}</label><div class="srow"><input id="q-${kind}" autocomplete="off" placeholder="${film?"Title":"Title or author"}"><button class="btn sm" type="submit">Search</button></div></form>
@@ -873,6 +953,7 @@ function adder(box,kind,done){
     <p style="margin:8px 0 0"><button class="linkbtn" type="button" data-cancel>Cancel</button></p></div>`;
   const pickBox=box.querySelector("[data-pick]"),res=box.querySelector(".results"),stl=box.querySelector("[data-st]"),sf=box.querySelector(".sform");
   box.querySelector("[data-cancel]").addEventListener("click",()=>{box.innerHTML="";});
+  if(pre&&sf){sf.hidden=true;}
   const choose=item=>{if(sf){sf.hidden=true;res.innerHTML="";stl.hidden=true;box.querySelector("[data-manual]").parentNode.hidden=true;}
     const manual=!item;
     pickBox.innerHTML=`<form class="pform" novalidate>
@@ -891,10 +972,11 @@ function adder(box,kind,done){
       const it=manual?{title:f[`mt-${kind}`].value.trim(),by:f[`mb-${kind}`].value.trim(),year:f[`my-${kind}`].value.trim().replace(/\D/g,"").slice(0,4),cover:lk}:item;
       if(!it.title){err.textContent="Add a title first.";err.hidden=false;return;}
       const b=f.querySelector('button[type="submit"]');b.disabled=true;b.textContent="Putting it on your shelf…";
-      try{await add("shelf",{uid:me.uid,kind,title:it.title,by:it.by||"",year:it.year||"",cover:it.cover||"",stars:st.v,text:f[`w-${kind}`].value.trim().slice(0,3000)});
+      try{await add("shelf",{uid:me.uid,kind,ref:it.ref||"",title:it.title,by:it.by||"",year:it.year||"",cover:it.cover||"",stars:st.v,text:f[`w-${kind}`].value.trim().slice(0,3000)});
         box.innerHTML=`<div class="mk adder" role="status">${film?ART_SCREEN:ART_READ}<div><p class="done">It’s on your shelf.</p><p class="sub"><i>${esc(it.title)}</i></p></div></div>`;
         setTimeout(done,2600);}
       catch(x){b.disabled=false;b.textContent="Put it on my shelf";err.textContent="Something went wrong. Please try again.";err.hidden=false;}});};
+  if(pre){choose(pre);return;}
   if(!canSearch){choose(null);return;}
   box.querySelector("[data-manual]").addEventListener("click",()=>choose(null));
   let found=[];
@@ -907,29 +989,29 @@ function adder(box,kind,done){
   res.addEventListener("click",async e=>{const b=e.target.closest("button[data-i]");if(!b)return;choose({...found[b.dataset.i]});});
   sf.querySelector("input").focus();}
 
-async function showReader(uid){
+async function showReader(uid,key){key=key||"reader-"+uid;
   const B=document.getElementById("readerBody");B.innerHTML=`<p class="quiet">Opening the shelf…</p>`;
   try{const [p,marks,items,fol,fing]=await Promise.all([getDoc("profiles",uid),query("marks","uid",uid),query("shelf","uid",uid),query("follows","to",uid),query("follows","from",uid)]);
-    if(location.hash.slice(1)!=="reader-"+uid)return;
+    if(location.hash.slice(1)!==key)return;
     const own=!!me&&me.uid===uid,name=p?.name||marks[0]?.name||"A reader",following=!!me&&fol.some(f=>f.from===me.uid);
     document.title=name+"’s shelf · Afterword Club";
     const founder=!!DB.hostUid&&uid===DB.hostUid;
     if(founder){const seen=new Set(marks.map(m=>m.work));
       [...reads.map(w=>["read",w]),...screens.map(w=>["screen",w])].forEach(([k,w],i)=>{const id=k+"-"+w.no;if(w.mark&&!seen.has(id))marks.push({work:id,stars:w.mark,at:"2026-09-"+String(1+Number(w.no)).padStart(2,"0")+"T12:00:00Z"});
         else if(w.mark){const m=marks.find(m=>m.work===id);m.stars=w.mark;}});}
-    const all=[...marks.map(m=>{const [k,no]=m.work.split("-"),w=(k==="read"?reads:screens).find(x=>x.no===no);return w&&{kind:k==="read"?"book":"film",href:"#"+m.work,title:w.ti,by:w.by,cover:w.img,stars:m.stars,club:(k==="read"?"Read":"Screen")+" #"+no,at:m.at};}).filter(Boolean),
+    const all=[...marks.map(m=>{const [k,no]=m.work.split("-"),w=(k==="read"?reads:screens).find(x=>x.no===no);return w&&{kind:k==="read"?"book":"film",href:"#"+m.work,title:w.ti,by:w.by,cover:w.img,stars:m.stars,club:(k==="read"?"Club read":"Club screen")+" #"+no,at:m.at};}).filter(Boolean),
       ...items.map(s=>({kind:s.kind,href:"#shelf-"+s.id,title:s.title,by:s.by,cover:s.cover,stars:s.stars,club:"",at:s.at}))].sort((a,b)=>a.at<b.at?1:-1);
     const tile=(x,j,film)=>`<a class="work" style="--i:${j}" href="${esc(x.href)}"><div class="${film?"hang":"ledge"}">${coverOf(x.cover,x.title,x.by,film)}</div><div class="cap">${x.club?`<div class="no cl">${esc(x.club)}</div>`:""}${x.stars?`<div class="no">${stars(x.stars,"sm")}</div>`:""}<div class="t"><i>${esc(x.title)}</i></div><div class="b">${esc(x.by)}</div></div></a>`;
     const row=(kind,i)=>{const list=all.filter(x=>x.kind===kind),film=kind==="film";
       if(!list.length&&!own)return "";
-      return `<section class="psec"><div class="psh"><h2>${film?"Screens":"Reads"}</h2>${own?`<button class="linkbtn" type="button" data-add="${kind}">${film?"Add a film":"Add a book"}</button>`:""}</div>
+      return `<section class="psec"><div class="psh"><h2>${film?"Films":"Books"}</h2>${own?`<button class="linkbtn" type="button" data-add="${kind}">${film?"Add a film":"Add a book"}</button>`:""}</div>
         <div data-adder="${kind}"></div>
         ${film?(list.length?`<div class="mini">${list.map((x,j)=>tile(x,j,true)).join("")}</div>`:`<p class="quiet" style="margin:0">No films here yet.</p>`)
           :`<div class="pshelf">${list.length?`<div class="mini">${list.map((x,j)=>tile(x,j,false)).join("")}</div>`:`<div class="mini"><div class="catcell"><div class="ledge"><div class="catspot"></div></div></div></div><p class="quiet" style="margin:14px 0 0">No books here yet. He’s keeping the shelf warm.</p>`}</div>`}</section>`;};
     const n=k=>all.filter(x=>x.kind===k).length;
     B.innerHTML=`<div class="label">Library card</div><h1>${esc(name)}</h1>
-      <p class="meta">${founder?"Founder of the club":p?.since?`Member since ${esc(p.since)}`:""}</p>
-      <div class="counts"><span><b>${n("book")}</b> read${n("book")===1?"":"s"}</span><span><b>${n("film")}</b> screen${n("film")===1?"":"s"}</span><button type="button" data-people="following"><b>${fing.length}</b> following</button><button type="button" data-people="followers"><b>${fol.length}</b> follower${fol.length===1?"":"s"}</button></div>
+      <p class="meta">${p?.user?`@${esc(p.user)} · `:""}${founder?"Founder of the club":p?.since?`On the shelves since ${esc(p.since)}`:""}</p>
+      <div class="counts"><span><b>${n("book")}</b> book${n("book")===1?"":"s"}</span><span><b>${n("film")}</b> film${n("film")===1?"":"s"}</span><button type="button" data-people="following"><b>${fing.length}</b> following</button><button type="button" data-people="followers"><b>${fol.length}</b> follower${fol.length===1?"":"s"}</button></div>
       <div class="pacts">${own?`<button class="linkbtn" type="button" data-rename>Change my name</button><button class="linkbtn" type="button" data-signout>Sign out</button>`
         :`<button class="btn sm${following?" ghost":""}" type="button" data-follow aria-pressed="${following}">${following?"Following":"Follow"}</button>`}</div>
       ${own?`<div data-rn hidden><form id="nameForm2" novalidate style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;max-width:520px;margin-top:12px"><div style="flex:1;min-width:180px"><label for="nmIn2">Your name on the shelves</label><input id="nmIn2" maxlength="40" value="${esc(meName)}"></div><button class="btn ghost sm" type="submit">Save</button></form></div>`:""}
@@ -940,11 +1022,11 @@ async function showReader(uid){
     roam(B.querySelector(".pshelf"));
     B.onclick=async e=>{
       const t=e.target.closest("[data-add],[data-follow],[data-people],[data-rename]");if(!t)return;
-      if(t.dataset.add){const box=B.querySelector(`[data-adder="${t.dataset.add}"]`);if(box.innerHTML)box.innerHTML="";else adder(box,t.dataset.add,()=>{wakeCat=true;showReader(uid).then(()=>{wakeCat=false;});});return;}
+      if(t.dataset.add){const box=B.querySelector(`[data-adder="${t.dataset.add}"]`);if(box.innerHTML)box.innerHTML="";else adder(box,t.dataset.add,()=>{wakeCat=true;showReader(uid,key).then(()=>{wakeCat=false;});});return;}
       if(t.hasAttribute("data-rename")){const r=B.querySelector("[data-rn]");r.hidden=!r.hidden;if(!r.hidden)r.querySelector("input").focus();return;}
-      if(t.hasAttribute("data-follow")){if(!me||!meName){startAuth();openCard();return;}
+      if(t.hasAttribute("data-follow")){if(!me||!meName||!meUser){startAuth();openCard();return;}
         t.disabled=true;const fid=me.uid+"_"+uid;
-        try{if(following)await del("follows",fid);else await put("follows",fid,{from:me.uid,to:uid});showReader(uid);}catch(x){t.disabled=false;}return;}
+        try{if(following)await del("follows",fid);else await put("follows",fid,{from:me.uid,to:uid});showReader(uid,key);}catch(x){t.disabled=false;}return;}
       if(t.dataset.people){const box=B.querySelector("[data-plist]"),which=t.dataset.people;
         if(box.dataset.w===which){box.innerHTML="";box.dataset.w="";return;}box.dataset.w=which;
         const ids=(which==="followers"?fol.map(f=>f.from):fing.map(f=>f.to));
@@ -964,7 +1046,7 @@ async function showItem(id){
   back.href="#reader-"+s.uid;back.textContent=`← ${name}’s shelf`;
   document.title=`${s.title} · ${name}’s shelf · Afterword Club`;
   body.innerHTML=`<div class="side">${coverOf(s.cover,s.title,s.by,film)}</div><div>
-    <div class="label">${film?"Screen":"Read"} · on <a class="wname" href="#reader-${esc(s.uid)}">${esc(name)}</a>’s shelf</div>
+    <div class="label">${film?"Film":"Book"} · on <a class="wname" href="#reader-${esc(s.uid)}">${esc(name)}</a>’s shelf</div>
     <h1>${esc(s.title)}</h1><p class="by">${esc([s.by,s.year].filter(Boolean).join(" · "))}</p>
     <div class="review"><h2>${esc(name)}’s words</h2>${s.text?s.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(""):`<p class="wait">No words, just the ${film?"film":"book"}.</p>`}
     ${s.stars?`<div class="mine"><span class="nmk">${esc(name)}</span>${stars(s.stars,"big")}<span class="num">${fmt(s.stars)} / 5</span></div>`:""}</div>
@@ -975,29 +1057,125 @@ async function showItem(id){
   if(!own)return;
   const f=document.getElementById("iform"),st=starInput(f.querySelector("[data-stars]"),s.stars),err=f.querySelector(".err"),d=document.getElementById("idel");
   f.addEventListener("submit",async e=>{e.preventDefault();const b=f.querySelector('button[type="submit"]');b.disabled=true;b.textContent="Saving…";
-    try{await put("shelf",id,{uid:s.uid,kind:s.kind,title:s.title,by:s.by||"",year:s.year||"",cover:s.cover||"",stars:st.v,text:f.itext.value.trim().slice(0,3000)});showItem(id);}
+    try{await put("shelf",id,{uid:s.uid,kind:s.kind,ref:s.ref||"",title:s.title,by:s.by||"",year:s.year||"",cover:s.cover||"",stars:st.v,text:f.itext.value.trim().slice(0,3000)});showItem(id);}
     catch(x){b.disabled=false;b.textContent="Save changes";err.textContent="Something went wrong. Please try again.";err.hidden=false;}});
   d.addEventListener("click",async()=>{if(!d.dataset.sure){d.dataset.sure="1";d.textContent="Take it off for good? Tap again";return;}
     d.disabled=true;try{await del("shelf",id);location.hash="reader-"+s.uid;}catch(x){d.disabled=false;d.textContent="Couldn’t remove. Try again";delete d.dataset.sure;}});}
 
+/* La Médiathèque: one search for books, films and members, and a page for every book and film */
+async function queryIn(coll,field,values){if(!values.length)return [];
+  const r=await api(":runQuery",{method:"POST",body:JSON.stringify({structuredQuery:{from:[{collectionId:coll}],where:{fieldFilter:{field:{fieldPath:field},op:"IN",value:{arrayValue:{values:values.slice(0,30).map(v=>({stringValue:v}))}}}}}})});
+  return (r||[]).filter(x=>x.document).map(x=>parse(x.document));}
+let allProfiles=null;
+async function profiles(){if(allProfiles)return allProfiles;const r=await api("/profiles?pageSize=300");allProfiles=(r?.documents||[]).map(parse);setTimeout(()=>{allProfiles=null;},60000);return allProfiles;}
+const mcache={};
+const M={k:"book",q:"",sel:-1,seq:0};
+const mIn=document.getElementById("mIn"),mRes=document.getElementById("mRes"),mSt=document.getElementById("mSt"),mForm=document.getElementById("mForm");
+const hint={book:"Type a title or an author.",film:"Type a film’s title.",member:"Type a name or a @username."};
+const plural=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
+async function msearch(){const q=mIn.value.trim(),k=M.k,my=++M.seq;M.sel=-1;
+  if(!q){mRes.innerHTML="";mSt.textContent=hint[k];mStage.classList.remove("has");return;}
+  mSt.textContent="Searching the shelves…";
+  try{let rows=[];
+    if(k==="member"){const qq=q.toLowerCase().replace(/^@/,"");
+      const ps=(await profiles()).filter(p=>(p.name||"").toLowerCase().includes(qq)||(p.user||"").includes(qq));
+      rows=ps.slice(0,12).map(p=>({href:"#reader-"+p.id,t:p.name,by:p.user?"@"+p.user:"",on:p.id===DB.hostUid?"Founder":"",member:1}));}
+    else{const film=k==="film",club=(film?screens:reads).filter(w=>(w.ti+" "+w.by).toLowerCase().includes(q.toLowerCase()));
+      const found=(await (film?findFilms(q):findBooks(q))).filter(x=>x.ref);
+      found.forEach(x=>{mcache[x.ref]={...x,kind:k};});
+      const counts={};if(LIVE)try{(await queryIn("shelf","ref",found.map(x=>x.ref))).forEach(d=>{counts[d.ref]=(counts[d.ref]||0)+1;});}catch(e){}
+      const clubT=new Set(club.map(w=>w.ti.toLowerCase()));
+      rows=[...club.map(w=>({href:`#${film?"screen":"read"}-${w.no}`,t:w.ti,by:w.by,cover:w.img,film,on:`Club ${film?"screen":"read"} #${w.no}`,cl:1})),
+        ...found.filter(x=>!clubT.has(x.title.toLowerCase())).map(x=>({href:"#m-"+x.ref,t:x.title,by:x.by,cover:x.cover,film,on:counts[x.ref]?"on "+plural(counts[x.ref],"shelf").replace("shelfs","shelves"):""}))];}
+    if(my!==M.seq)return;
+    mSt.textContent=rows.length?"":"Nothing found. Try another spelling.";
+    M.rows=rows;mStage.classList.toggle("has",!!rows.length);if(rows.length)mprev(0);
+    mRes.innerHTML=rows.map((r,i)=>`<li><a href="${esc(r.href)}" data-i="${i}"><span>${esc(r.t)}${r.by?` <span class="by">· ${esc(r.by)}</span>`:""}</span><span class="${r.cl?"cl":"on"}">${esc(r.on)}</span></a></li>`).join("");}
+  catch(e){if(my===M.seq){mSt.textContent="The catalogue couldn’t be reached just now. Try again in a moment.";mRes.innerHTML="";}}}
+const mStage=document.getElementById("mStage"),mPrev=document.getElementById("mPrev");
+const peeks={};
+function peekOf(uid){return peeks[uid]??=Promise.all([query("marks","uid",uid),query("shelf","uid",uid),query("follows","to",uid)]).then(([mk,it,fo])=>{
+  const list=[...mk.map(m=>{const [k,no]=m.work.split("-"),w=(k==="read"?reads:screens).find(x=>x.no===no);return w&&{kind:k==="read"?"book":"film",title:w.ti,by:w.by,cover:w.img,at:m.at,work:m.work};}).filter(Boolean),
+    ...it.map(x=>({kind:x.kind,title:x.title,by:x.by,cover:x.cover,at:x.at}))];
+  if(uid===DB.hostUid){const seen=new Set(list.map(x=>x.work));[...reads.map(w=>["read",w]),...screens.map(w=>["screen",w])].forEach(([k,w])=>{if(w.mark&&!seen.has(k+"-"+w.no))list.push({kind:k==="read"?"book":"film",title:w.ti,by:w.by,cover:w.img,at:"2026-09-"+String(1+Number(w.no)).padStart(2,"0")});});}
+  list.sort((a,b)=>a.at<b.at?1:-1);return {list,followers:fo.length};});}
+function mprev(i){const r=M.rows?.[i];if(!r||M.pi===i&&mPrev.innerHTML)return;M.pi=i;
+  if(r.member){const uid=r.href.slice(8);
+    mPrev.innerHTML=`<div class="label">Library card</div><p class="ti" style="margin-top:6px">${esc(r.t)}</p>${r.by?`<p class="handle">${esc(r.by)}</p>`:""}<p class="handle" data-pc></p><div class="peek" data-pk></div><a class="open" href="${esc(r.href)}">Visit the shelf →</a>`;
+    peekOf(uid).then(d=>{if(M.pi!==i||!mPrev.querySelector("[data-pk]"))return;const nb=d.list.filter(x=>x.kind==="book").length,nf=d.list.length-nb;
+      mPrev.querySelector("[data-pc]").textContent=`${uid===DB.hostUid?"Founder of the club · ":""}${nb} book${nb===1?"":"s"} · ${nf} film${nf===1?"":"s"} · ${d.followers} follower${d.followers===1?"":"s"}`;
+      mPrev.querySelector("[data-pk]").innerHTML=d.list.length?d.list.slice(0,6).map(x=>`<div class="${x.kind==="film"?"hang":"ledge"}">${coverOf(x.cover,x.title,x.by,x.kind==="film")}</div>`).join(""):`<p class="quiet" style="grid-column:1/-1;margin:0">An empty shelf, for now.</p>`;}).catch(()=>{});
+    return;}
+  mPrev.innerHTML=`${coverOf(r.cover,r.t,r.by,r.film)}<p class="ti">${esc(r.t)}</p>${r.by?`<p class="by">${esc(r.by)}</p>`:""}${r.on?`<p class="on">${esc(r.on)}</p>`:""}<a class="open" href="${esc(r.href)}">${r.member?"Visit the shelf →":"Open →"}</a>`;}
+mRes.addEventListener("mouseover",e=>{const a=e.target.closest("a[data-i]");if(a)mprev(Number(a.dataset.i));});
+mRes.addEventListener("focusin",e=>{const a=e.target.closest("a[data-i]");if(a)mprev(Number(a.dataset.i));});
+let mT=0;
+mIn.addEventListener("input",()=>{mForm.classList.toggle("typing",!!mIn.value);clearTimeout(mT);mT=setTimeout(msearch,450);});
+mForm.addEventListener("submit",e=>{e.preventDefault();clearTimeout(mT);msearch();});
+document.querySelector(".mtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;M.k=b.dataset.k;
+  document.querySelectorAll(".mtabs button").forEach(x=>x.setAttribute("aria-selected",String(x===b)));mIn.focus();msearch();});
+mIn.addEventListener("keydown",e=>{const a=[...mRes.querySelectorAll("a")];if(!a.length)return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();M.sel=(M.sel+(e.key==="ArrowDown"?1:-1)+a.length)%a.length;a.forEach((x,i)=>x.classList.toggle("sel",i===M.sel));a[M.sel].scrollIntoView({block:"nearest"});mprev(M.sel);}
+  else if(e.key==="Enter"&&M.sel>=0){e.preventDefault();location.hash=a[M.sel].getAttribute("href");}});
+{const c=document.querySelector(".mcat");c.innerHTML=ROAM_CAT+`<span class="prr" aria-hidden="true" style="position:absolute;right:0;top:-18px;font:italic 400 16px 'Cormorant Garamond',serif;color:var(--wine);opacity:0">prrr</span>`;
+  c.classList.add("rcat");c.dataset.pose="curl";c.style.position="absolute";
+  c.addEventListener("click",()=>{c.classList.remove("purr");void c.offsetWidth;c.classList.add("purr");c.dataset.pose="sit";setTimeout(()=>{c.classList.remove("purr");c.dataset.pose="curl";},2600);});}
+
+async function workMeta(ref,items){if(mcache[ref])return mcache[ref];
+  const s=items.find(x=>x.ref===ref);if(s)return mcache[ref]={ref,kind:s.kind,title:s.title,by:s.by,year:s.year,cover:s.cover};
+  const [src,id]=ref.split("-");
+  if(src==="ol"){const w=await (await fetch(`https://openlibrary.org/works/${id}.json`)).json();let by="";
+    try{const a=w.authors?.[0]?.author?.key;if(/^\/authors\/OL\d+A$/.test(a||""))by=(await (await fetch(`https://openlibrary.org${a}.json`)).json()).name||"";}catch(e){}
+    const c=(w.covers||[]).find(x=>x>0);
+    return mcache[ref]={ref,kind:"book",title:String(w.title||"").slice(0,200),by:String(by).slice(0,200),year:String(w.first_publish_date||"").match(/\d{4}/)?.[0]||"",cover:c?`https://covers.openlibrary.org/b/id/${Number(c)}-L.jpg`:""};}
+  const j=await (await fetch(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&pageids=${Number(id)}&prop=pageimages%7Cdescription&piprop=thumbnail&pithumbsize=330`)).json();
+  const p=Object.values(j.query?.pages||{})[0]||{},d=p.description||"";
+  return mcache[ref]={ref,kind:"film",title:String(p.title||"").replace(/ \((\d{4} )?(American |British |French )?film\)$/i,"").slice(0,200),by:((d.match(/\bby (.+)$/i)||["",""])[1]).replace(/\.$/,"").slice(0,200),year:(d.match(/\b(18|19|20)\d{2}\b/)||[""])[0],cover:okCover(p.thumbnail?.source||"")};}
+async function showWork(ref){
+  const key="m-"+ref;home.hidden=true;det.hidden=false;window.scrollTo(0,0);
+  back.href="#mediatheque";back.textContent="← La Médiathèque";body.innerHTML=`<p class="quiet">Opening…</p>`;
+  try{const items=await query("shelf","ref",ref),w=await workMeta(ref,items);
+    if(location.hash.slice(1)!==key)return;
+    const film=w.kind==="film",mine=me?items.find(x=>x.uid===me.uid):null,rated=items.filter(x=>x.stars>0);
+    const ppl=await Promise.all(items.map(x=>profOf(x.uid)));
+    items.forEach((x,i)=>x.p=ppl[i]);items.sort((a,b)=>a.at<b.at?1:-1);
+    document.title=w.title+" · La Médiathèque · Afterword Club";
+    body.innerHTML=`<div class="side">${coverOf(w.cover,w.title,w.by,film)}</div><div>
+      <div class="label">${film?"Film":"Book"}${items.length?` · on ${plural(items.length,"shelf").replace("shelfs","shelves")}`:""}</div>
+      <h1>${esc(w.title)}</h1><p class="by">${esc([w.by,w.year].filter(Boolean).join(" · "))}</p>
+      ${rated.length?`<section class="club"><h2>The readers’ mark</h2>${clubHTML(rated)}</section>`:""}
+      <div class="leave" id="wadd" style="margin-top:28px">${mine?`<p class="quiet" style="margin:0">It’s on <a class="wname" href="#shelf-${esc(mine.id)}" style="text-decoration:underline">your shelf</a>.</p>`
+        :`<button class="btn" type="button" data-wadd>Add to my shelf</button><div data-adder="w"></div>`}</div>
+      <div class="said"><h3>${items.length?"On the shelves":"Not on any shelf yet"}</h3>${items.length?`<ul class="ulist">${items.map(x=>`<li><div class="who"><b><a class="wname" href="#reader-${esc(x.uid)}">${esc(x.p.name)}</a></b>${x.p.user?`<span class="handle">@${esc(x.p.user)}</span>`:""}${x.stars?stars(x.stars,"sm"):""}<time>${esc(day(x.at))}</time></div>${x.text?`<p>${esc(x.text.length>420?x.text.slice(0,420).trim()+"…":x.text)}</p>`:""}${x.text&&x.text.length>420?`<a class="more" href="#shelf-${esc(x.id)}">Read all of it</a>`:""}</li>`).join("")}</ul>`:`<p class="quiet">Be the first to put it on your shelf.</p>`}</div></div>`;
+    play(det);last=key;
+    const b=body.querySelector("[data-wadd]");
+    if(b)b.addEventListener("click",()=>{if(!me||!meName||!meUser){startAuth();openCard();window.scrollTo({top:0,behavior:"smooth"});return;}
+      b.hidden=true;adder(body.querySelector('[data-adder="w"]'),w.kind,()=>showWork(ref),{ref,title:w.title,by:w.by,year:w.year,cover:w.cover});});}
+  catch(e){body.innerHTML=`<p class="quiet">This page couldn’t open just now. Please try again later.</p>`;}}
+async function showHandle(u){const d=await getDoc("usernames",u);if(location.hash.slice(1)!=="@"+u)return;
+  if(d?.uid){const subs_=[...document.querySelectorAll(".sub")];subs_.forEach(x=>x.hidden=x.id!=="reader");gals.forEach(x=>x.hidden=true);showReader(d.uid,"@"+u);}
+  else document.getElementById("readerBody").innerHTML=`<p class="quiet">No reader goes by @${esc(u)}.</p>`;}
+
 /* ---------- pages ---------- */
 const home=document.getElementById("home"),det=document.getElementById("detail"),body=document.getElementById("dbody"),back=document.getElementById("dback");
 const subs=[...document.querySelectorAll(".sub")],gals=[...document.querySelectorAll(".g")],links=[...document.querySelectorAll(".menu a")];
-const names={"rendez-vous":"Rendez-vous",about:"About",atelier:"Atelier",contact:"Contact",host:"Host",reader:"Shelf"};
+const names={mediatheque:"La Médiathèque","rendez-vous":"Rendez-vous",about:"About",atelier:"Atelier",contact:"Contact",host:"Host",reader:"Shelf"};
 const play=el=>{el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter");};
 let last=null;
 function show(){
   let h=location.hash.slice(1);if(h==="shop"){history.replaceState(null,"","#atelier");h="atelier";}
   links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));
-  const m=h.match(/^(read|screen)-(\d{3})$/),rd=h.match(/^reader-([A-Za-z0-9]+)$/),si=h.match(/^shelf-([A-Za-z0-9]+)$/);
+  const m=h.match(/^(read|screen)-(\d{3})$/),rd=h.match(/^reader-([A-Za-z0-9]+)$/)||h.match(/^@([a-z0-9._]{2,20})$/),si=h.match(/^shelf-([A-Za-z0-9]+)$/),mw=h.match(/^m-((ol|wp)-[A-Za-z0-9]+)$/);
   if(si){if(LIVE)showItem(si[1]);else location.hash="";return;}
+  if(mw){showWork(mw[1]);return;}
   if(!m){det.hidden=true;home.hidden=false;
     const sub=subs.find(x=>x.id===(rd?"reader":h));
     subs.forEach(x=>x.hidden=x!==sub);gals.forEach(x=>x.hidden=!!sub);
-    document.title=sub?names[h]+" · Afterword Club":"Afterword Club";
+    document.title=sub?names[rd?"reader":h]+" · Afterword Club":"Afterword Club";
     const view=sub?h:"home";if(view!==last){play(sub||home);last=view;}
     if(sub)window.scrollTo(0,0);else if(h)document.getElementById(h)?.scrollIntoView();
-    if(rd){if(LIVE)showReader(rd[1]);else document.getElementById("readerBody").innerHTML="";}
+    if(rd){if(!LIVE)document.getElementById("readerBody").innerHTML="";else if(h[0]==="@")showHandle(rd[1]);else showReader(rd[1]);}
+    if(h==="mediatheque")setTimeout(()=>mIn.focus({preventScroll:true}),400);
     return;}
   const list=m[1]==="read"?reads:screens,w=list.find(x=>x.no===m[2]);
   if(!w){location.hash="";return;}
@@ -1019,7 +1197,7 @@ function show(){
 }
 let reTimer;function rerender(){clearTimeout(reTimer);reTimer=setTimeout(()=>{const h=location.hash.slice(1);
   if(/^(read|screen)-\d{3}$/.test(h)){if(cur.id===h)paintLeave(h);loadMarks(h,true);}
-  else if(/^reader-/.test(h))showReader(h.slice(7));else if(/^shelf-/.test(h))showItem(h.slice(6));},60);}
+  else if(/^reader-/.test(h))showReader(h.slice(7));else if(/^shelf-/.test(h))showItem(h.slice(6));else if(/^@/.test(h))showHandle(h.slice(1));else if(/^m-/.test(h))showWork(h.slice(2));},60);}
 addEventListener("hashchange",show);show();
 {let w=null;try{w=localStorage.getItem("aw-member")||localStorage.getItem("aw-host")}catch(e){}if(w||location.hash==="#host")startAuth();else paintCard();}
 
