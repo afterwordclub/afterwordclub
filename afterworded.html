@@ -305,7 +305,8 @@ const ht=(id,c,s)=>`<pattern id="${id}" width="${s}" height="${s}" patternUnits=
 const torn=(x0,y0,x1,y1,seed)=>{let d=`M${x0} ${y0}`;for(let x=x0;x<=x1;x+=11)d+=` L${x} ${y0+((x*seed)%9)-4}`;d+=` L${x1} ${y1}`;for(let x=x1;x>=x0;x-=11)d+=` L${x} ${y1+((x*(seed+3))%9)-4}`;return d+"Z";};
 const tape=(x,y,r)=>`<g transform="rotate(${r} ${x+48} ${y+12})"><rect class="pc" style="--d:1.5s;--y:-20px" x="${x}" y="${y}" width="96" height="24" fill="${PAPER}" opacity=".7"/></g>`;
 const sticker=(k,x,y,r,bg,fg,d)=>`<g transform="translate(${x} ${y})"><g class="stk pc" style="--d:${d}s;--y:0px;--r:20deg"><g><g transform="rotate(${r})"><circle r="34" fill="${bg}" stroke="${INK}" stroke-width="1.5"/><g transform="translate(-20 -20) scale(1.66)">${k==="identity"?SY.identity(fg,bg):SY[k](fg)}</g></g></g></g></g>`;
-document.getElementById("poster").innerHTML=`<defs>${ht("hp",POM,7)}${ht("hi",INK,.85)}${ht("hc",INK,5)}</defs>
+const corner=(x,y,r,d)=>`<g transform="translate(${x} ${y}) rotate(${r})"><g class="pc" style="--d:${d}s;--y:-14px;--r:0deg"><path d="M-58 -14 L-53 -10 L-46 -5 L-41 -1 L-46 3 L-41 7 L-46 12 L46 12 L41 8 L46 4 L41 0 L46 -4 L41 -8 L46 -12Z" fill="#d9caa9" opacity=".93" filter="url(#tsh)"/><rect x="-55" y="-14" width="110" height="28" fill="url(#tapeg)" opacity=".28"/></g></g>`;
+document.getElementById("poster").innerHTML=`<defs>${ht("hp",POM,7)}${ht("hi",INK,.85)}${ht("hc",INK,5)}<filter id="tsh" x="-20%" y="-40%" width="140%" height="180%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-opacity=".22"/></filter><linearGradient id="tapeg" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c9bba0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
 <rect class="pc" style="--d:.05s" x="10" y="10" width="500" height="600" fill="${CON}"/>
 <g class="pc" style="--d:.2s;--x:-30px;--y:0px"><rect x="10" y="10" width="500" height="600" fill="url(#hc)" opacity=".12"/></g>
 <circle class="pc" style="--d:.35s;--y:-40px" cx="330" cy="190" r="150" fill="url(#hp)"/>
@@ -314,9 +315,9 @@ document.getElementById("poster").innerHTML=`<defs>${ht("hp",POM,7)}${ht("hi",IN
 <g class="pc" style="--d:.9s;--x:-40px;--y:0px"><g transform="translate(250 380) scale(7.4)"><path d="M13.5 2.5c-3.6 0-6 2.6-6 6 0 1.6.4 2.6-.6 3.8L5.4 14.2c.6.4 1.4.4 1.8.8-.4.8.2 1.2.6 1.4-.3.9.1 1.6 1.2 1.6 1.6 0 2.5.6 2.5 2.2V30h8v-12.2c1.4-1.8 2-3.8 2-6.2 0-5-3.2-9.1-8-9.1z" fill="url(#hi)"/></g></g>
 <rect class="pc" style="--d:1.05s;--x:30px;--y:0px;mix-blend-mode:multiply" x="10" y="520" width="500" height="90" fill="${POM}"/>
 <text class="pc" style="--d:1.15s;--y:20px" x="16" y="604" font-family="Anton" font-size="120" fill="${INK}" letter-spacing="-2">Nº 01</text>
-<text class="pc" style="--d:1.25s" x="300" y="590" font-family="Instrument Serif" font-style="italic" font-size="30" fill="${PAPER}">coming soon</text>
-${tape(26,40,-10)}${tape(380,330,14)}
-`;
+
+
+${corner(18,22,-40,1.5)}${corner(502,22,40,1.6)}${corner(18,598,40,1.7)}${corner(502,598,-40,1.8)}`;
 /* stickers wobble when tapped too */
 document.getElementById("poster").addEventListener("click",e=>{const s=e.target.closest(".stk");if(!s)return;const g=s.firstElementChild;g.style.transformBox="fill-box";g.style.transformOrigin="center";g.style.animation="none";void g.getBoundingClientRect();g.style.animation="wob .6s ease-in-out";});
 
