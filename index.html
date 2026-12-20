@@ -313,6 +313,81 @@ textarea{min-height:130px;resize:vertical;border:1px solid var(--ink);padding:12
 .shelfp{max-width:900px;margin:0 auto}
 .shelfp h1{font:400 clamp(36px,5vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;margin:8px 0 6px}
 .shelfp .meta{font:400 13px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 18px}
+.month{margin-bottom:clamp(30px,4vw,44px)}.month h3{font:italic 400 19px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--soft);margin:0 0 16px}
+.catcell{align-self:start;max-width:150px}.catbox{display:flex;align-items:flex-end;aspect-ratio:2/3;width:100%;cursor:pointer}
+.catbox.top{position:absolute;bottom:100%;right:-12%;width:82%;aspect-ratio:auto;margin-bottom:-5px;z-index:2;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.work:hover .catbox.top{transform:translateY(-8px) rotate(-1.2deg)}
+.mini.withcat{padding-top:48px}
+.work:hover .catbox.top .hd{transform:translateY(-5px) rotate(-6deg)}.work:hover .catbox.top .open{opacity:1}.work:hover .catbox.top .shut,.work:hover .catbox.top .zz{opacity:0}
+.scat{width:100%;height:auto;overflow:visible}
+.scat .bd{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite}
+.scat .tl{transform-box:view-box;transform-origin:30px 78px;animation:sway2 4.5s ease-in-out infinite alternate}
+.scat .hd{transform-box:view-box;transform-origin:96px 70px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.scat .open{opacity:0;transition:opacity .2s}.scat .shut{transition:opacity .2s}
+.scat .zz{animation:zz 3.6s ease-in-out infinite}.scat .z2{animation:zz 3.6s ease-in-out .5s infinite}
+.catbox:hover .hd,.catbox:focus-visible .hd,.catbox.wake .hd{transform:translateY(-5px) rotate(-6deg)}
+.catbox:hover .open,.catbox:focus-visible .open,.catbox.wake .open{opacity:1}.catbox:hover .shut,.catbox:focus-visible .shut,.catbox.wake .shut{opacity:0}
+.catbox:hover .zz,.catbox.wake .zz,.catbox:focus-visible .zz{opacity:0;animation:none}
+.catbox.wake .hd{animation:wakeup 2.6s both}.catbox.wake .open{animation:wakeeye 2.6s both}.catbox.wake .shut{animation:wakeshut 2.6s both}
+@keyframes breathe{50%{transform:scaleY(1.05)}}
+@keyframes zz{0%,100%{opacity:0;transform:translateY(4px)}40%,70%{opacity:.8;transform:translateY(-3px)}}
+@keyframes wakeup{0%{transform:none}15%,75%{transform:translateY(-5px) rotate(-6deg)}100%{transform:none}}
+@keyframes wakeeye{0%,10%{opacity:0}18%,72%{opacity:1}80%,100%{opacity:0}}
+@keyframes wakeshut{0%,10%{opacity:1}18%,72%{opacity:0}80%,100%{opacity:1}}
+.pshelf{position:relative;padding-top:58px}.catspot{height:110px}
+.rcat{position:absolute;left:0;top:0;z-index:3;cursor:pointer;transition-property:transform;transition-timing-function:linear;-webkit-tap-highlight-color:transparent}
+.rcat svg{display:block;width:100%;height:auto;overflow:visible}
+.rcat.left svg{transform:scaleX(-1)}
+.rcat .p-walk,.rcat .p-back{display:none}
+.rcat[data-pose=walk] .p-curl,.rcat[data-pose=back] .p-curl{display:none}
+.rcat[data-pose=walk] .p-walk,.rcat[data-pose=back] .p-back{display:inline}
+.rcat[data-pose=sit] .hd{transform:translateY(-5px) rotate(-6deg)}.rcat[data-pose=sit] .open{opacity:1}.rcat[data-pose=sit] .shut,.rcat[data-pose=sit] .zz{opacity:0;animation:none}
+.rcat .lg{transform-box:fill-box;transform-origin:50% 0}
+.rcat[data-pose=walk] .lg.a{animation:stepA .5s ease-in-out infinite alternate}.rcat[data-pose=walk] .lg.b{animation:stepA .5s ease-in-out infinite alternate-reverse}
+.rcat[data-pose=walk] .p-walk{animation:bob .25s ease-in-out infinite alternate}
+.rcat .wt{transform-box:view-box;transform-origin:36px 46px;animation:sway2 1.2s ease-in-out infinite alternate}
+.rcat[data-pose=back] .p-back{transform-box:view-box;transform-origin:70px 84px;animation:rollin .5s cubic-bezier(.3,1.5,.5,1) both,wiggle 1.1s ease-in-out .5s infinite alternate}
+.rcat .kick path{transform-box:fill-box;transform-origin:50% 100%;animation:kick .45s ease-in-out infinite alternate}
+.rcat .kick path:nth-child(2n){animation-delay:.22s}
+.rcat .prr{position:absolute;right:0;top:-20px;font:italic 400 16px/1 "Cormorant Garamond",Georgia,serif;color:var(--wine);opacity:0;pointer-events:none}.rcat.left .prr{right:auto;left:0}
+.rcat.purr .prr{animation:prr 2.6s ease-out both}.rcat.purr .p-curl,.rcat.purr .p-back{animation:purr .09s linear infinite}
+@keyframes stepA{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes bob{to{transform:translateY(-1.5px)}}
+@keyframes rollin{from{transform:rotate(-35deg) translateY(-6px)}to{transform:none}}
+@keyframes wiggle{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes kick{to{transform:rotate(14deg)}}
+@keyframes prr{0%{opacity:0;transform:translateY(6px)}20%,70%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes purr{0%{transform:translate(0,0)}50%{transform:translate(.6px,-.4px)}100%{transform:translate(-.5px,.3px)}}
+@media(prefers-reduced-motion:reduce){.rcat *{animation:none!important}}
+.psec{margin-top:clamp(40px,6vw,64px)}
+.psh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px}
+.psh h2{font:500 14px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin:0}
+.mini{--gap:clamp(18px,2.4vw,30px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(130px,40vw),1fr));gap:calc(var(--gap)*1.3) var(--gap)}
+.mini .cap{margin-top:12px}.mini .cap .no{margin-bottom:4px}.mini .cap .cl{color:var(--wine);font-size:12px}
+.mini .cap .t{font:400 16px/1.25 "Cormorant Garamond",Georgia,serif}.mini .cap .b{font:400 12px/1.35 Inter,system-ui,sans-serif;color:var(--soft);margin-top:3px}
+.plate.type{--c:var(--paper);--t:var(--ink);border:1px solid var(--line)}.plate.type.film{--c:#151413;--t:#f5f4f0;border:0}
+.plate.type .ti{overflow-wrap:anywhere}.plate.type .au{text-transform:none;letter-spacing:0;font-size:11px}
+.mini .plate.type .ti{font-size:17px}.mini .plate.type{padding:14% 11%}
+.counts{display:flex;gap:6px 20px;flex-wrap:wrap;font:400 13px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin:0}
+.counts{align-items:center}.counts>*{min-height:32px;display:inline-flex;align-items:center;gap:5px}
+.counts button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;min-height:32px}.counts button:hover{color:var(--ink)}
+.counts b{color:var(--ink);font-weight:500}
+.pacts{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.btn.sm{min-height:40px;padding:0 20px;font-size:13px}
+.people{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px}.people a{font:500 19px/1.4 "Cormorant Garamond",Georgia,serif}
+.emptyp{margin-top:32px;border-top:1px solid var(--ink);padding-top:18px}.emptyp p:first-child{font:italic 400 22px/1.3 "Cormorant Garamond",Georgia,serif;margin:0}.emptyp a{color:var(--ink)}
+.adder{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:18px 0 14px;margin:0 0 28px}
+.srow{display:flex;gap:12px;align-items:end}.srow input{flex:1}
+.results{list-style:none;padding:0;margin:10px 0 0}
+.results button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;cursor:pointer;color:inherit}
+.results img,.results .ph{width:40px;aspect-ratio:2/3;object-fit:cover;background:var(--paper);display:block}
+.results b{display:block;font:500 18px/1.2 "Cormorant Garamond",Georgia,serif}.results small{font:400 12px/1.3 Inter,system-ui,sans-serif;color:var(--soft)}
+.results button:hover b{color:var(--wine)}
+.chosen{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:20px}.chosen b{display:block;font:500 21px/1.2 "Cormorant Garamond",Georgia,serif}.chosen span{font:400 13px Inter,system-ui,sans-serif;color:var(--soft)}
+.mini1 .plate.type .ti{font-size:12px}.mini1 .plate.type .au{font-size:9px}
+.mrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) minmax(0,.7fr);gap:16px;margin-bottom:20px}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+.pform textarea{min-height:110px}
 .entries{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--ink)}
 .entries li{border-bottom:1px solid var(--line)}
 .entries a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:18px 0;text-decoration:none;align-items:start}
@@ -546,7 +621,7 @@ function paintCard(){cb.querySelector(".cdot").hidden=!me;
   if(!LIVE){cp.innerHTML=`<div class="label">Your library card</div><p>Member cards open soon.</p>`;return;}
   if(!me)cp.innerHTML=`<div class="label">Your library card</div><p>Sign in to leave your marks, and keep them all on your own shelf.</p><button class="btn" type="button" data-signin>Continue with Google</button>`;
   else if(!meName)cp.innerHTML=`<div class="label">Your library card</div><p>What should we call you on the shelves?</p><form id="nameForm" novalidate><label for="nmIn">Your name or a nickname</label><input id="nmIn" maxlength="40" autocomplete="nickname" value="${esc((me.displayName||"").split(" ")[0])}"><div class="row"><button class="btn" type="submit">Save</button><button class="linkbtn" type="button" data-signout>Sign out</button></div></form>`;
-  else cp.innerHTML=`<div class="label">Your library card</div><p>Signed in as <b>${esc(meName)}</b>.</p><div class="row"><a class="btn ghost" href="#reader-${esc(me.uid)}" data-close>Your shelf</a><button class="linkbtn" type="button" data-signout>Sign out</button></div>`;}
+  else cp.innerHTML=`<div class="label">Your library card</div><p>Signed in as <b>${esc(meName)}</b>.</p><div class="row"><a class="btn ghost" href="#reader-${esc(me.uid)}" data-close>My shelf</a><button class="linkbtn" type="button" data-signout>Sign out</button></div>`;}
 const openCard=()=>{cp.hidden=false;cb.setAttribute("aria-expanded","true");bp.hidden=true;};
 cb.addEventListener("click",()=>{if(cp.hidden){startAuth();openCard();}else{cp.hidden=true;cb.setAttribute("aria-expanded","false");}});
 document.addEventListener("click",e=>{
@@ -697,20 +772,207 @@ function picker(id,mine){
       {const film=id.startsWith("screen");document.getElementById("leave").innerHTML=`<div class="mk" role="status">${film?ART_SCREEN:ART_READ}<div><p class="done">Thank you, ${esc(meName)}.</p><p class="sub">${mine?"Your mark has been updated.":film?"Your mark is up on the screen.":"Your mark is on the shelf."}</p></div></div>`;}loadMarks(id,true);}
     catch(x){btn.disabled=false;btn.textContent=mine?"Update my mark":"Leave my mark";err.textContent="Something went wrong. Please try again.";err.hidden=false;}});}
 
-/* a member's public shelf */
+/* a member's public shelf: their club marks plus their own reads and screens */
+let wakeCat=false;
+const SHELF_CAT=`<svg class="scat" viewBox="0 0 140 84" aria-hidden="true">
+  <path class="tl" d="M30 78 C10 80 4 62 18 56" fill="none" stroke="#151413" stroke-width="7" stroke-linecap="round"/>
+  <ellipse class="bd" cx="64" cy="64" rx="44" ry="20" fill="#151413"/>
+  <g class="hd"><circle cx="104" cy="58" r="17" fill="#151413"/><path d="M90 50 L93 33 L103 44Z M106 44 L117 33 L119 50Z" fill="#151413"/>
+   <path class="shut" d="M95 60q3.5 3 7 0M107 60q3.5 3 7 0" stroke="#efe9dc" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+   <g class="open"><ellipse cx="98.5" cy="58" rx="3" ry="3.4" fill="#d9b44a"/><ellipse cx="110.5" cy="58" rx="3" ry="3.4" fill="#d9b44a"/><path d="M98.5 55.5v5M110.5 55.5v5" stroke="#151413" stroke-width="1.4"/></g></g>
+  <g class="zz" fill="none" stroke="#6d675f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M118 30h6l-6 7h6"/><path class="z2" d="M127 18h5l-5 6h5"/></g>
+</svg>`;
+/* the shelf cat: sleeps on a book, wanders, rolls over, purrs when tapped */
+const ROAM_CAT=`<svg class="scat" viewBox="0 0 140 84" aria-hidden="true">
+ <g class="p-curl">
+  <path class="tl" d="M30 78 C10 80 4 62 18 56" fill="none" stroke="#151413" stroke-width="7" stroke-linecap="round"/>
+  <ellipse class="bd" cx="64" cy="64" rx="44" ry="20" fill="#151413"/>
+  <g class="hd"><circle cx="104" cy="58" r="17" fill="#151413"/><path d="M90 50 L93 33 L103 44Z M106 44 L117 33 L119 50Z" fill="#151413"/>
+   <path class="shut" d="M95 60q3.5 3 7 0M107 60q3.5 3 7 0" stroke="#efe9dc" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+   <g class="open"><ellipse cx="98.5" cy="58" rx="3" ry="3.4" fill="#d9b44a"/><ellipse cx="110.5" cy="58" rx="3" ry="3.4" fill="#d9b44a"/><path d="M98.5 55.5v5M110.5 55.5v5" stroke="#151413" stroke-width="1.4"/></g></g>
+  <g class="zz" fill="none" stroke="#6d675f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M118 30h6l-6 7h6"/><path class="z2" d="M127 18h5l-5 6h5"/></g>
+ </g>
+ <g class="p-walk" fill="#151413">
+  <path class="wt" d="M36 46 C22 42 16 28 24 16" fill="none" stroke="#151413" stroke-width="6" stroke-linecap="round"/>
+  <rect class="lg a" x="44" y="54" width="7" height="30" rx="3.5"/><rect class="lg b" x="56" y="54" width="7" height="30" rx="3.5"/>
+  <rect class="lg b" x="88" y="54" width="7" height="30" rx="3.5"/><rect class="lg a" x="100" y="54" width="7" height="30" rx="3.5"/>
+  <ellipse cx="74" cy="50" rx="38" ry="15"/>
+  <g class="wh"><circle cx="114" cy="38" r="14"/><path d="M103 30 L105 15 L113 26Z M115 26 L124 15 L126 31Z"/>
+   <ellipse cx="110" cy="38" rx="2.6" ry="3" fill="#d9b44a"/><ellipse cx="120" cy="38" rx="2.6" ry="3" fill="#d9b44a"/></g>
+ </g>
+ <g class="p-back" fill="#151413">
+  <g class="kick" stroke="#151413" stroke-width="7" fill="none" stroke-linecap="round"><path d="M46 58q-6-12 2-19"/><path d="M60 52q-1-13 8-16"/><path d="M84 51q1-12 11-13"/><path d="M96 56q5-10 13-9"/></g>
+  <ellipse cx="68" cy="66" rx="40" ry="17"/>
+  <path d="M30 70 C16 66 12 78 4 76" fill="none" stroke="#151413" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="110" cy="67" r="15"/><path d="M119 56 L134 50 L127 64Z M121 78 L135 84 L122 85Z"/>
+  <path d="M104 63q3-3 6 0M104 72q3-3 6 0" stroke="#efe9dc" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+ </g>
+</svg>`;
+function roam(sh){
+  if(!sh)return;
+  const cat=document.createElement("div");cat.className="rcat";cat.dataset.pose="curl";cat.innerHTML=ROAM_CAT+`<span class="prr" aria-hidden="true">prrr</span>`;
+  cat.setAttribute("role","img");cat.setAttribute("aria-label","The shelf cat");sh.appendChild(cat);
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let at=0,timer=0;
+  const spots=()=>{const t=[...sh.querySelectorAll(".mini > *")];if(!t.length)return [];const top=t[0].offsetTop;return t.filter(x=>x.offsetTop===top);};
+  const pos=i=>{const sp=spots();if(!sp.length)return null;i=Math.max(0,Math.min(i,sp.length-1));const t=sp[i];
+    const w=Math.min(118,t.offsetWidth*.82),h=w*84/140,empty=t.classList.contains("catcell");
+    return {i,w,x:t.offsetLeft+t.offsetWidth*.55-w/2,y:(empty?t.offsetTop+t.offsetHeight:t.offsetTop+5)-h};};
+  let cur=null;
+  const put=(i,ms)=>{const p=pos(i);if(!p)return 0;const d=cur?Math.abs(p.x-cur.x):0;
+    cat.style.width=p.w+"px";cat.style.transitionDuration=(ms??Math.max(900,d*14))+"ms";
+    cat.style.transform=`translate(${p.x}px,${p.y}px)`;at=p.i;cur=p;return ms??Math.max(900,d*14);};
+  const pose=p=>{cat.dataset.pose=p;};
+  const later=(f,ms)=>{clearTimeout(timer);timer=setTimeout(()=>{if(!cat.isConnected)return;if(document.hidden){later(f,2000);return;}f();},ms);};
+  const rest=()=>later(act,6000+Math.random()*7000);
+  const walkTo=i=>{const p=pos(i);if(!p)return rest();cat.classList.toggle("left",p.x<cur.x);pose("sit");
+    later(()=>{pose("walk");const ms=put(i);later(()=>{pose("sit");later(()=>{pose("curl");rest();},1500);},ms);},700);};
+  function act(){const n=spots().length,r=Math.random();
+    if(n>1&&r<.5){let j=at;while(j===at)j=Math.floor(Math.random()*n);walkTo(j);}
+    else if(r<.78){pose("back");later(()=>{pose("curl");rest();},2800);}
+    else{pose("sit");later(()=>{pose("curl");rest();},2600);}}
+  put(0,0);requestAnimationFrame(()=>{cat.style.transitionDuration="";});
+  new ResizeObserver(()=>{if(cat.isConnected)put(at,0);}).observe(sh);
+  cat.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();cat.classList.remove("purr");void cat.offsetWidth;cat.classList.add("purr");
+    if(cat.dataset.pose==="curl")pose("sit");setTimeout(()=>{cat.classList.remove("purr");if(cat.dataset.pose==="sit")pose("curl");},2600);});
+  if(still)return;
+  if(wakeCat){const p0=pos(0);const far=Math.max(0,spots().length-1);put(far,0);later(()=>walkTo(0),900);}else rest();}
+const pn={};
+const nameOf=uid=>(pn[uid]??=getDoc("profiles",uid).then(p=>p?.name||"A reader"));
+const typeset=(t,b,film)=>`<div class="plate type${film?" film":""}"><span class="ti">${esc(t)}</span><span class="au">${esc(b)}</span></div>`;
+const coverOf=(c,t,b,film)=>c?`<div class="plate pic"><img src="${esc(c)}" alt="${esc(t)} cover" loading="lazy" referrerpolicy="no-referrer" data-t="${esc(t)}" data-b="${esc(b)}" data-f="${film?1:""}"></div>`:typeset(t,b,film);
+document.addEventListener("error",e=>{const i=e.target;if(i.tagName==="IMG"&&i.dataset.t!==undefined&&i.closest(".plate"))i.closest(".plate").outerHTML=typeset(i.dataset.t,i.dataset.b,!!i.dataset.f);},true);
+function starInput(box,v){
+  box.innerHTML=`<label>Your stars <span class="opt">(optional)</span></label><div class="pickrow"><div class="pick" role="slider" tabindex="0" aria-label="Your stars" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">${stars(0,"big")}</div><span class="num"></span><button class="linkbtn" type="button" hidden>Clear</button></div>`;
+  const p=box.querySelector(".pick"),fill=p.querySelector(".s1"),out=box.querySelector(".num"),clr=box.querySelector(".linkbtn"),st={v:0};
+  const view=x=>{fill.style.setProperty("--v",x/5*100+"%");out.textContent=x?fmt(x)+" / 5":"";};
+  const at=e=>{const r=p.querySelector(".stars").getBoundingClientRect();return Math.min(5,Math.max(.5,Math.ceil((e.clientX-r.left)/r.width*10)/2));};
+  const set=x=>{st.v=x;p.setAttribute("aria-valuenow",x);p.setAttribute("aria-valuetext",x?fmt(x)+" out of 5 stars":"No stars");view(x);clr.hidden=!x;};
+  p.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")view(at(e));});
+  p.addEventListener("pointerleave",()=>view(st.v));
+  p.addEventListener("pointerdown",e=>set(at(e)));
+  p.addEventListener("keydown",e=>{const d={ArrowRight:.5,ArrowUp:.5,ArrowLeft:-.5,ArrowDown:-.5}[e.key];if(d){e.preventDefault();set(Math.min(5,Math.max(0,st.v+d)));}});
+  clr.addEventListener("click",()=>set(0));set(v||0);return st;}
+async function findBooks(q){const r=await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=8&fields=title,author_name,first_publish_year,cover_i`);if(!r.ok)throw 0;const j=await r.json();
+  return (j.docs||[]).map(d=>({title:String(d.title||"").slice(0,200),by:(d.author_name||[]).slice(0,2).join(", ").slice(0,200),year:d.first_publish_year?String(d.first_publish_year):"",cover:d.cover_i?`https://covers.openlibrary.org/b/id/${Number(d.cover_i)}-L.jpg`:""}));}
+const okCover=c=>/^https:\/\/(covers\.openlibrary\.org|upload\.wikimedia\.org)\/[A-Za-z0-9\/._%,()~+-]+$/.test(c)&&c.length<=300?c:"";
+async function findFilms(q){
+  const r=await fetch(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(q+" film")}&gsrlimit=12&prop=pageimages%7Cdescription&piprop=thumbnail&pithumbsize=330`);if(!r.ok)throw 0;
+  const j=await r.json(),pages=Object.values(j.query?.pages||{}).sort((a,b)=>a.index-b.index);
+  return pages.filter(p=>/\bfilm\b/i.test(p.description||"")&&!/\bfilm series\b|\bfranchise\b/i.test(p.description||"")).slice(0,8).map(p=>{const d=p.description||"",y=(d.match(/\b(18|19|20)\d{2}\b/)||[""])[0],by=(d.match(/\bby (.+)$/i)||["",""])[1];
+    return {title:String(p.title||"").replace(/ \((\d{4} )?(American |British |French )?film\)$/i,"").slice(0,200),by:by.replace(/\.$/,"").slice(0,200),year:y,cover:okCover(p.thumbnail?.source||"")};});}
+
+function adder(box,kind,done){
+  const film=kind==="film",canSearch=true;
+  box.innerHTML=`<div class="adder">
+    ${canSearch?`<form class="sform" novalidate><label for="q-${kind}">${film?"Search for a film":"Search for a book"}</label><div class="srow"><input id="q-${kind}" autocomplete="off" placeholder="${film?"Title":"Title or author"}"><button class="btn sm" type="submit">Search</button></div></form>
+    <p class="quiet" data-st hidden></p><ul class="results"></ul><p style="margin:6px 0 0"><button class="linkbtn" type="button" data-manual>Can’t find it? Add it by hand</button></p>`:""}
+    <div data-pick></div>
+    <p style="margin:8px 0 0"><button class="linkbtn" type="button" data-cancel>Cancel</button></p></div>`;
+  const pickBox=box.querySelector("[data-pick]"),res=box.querySelector(".results"),stl=box.querySelector("[data-st]"),sf=box.querySelector(".sform");
+  box.querySelector("[data-cancel]").addEventListener("click",()=>{box.innerHTML="";});
+  const choose=item=>{if(sf){sf.hidden=true;res.innerHTML="";stl.hidden=true;box.querySelector("[data-manual]").parentNode.hidden=true;}
+    const manual=!item;
+    pickBox.innerHTML=`<form class="pform" novalidate>
+      ${manual?`<div class="mrow"><div><label for="mt-${kind}">Title *</label><input id="mt-${kind}" maxlength="200"></div><div><label for="mb-${kind}">${film?"Director":"Author"}</label><input id="mb-${kind}" maxlength="200"></div><div><label for="my-${kind}">Year</label><input id="my-${kind}" maxlength="4" inputmode="numeric"></div></div>
+      <div style="margin-bottom:20px"><label for="mc-${kind}">${film?"Poster":"Cover"} picture link <span class="opt">(optional)</span></label><input id="mc-${kind}" maxlength="600" inputmode="url" placeholder="https://…"><p class="quiet" style="margin:6px 0 0">Find the ${film?"poster":"cover"} on Google Images, open it, then copy the picture’s address and paste it here. Without one, we’ll set a ${film?"black":"cream"} card with the title.</p></div>`
+      :`<div class="chosen"><div class="mini1">${coverOf(item.cover,item.title,item.by,film)}</div><div><b>${esc(item.title)}</b><span>${esc([item.by,item.year].filter(Boolean).join(" · "))}</span></div></div>`}
+      <div data-stars></div>
+      <div><label for="w-${kind}">Your words <span class="opt">(optional)</span></label><textarea id="w-${kind}" maxlength="3000" placeholder="${film?"What stayed with you?":"What stayed with you after the last page?"}"></textarea></div>
+      <p class="err" hidden></p>
+      <div style="margin-top:16px"><button class="btn" type="submit">Put it on my shelf</button></div></form>`;
+    const st=starInput(pickBox.querySelector("[data-stars]"),0),f=pickBox.querySelector("form"),err=f.querySelector(".err");
+    if(manual)f.querySelector("input").focus();
+    f.addEventListener("submit",async e=>{e.preventDefault();
+      const lk=manual?f[`mc-${kind}`].value.trim():"";
+      if(lk&&!/^https:\/\/[^\s"'<>]+$/.test(lk)){err.textContent="That picture link doesn’t look right. It should start with https://";err.hidden=false;return;}
+      const it=manual?{title:f[`mt-${kind}`].value.trim(),by:f[`mb-${kind}`].value.trim(),year:f[`my-${kind}`].value.trim().replace(/\D/g,"").slice(0,4),cover:lk}:item;
+      if(!it.title){err.textContent="Add a title first.";err.hidden=false;return;}
+      const b=f.querySelector('button[type="submit"]');b.disabled=true;b.textContent="Putting it on your shelf…";
+      try{await add("shelf",{uid:me.uid,kind,title:it.title,by:it.by||"",year:it.year||"",cover:it.cover||"",stars:st.v,text:f[`w-${kind}`].value.trim().slice(0,3000)});
+        box.innerHTML=`<div class="mk adder" role="status">${film?ART_SCREEN:ART_READ}<div><p class="done">It’s on your shelf.</p><p class="sub"><i>${esc(it.title)}</i></p></div></div>`;
+        setTimeout(done,2600);}
+      catch(x){b.disabled=false;b.textContent="Put it on my shelf";err.textContent="Something went wrong. Please try again.";err.hidden=false;}});};
+  if(!canSearch){choose(null);return;}
+  box.querySelector("[data-manual]").addEventListener("click",()=>choose(null));
+  let found=[];
+  sf.addEventListener("submit",async e=>{e.preventDefault();const q=sf.querySelector("input").value.trim();if(!q)return;
+    stl.hidden=false;stl.textContent="Looking through the shelves…";res.innerHTML="";
+    try{found=await (film?findFilms(q):findBooks(q));
+      stl.hidden=!!found.length;stl.textContent="Nothing found. Try another title, or add it by hand.";
+      res.innerHTML=found.map((x,i)=>`<li><button type="button" data-i="${i}">${x.cover?`<img src="${esc(x.cover.replace("-L.jpg","-S.jpg"))}" alt="" loading="lazy">`:`<span class="ph"></span>`}<span><b>${esc(x.title)}</b><small>${esc([x.by,x.year].filter(Boolean).join(" · "))}</small></span></button></li>`).join("");}
+    catch(x){stl.hidden=false;stl.textContent="The search couldn’t reach the catalogue just now. You can add it by hand.";}});
+  res.addEventListener("click",async e=>{const b=e.target.closest("button[data-i]");if(!b)return;choose({...found[b.dataset.i]});});
+  sf.querySelector("input").focus();}
+
 async function showReader(uid){
   const B=document.getElementById("readerBody");B.innerHTML=`<p class="quiet">Opening the shelf…</p>`;
-  try{const [p,marks]=await Promise.all([getDoc("profiles",uid),query("marks","uid",uid)]);
+  try{const [p,marks,items,fol,fing]=await Promise.all([getDoc("profiles",uid),query("marks","uid",uid),query("shelf","uid",uid),query("follows","to",uid),query("follows","from",uid)]);
     if(location.hash.slice(1)!=="reader-"+uid)return;
-    marks.sort((a,b)=>a.at<b.at?1:-1);
-    const own=me&&me.uid===uid,name=p?.name||marks[0]?.name||"A reader";
+    const own=!!me&&me.uid===uid,name=p?.name||marks[0]?.name||"A reader",following=!!me&&fol.some(f=>f.from===me.uid);
     document.title=name+"’s shelf · Afterword Club";
-    const work=w=>{const [k,no]=w.split("-"),list=k==="read"?reads:screens;return {w:list.find(x=>x.no===no),K:k==="read"?"Read":"Screen"};};
+    const all=[...marks.map(m=>{const [k,no]=m.work.split("-"),w=(k==="read"?reads:screens).find(x=>x.no===no);return w&&{kind:k==="read"?"book":"film",href:"#"+m.work,title:w.ti,by:w.by,cover:w.img,stars:m.stars,club:(k==="read"?"Read":"Screen")+" #"+no,at:m.at};}).filter(Boolean),
+      ...items.map(s=>({kind:s.kind,href:"#shelf-"+s.id,title:s.title,by:s.by,cover:s.cover,stars:s.stars,club:"",at:s.at}))].sort((a,b)=>a.at<b.at?1:-1);
+    const tile=(x,j,film)=>`<a class="work" style="--i:${j}" href="${esc(x.href)}"><div class="${film?"hang":"ledge"}">${coverOf(x.cover,x.title,x.by,film)}</div><div class="cap">${x.club?`<div class="no cl">${esc(x.club)}</div>`:""}${x.stars?`<div class="no">${stars(x.stars,"sm")}</div>`:""}<div class="t"><i>${esc(x.title)}</i></div><div class="b">${esc(x.by)}</div></div></a>`;
+    const row=(kind,i)=>{const list=all.filter(x=>x.kind===kind),film=kind==="film";
+      if(!list.length&&!own)return "";
+      return `<section class="psec"><div class="psh"><h2>${film?"Screens":"Reads"}</h2>${own?`<button class="linkbtn" type="button" data-add="${kind}">${film?"Add a film":"Add a book"}</button>`:""}</div>
+        <div data-adder="${kind}"></div>
+        ${film?(list.length?`<div class="mini">${list.map((x,j)=>tile(x,j,true)).join("")}</div>`:`<p class="quiet" style="margin:0">No films here yet.</p>`)
+          :`<div class="pshelf">${list.length?`<div class="mini">${list.map((x,j)=>tile(x,j,false)).join("")}</div>`:`<div class="mini"><div class="catcell"><div class="ledge"><div class="catspot"></div></div></div></div><p class="quiet" style="margin:14px 0 0">No books here yet. He’s keeping the shelf warm.</p>`}</div>`}</section>`;};
+    const n=k=>all.filter(x=>x.kind===k).length;
     B.innerHTML=`<div class="label">Library card</div><h1>${esc(name)}</h1>
-      <p class="meta">${p?.since?`Member since ${esc(p.since)} · `:""}${marks.length} mark${marks.length===1?"":"s"}</p>
-      ${own?`<form id="nameForm2" novalidate style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;max-width:520px"><div style="flex:1;min-width:180px"><label for="nmIn2">Your name on the shelves</label><input id="nmIn2" maxlength="40" value="${esc(meName)}"></div><button class="btn ghost" type="submit">Save</button></form><p style="margin:10px 0 0"><button class="linkbtn" type="button" data-signout>Sign out</button></p>`:""}
-      ${marks.length?`<ul class="entries">${marks.map(m=>{const {w,K}=work(m.work);if(!w)return "";return `<li><a href="#${esc(m.work)}"><img src="${w.img}" alt="${esc(w.ti)} cover" loading="lazy"><div><div class="label">${K} #${w.no} · ${esc(day(m.at))}</div><b>${esc(w.ti)}</b>${stars(m.stars,"sm")}${m.text?`<p>${esc(m.text)}</p>`:""}</div></a></li>`;}).join("")}</ul>`:`<p class="quiet" style="margin-top:28px">${own?"Your shelf is empty for now. Open any book or film and leave your first mark.":"No marks on this shelf yet."}</p>`}`;}
+      <p class="meta">${p?.since?`Member since ${esc(p.since)}`:""}</p>
+      <div class="counts"><span><b>${n("book")}</b> read${n("book")===1?"":"s"}</span><span><b>${n("film")}</b> screen${n("film")===1?"":"s"}</span><button type="button" data-people="following"><b>${fing.length}</b> following</button><button type="button" data-people="followers"><b>${fol.length}</b> follower${fol.length===1?"":"s"}</button></div>
+      <div class="pacts">${own?`<button class="linkbtn" type="button" data-rename>Change my name</button><button class="linkbtn" type="button" data-signout>Sign out</button>`
+        :`<button class="btn sm${following?" ghost":""}" type="button" data-follow aria-pressed="${following}">${following?"Following":"Follow"}</button>`}</div>
+      ${own?`<div data-rn hidden><form id="nameForm2" novalidate style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;max-width:520px;margin-top:12px"><div style="flex:1;min-width:180px"><label for="nmIn2">Your name on the shelves</label><input id="nmIn2" maxlength="40" value="${esc(meName)}"></div><button class="btn ghost sm" type="submit">Save</button></form></div>`:""}
+      <div data-plist></div>
+      ${own&&!all.length?`<div class="emptyp"><p>Your shelf is empty for now.</p><p class="quiet">Open any <a href="#reads">Reads</a> or <a href="#screens">Screens</a> and leave your first mark, or add your own.</p></div>`:""}
+      ${!own&&!all.length?`<p class="quiet" style="margin-top:28px">Nothing on this shelf yet.</p>`:""}
+      ${row("book")}${row("film")}`;
+    roam(B.querySelector(".pshelf"));
+    B.onclick=async e=>{
+      const t=e.target.closest("[data-add],[data-follow],[data-people],[data-rename]");if(!t)return;
+      if(t.dataset.add){const box=B.querySelector(`[data-adder="${t.dataset.add}"]`);if(box.innerHTML)box.innerHTML="";else adder(box,t.dataset.add,()=>{wakeCat=true;showReader(uid).then(()=>{wakeCat=false;});});return;}
+      if(t.hasAttribute("data-rename")){const r=B.querySelector("[data-rn]");r.hidden=!r.hidden;if(!r.hidden)r.querySelector("input").focus();return;}
+      if(t.hasAttribute("data-follow")){if(!me||!meName){startAuth();openCard();return;}
+        t.disabled=true;const fid=me.uid+"_"+uid;
+        try{if(following)await del("follows",fid);else await put("follows",fid,{from:me.uid,to:uid});showReader(uid);}catch(x){t.disabled=false;}return;}
+      if(t.dataset.people){const box=B.querySelector("[data-plist]"),which=t.dataset.people;
+        if(box.dataset.w===which){box.innerHTML="";box.dataset.w="";return;}box.dataset.w=which;
+        const ids=(which==="followers"?fol.map(f=>f.from):fing.map(f=>f.to));
+        if(!ids.length){box.innerHTML=`<p class="quiet">${which==="followers"?"No followers yet.":"Not following anyone yet."}</p>`;return;}
+        const names=await Promise.all(ids.map(nameOf));
+        box.innerHTML=`<ul class="people">${ids.map((id,i)=>`<li><a class="wname" href="#reader-${esc(id)}">${esc(names[i])}</a></li>`).join("")}</ul>`;}};}
   catch(e){B.innerHTML=`<p class="quiet">This shelf couldn’t open just now. Please try again later.</p>`;}}
+
+/* one book or film from a member's own shelf */
+async function showItem(id){
+  home.hidden=true;det.hidden=false;window.scrollTo(0,0);
+  body.innerHTML=`<p class="quiet">Opening…</p>`;back.href="#";back.textContent="← Back";
+  const s=await getDoc("shelf",id);
+  if(location.hash.slice(1)!=="shelf-"+id)return;
+  if(!s){body.innerHTML=`<p class="quiet">This book or film is no longer on the shelf.</p>`;return;}
+  const name=await nameOf(s.uid),film=s.kind==="film",own=!!me&&me.uid===s.uid;
+  back.href="#reader-"+s.uid;back.textContent=`← ${name}’s shelf`;
+  document.title=`${s.title} · ${name}’s shelf · Afterword Club`;
+  body.innerHTML=`<div class="side">${coverOf(s.cover,s.title,s.by,film)}</div><div>
+    <div class="label">${film?"Screen":"Read"} · on <a class="wname" href="#reader-${esc(s.uid)}">${esc(name)}</a>’s shelf</div>
+    <h1>${esc(s.title)}</h1><p class="by">${esc([s.by,s.year].filter(Boolean).join(" · "))}</p>
+    <div class="review"><h2>${esc(name)}’s words</h2>${s.text?s.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(""):`<p class="wait">No words, just the ${film?"film":"book"}.</p>`}
+    ${s.stars?`<div class="mine"><span class="nmk">${esc(name)}</span>${stars(s.stars,"big")}<span class="num">${fmt(s.stars)} / 5</span></div>`:""}</div>
+    <p class="quiet">Added ${esc(day(s.at))}</p>
+    ${own?`<div class="club"><h2>Your mark</h2><form id="iform" novalidate><div data-stars></div><div><label for="itext">Your words <span class="opt">(optional)</span></label><textarea id="itext" maxlength="3000">${esc(s.text||"")}</textarea></div><p class="err" hidden></p>
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px"><button class="btn" type="submit">Save changes</button><button class="linkbtn" type="button" id="idel">Take it off my shelf</button></div></form></div>`:""}</div>`;
+  play(det);last="shelf-"+id;
+  if(!own)return;
+  const f=document.getElementById("iform"),st=starInput(f.querySelector("[data-stars]"),s.stars),err=f.querySelector(".err"),d=document.getElementById("idel");
+  f.addEventListener("submit",async e=>{e.preventDefault();const b=f.querySelector('button[type="submit"]');b.disabled=true;b.textContent="Saving…";
+    try{await put("shelf",id,{uid:s.uid,kind:s.kind,title:s.title,by:s.by||"",year:s.year||"",cover:s.cover||"",stars:st.v,text:f.itext.value.trim().slice(0,3000)});showItem(id);}
+    catch(x){b.disabled=false;b.textContent="Save changes";err.textContent="Something went wrong. Please try again.";err.hidden=false;}});
+  d.addEventListener("click",async()=>{if(!d.dataset.sure){d.dataset.sure="1";d.textContent="Take it off for good? Tap again";return;}
+    d.disabled=true;try{await del("shelf",id);location.hash="reader-"+s.uid;}catch(x){d.disabled=false;d.textContent="Couldn’t remove. Try again";delete d.dataset.sure;}});}
 
 /* ---------- pages ---------- */
 const home=document.getElementById("home"),det=document.getElementById("detail"),body=document.getElementById("dbody"),back=document.getElementById("dback");
@@ -721,7 +983,8 @@ let last=null;
 function show(){
   let h=location.hash.slice(1);if(h==="shop"){history.replaceState(null,"","#atelier");h="atelier";}
   links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));
-  const m=h.match(/^(read|screen)-(\d{3})$/),rd=h.match(/^reader-([A-Za-z0-9]+)$/);
+  const m=h.match(/^(read|screen)-(\d{3})$/),rd=h.match(/^reader-([A-Za-z0-9]+)$/),si=h.match(/^shelf-([A-Za-z0-9]+)$/);
+  if(si){if(LIVE)showItem(si[1]);else location.hash="";return;}
   if(!m){det.hidden=true;home.hidden=false;
     const sub=subs.find(x=>x.id===(rd?"reader":h));
     subs.forEach(x=>x.hidden=x!==sub);gals.forEach(x=>x.hidden=!!sub);
@@ -750,7 +1013,7 @@ function show(){
 }
 let reTimer;function rerender(){clearTimeout(reTimer);reTimer=setTimeout(()=>{const h=location.hash.slice(1);
   if(/^(read|screen)-\d{3}$/.test(h)){if(cur.id===h)paintLeave(h);loadMarks(h,true);}
-  else if(/^reader-/.test(h))showReader(h.slice(7));},60);}
+  else if(/^reader-/.test(h))showReader(h.slice(7));else if(/^shelf-/.test(h))showItem(h.slice(6));},60);}
 addEventListener("hashchange",show);show();
 {let w=null;try{w=localStorage.getItem("aw-member")||localStorage.getItem("aw-host")}catch(e){}if(w||location.hash==="#host")startAuth();else paintCard();}
 
