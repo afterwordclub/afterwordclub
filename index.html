@@ -460,7 +460,7 @@ textarea{min-height:130px;resize:vertical;border:1px solid var(--ink);padding:12
     <p class="mst" id="mSt" aria-live="polite">Type a title or an author.</p>
     <ul class="mres" id="mRes"></ul>
    </div></div><i class="mled" aria-hidden="true"></i>
-   <div class="mneck"></div><div class="mfoot"></div>
+   <div class="mneck"></div><div class="mfoot"></div><div class="mcase" aria-hidden="true"></div>
   </div><aside class="mprev" id="mPrev" aria-live="polite"></aside></div></div></section>
 <section class="band sub" id="reader" hidden><div class="shelfp" id="readerBody"></div></section>
 
@@ -522,7 +522,7 @@ textarea{min-height:130px;resize:vertical;border:1px solid var(--ink);padding:12
 @media(max-width:640px){.dress{grid-template-columns:1fr}.dress .stage svg{max-width:180px}}
 
 /* Footer: a full bookshelf behind the contact plaque */
-footer{position:relative;overflow:hidden;border-top:0;background:#3b2a1d;padding:clamp(56px,7vw,96px) max(5vw,18px) 26px}
+footer{position:relative;overflow:hidden;border-top:0;background:#3b2a1d;padding:clamp(38px,4.6vw,58px) max(5vw,18px) 16px}
 .fshelf{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end}
 .fshelf .row{position:relative;flex:1;display:flex;align-items:flex-end;gap:2px;padding:0 6px;border-bottom:12px solid #6b4a30;box-shadow:inset 0 -6px 10px -6px #0008}
 .fshelf .sp{flex:none;border-radius:2px 2px 0 0;box-shadow:inset -3px 0 0 #0002,inset 2px 0 0 #fff1;position:relative;transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -530,9 +530,22 @@ footer{position:relative;overflow:hidden;border-top:0;background:#3b2a1d;padding
 .fshelf .sp.lean{transform-origin:bottom left}
 footer.in .fshelf .sp{transform:none}footer.in .fshelf .sp.lean{transform:rotate(-8deg)}
 footer .frow,footer .cr{position:relative;z-index:1}
-footer .frow{background:#f5f4f0;max-width:min(520px,100%)!important;margin:0 auto;padding:22px 28px 14px;box-shadow:0 18px 30px -16px #000a;border:1px solid #c9a86a;outline:1px solid #f5f4f0;outline-offset:-6px}
-footer .cr{display:inline-block;background:#f5f4f0;padding:4px 12px;margin-top:18px;left:50%;transform:translateX(-50%)}
+footer .frow{background:none;max-width:none!important;margin:0 auto;padding:0}
+footer::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 34% 46% at 50% 44%,#1d140d99,#1d140d55 55%,transparent 80%);z-index:1;pointer-events:none}
+footer .cu{color:#f6ecd6!important;font-weight:600!important;text-decoration-color:#e9cf8f!important;text-shadow:0 1px 0 #1d140d,0 2px 6px #000c,0 0 18px #000a}
+footer .cu:hover{color:#e9cf8f!important}
+footer .ig{color:#e9cf8f!important;text-shadow:0 1px 4px #000,0 0 12px #000c}footer .ig a{color:#f6ecd6!important}footer .ig a:hover{color:#e9cf8f!important}
+footer .cr{display:block;background:none;padding:0;margin-top:14px;text-align:center;color:#f6ecd6;font-size:12px;font-weight:600;text-shadow:0 1px 2px #000,0 0 10px #000,0 0 16px #000}
 @media (prefers-reduced-motion:reduce){.fshelf .sp{transition:none;transform:none}}
+
+/* La Médiathèque: an old library monitor sitting on its desktop case */
+#mStage .mon{background:#d9cfbd;border:2px solid #151413;border-radius:16px;padding:clamp(16px,2.6vw,30px) clamp(16px,2.8vw,34px) clamp(26px,3.6vw,44px);position:relative;box-shadow:inset 0 0 0 6px #e6ddcc}
+#mStage .mon .scr{border-radius:12px/18px;box-shadow:inset 0 0 34px #000c,0 0 0 2px #151413}
+#mStage .mon::after{content:"";position:absolute;left:50%;bottom:clamp(8px,1.2vw,14px);transform:translateX(-50%);width:60px;height:6px;border-radius:3px;background:#a89c86}
+#mStage .mneck,#mStage .mfoot,#mStage .mled{display:none!important}
+#mStage .mcase{margin:10px -2% 0;height:clamp(44px,5.4vw,70px);background:linear-gradient(#e2d9c8,#cfc4ae);border:2px solid #151413;border-radius:6px;position:relative;box-shadow:0 18px 22px -16px #0008}
+#mStage .mcase::before{content:"";position:absolute;left:clamp(12px,1.8vw,22px);top:28%;width:clamp(80px,12vw,150px);height:clamp(7px,.9vw,12px);background:#2a2622;border-radius:2px;box-shadow:0 clamp(12px,1.7vw,22px) 0 #2a2622}
+#mStage .mcase::after{content:"";position:absolute;right:clamp(14px,2vw,26px);top:42%;width:clamp(9px,1vw,12px);height:clamp(9px,1vw,12px);border-radius:50%;background:#e2b94a;box-shadow:0 0 6px #e2b94a,calc(-1 * clamp(18px,2vw,26px)) 0 0 #7bd17b}
 /* Header: book spines along the top, and the cat's stroll */
 .top::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#6b2328 0 26px,#2c4a5a 26px 44px,#c9a86a 44px 60px,#151413 60px 82px,#7d8b6a 82px 100px,#e9e1cf 100px 112px,#a0522d 112px 136px,#3b3f63 136px 150px);box-shadow:0 3px 6px -3px #0004}
 .top{padding-top:calc(clamp(24px,4vw,40px) + 10px)}
@@ -703,6 +716,7 @@ const ACC={
  pile:()=>ol('M150 236 h44 v10 h-44z','#6b2328')+ol('M154 226 h38 v10 h-38z','#2c4a5a')+ol('M148 216 h42 v10 h-42z','#c9a86a')+ol('M156 207 h32 v9 h-32z','#f3ecdc')+`<path d="M160 241 h30 M158 231 h28" stroke="#e9cf8f" stroke-width="1.4"/>`,
  camera:()=>ol('M72 192 h42 v24 h-42z','#2a2826')+ol('M114 196 l14 -6 v28 l-14 -6z','#2a2826')+`<circle cx="86" cy="204" r="7" fill="#151413" stroke="#7c838b" stroke-width="2"/><circle cx="106" cy="197" r="2" fill="#c0392b"/>`,
  tea:()=>ol('M86 196 h26 v12 q0 10 -13 10 q-13 0 -13 -10z','#f3ecdc')+`<path d="M112 200 q8 0 8 6 q0 6 -8 6" fill="none" stroke="${K}" stroke-width="1.5"/><path d="M93 190 q-3 -5 0 -9 M101 189 q-3 -5 0 -9" fill="none" stroke="#0005" stroke-width="1.3" stroke-linecap="round"/><path d="M90 203 h18" stroke="#6b2328" stroke-width="2"/>`,
+ popcorn:()=>ol('M84 192 h32 l-4 26 h-24z','#f5f4f0')+`<path d="M90 192 l2 26 M100 192 v26 M110 192 l-2 26" stroke="#c0392b" stroke-width="3"/>`+`<g fill="#f3e3b0" stroke="${K}" stroke-width="1.2"><circle cx="88" cy="189" r="5"/><circle cx="96" cy="186" r="5.5"/><circle cx="105" cy="187" r="5"/><circle cx="113" cy="190" r="4.5"/><circle cx="100" cy="181" r="4.5"/></g>`,
  reel:()=>`<g transform="translate(170 222)">${ol('M0 -22 a22 22 0 1 0 0.01 0z','#2a2826')}<circle r="4" fill="#f5f4f0"/><circle cy="-12" r="5" fill="#f5f4f0"/><circle cx="11" cy="6" r="5" fill="#f5f4f0"/><circle cx="-11" cy="6" r="5" fill="#f5f4f0"/></g>`
 };
 function avatar(o={}){
@@ -734,7 +748,11 @@ function avatar(o={}){
  const swept=`<path d="M176 560 C150 250 360 60 604 60 C848 60 1058 250 1032 560 L988 560 C984 452 908 384 790 380 C690 378 574 336 470 262 C380 304 254 402 228 560 Z" fill="${hair}" ${curly?'':SW}/>${curly?`<path d="M988 560 C984 452 908 384 790 380 C690 378 574 336 470 262 C380 304 254 402 228 560" ${LN.replace('7','11')}/>`:''}<path d="M470 262 Q610 196 770 150 M530 304 Q690 306 840 250 M470 262 Q446 180 426 108" ${LN}/><path d="M560 120 Q660 92 760 108" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="18" stroke-linecap="round"/>`;
  const longBack=`${curly?curlRing(CU.longCurl,46):''}<path d="${P.hair}" fill="${hair}"/><path d="${P.clip}" fill="${hair}"/>${curly?'':`<path d="${S.longLnb}" fill="${K}" fill-rule="evenodd"/>`}`;
  const bobPts=[[184,470],[168,560],[164,650],[172,740],[204,810],[262,836]];
- const bobBack=`${curly?curlRing(bobPts,48)+curlRing(bobPts.map(([x,y])=>[1212-x,y]),48):''}<path d="M184 440 C150 600 152 730 182 812 Q236 856 306 826 Q290 700 300 520 Z" fill="${hair}" ${curly?'':SW}/><path d="M1024 440 C1058 600 1056 730 1026 812 Q972 856 902 826 Q918 700 908 520 Z" fill="${hair}" ${curly?'':SW}/>${curly?'':`<path d="M222 600 Q214 700 236 800 M986 600 Q994 700 972 800" ${LN}/>`}`;
+ const bobOut='M606 52 C330 52 148 226 146 506 C144 640 150 740 172 812 Q186 852 236 860 Q420 884 606 884 Q792 884 976 860 Q1026 852 1040 812 C1062 740 1068 640 1066 506 C1064 226 882 52 606 52 Z';
+ const bobBack=`<path d="${bobOut}" fill="${hair}" ${SW}/>`;
+ const bobWin=bangs?'M292 940 L292 468 Q294 414 346 412 Q376 424 404 412 Q440 426 470 412 Q506 428 540 412 Q576 428 608 412 Q642 428 676 412 Q712 428 744 412 Q780 426 812 412 Q842 424 872 412 Q924 414 928 468 L928 940 Z':'M292 940 L292 560 C300 420 384 300 484 250 C600 322 760 384 880 402 Q928 420 928 480 L928 940 Z';
+ const bobEdge=bobWin.replace('M292 940 L','M').replace(/ L928 940 Z$/,'');
+ const bobFront=`<clipPath id="bobc"><path d="${bobOut}"/></clipPath><path fill-rule="evenodd" clip-path="url(#bobc)" d="${bobOut} ${bobWin}" fill="${hair}"/><path d="${bobOut}" fill="none" ${SW}/><path d="${bobEdge}" fill="none" clip-path="url(#bobc)" ${SW}/>${bangs?`<path d="M404 412 Q400 360 410 300 M540 412 Q536 350 546 280 M676 412 Q680 350 670 280 M812 412 Q816 360 806 300" ${LN}/>`:`<path d="M484 250 Q470 170 446 100 M520 280 Q660 220 800 170 M560 314 Q700 300 840 250" ${LN}/>`}<path d="M230 600 Q218 720 244 846 M990 600 Q1002 720 976 846" ${LN}/><path d="M380 110 Q480 74 600 80" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="22" stroke-linecap="round"/>`;
  const buns=`<circle cx="300" cy="170" r="118" fill="${hair}" ${SW}/><circle cx="908" cy="170" r="118" fill="${hair}" ${SW}/><path d="M240 130 Q300 90 360 130 M848 130 Q908 90 968 130" ${LN}/>`;
  const fluffOut='M226 560 C200 470 196 400 214 330 Q190 300 220 270 Q214 220 260 196 Q262 140 320 128 Q350 84 410 90 Q450 50 510 66 Q560 36 612 58 Q664 36 714 66 Q774 50 810 92 Q870 88 898 130 Q956 144 958 198 Q1004 224 996 272 Q1026 302 1002 332 C1020 400 1016 470 992 560';
  const boyFringe=`${curly?curlRing(arcPts(400,462,520,12),50):''}<path d="${fluffOut} L962 560 C958 482 934 436 904 424 Q884 452 852 448 Q838 402 800 396 Q770 436 728 430 Q712 382 668 380 Q640 424 600 418 Q578 374 536 378 Q506 424 468 418 Q446 384 406 392 Q380 444 342 440 Q324 414 300 428 C268 446 258 492 256 560 Z" fill="${hair}" ${SW}/><path d="M520 150 Q560 210 560 300 M700 140 Q690 220 650 300 M360 220 Q400 260 410 330 M860 220 Q820 270 812 330" ${LN}/><path d="M440 120 Q520 92 600 104" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="18" stroke-linecap="round"/>`;
@@ -743,6 +761,7 @@ function avatar(o={}){
  if(!style||hj){head=`${hj?`<ellipse cx="610" cy="566" rx="330" ry="250" fill="${skin}"/>`:''}${skull}${faceAll}${hj?'':skullLine}`;}
  else if(style==='short'||(boy&&bangs)){const back=style==='long'?longBack:style==='bob'?bobBack:'';head=`${back}${skull}${faceAll}${bangs?boyFringe:boySwept}${curlMarks}`;}
  else if(style==='long'&&bangs&&girl&&!curly){head=`<path d="${P.sil}" fill="${skin}"/><path d="${P.hair}" fill="${hair}"/><path d="${P.face}" fill="${skin}"/><path d="${P.white}" fill="#fff"/><circle cx="460" cy="531" r="50" fill="#fff"/><circle cx="871" cy="538" r="46" fill="#fff"/><path d="${P.clip}" fill="#f3ecdc"/><path d="${P.line}" fill="${K}" fill-rule="evenodd"/><path d="${P.ring}" fill="${eye}"/>`;}
+ else if(style==='bob'){head=`${bobBack}${skull}${faceAll}${bobFront}`;}
  else{const back=style==='long'?longBack:style==='bob'?bobBack:style==='buns'?buns:'';
    head=bangs?`${back}${crownCurls}${crown}<path d="${S.fh}" fill="${skin}"/><path d="${P.face}" fill="${skin}"/>${faceAll}${herTop}${crownLine}${curlMarks}`:`${back}${crownCurls}${skull}${faceAll}${swept}${curlMarks}`;}
  // ---------- body ----------
@@ -753,19 +772,21 @@ function avatar(o={}){
  const shoes=ol('M76 240 q10 -4 20 0 q2 8 -4 10 h-14 q-6 -2 -2 -10z',K)+ol('M104 240 q10 -4 20 0 q2 8 -4 10 h-14 q-6 -2 -2 -10z',K);
  const hands=ol('M70 206 a8 6 0 1 0 16 0 a8 6 0 1 0 -16 0z',skin)+ol('M114 206 a8 6 0 1 0 16 0 a8 6 0 1 0 -16 0z',skin);
  const topSvg=TOPS[top]?TOPS[top](tc):ol('M62 168 Q100 156 138 168 L146 214 Q100 222 54 214 Z',tc)+`<path d="M86 162 Q100 172 114 162" fill="none" stroke="${K}" stroke-width="1.4"/>`;
- const body=`<g class="avbody" transform="translate(40 -66) scale(5.6)"><g class="avlegs">${legs}${shoes}</g>${bottomSvg}${topSvg}${hands}</g>`;
+ const acc=ACC[o.acc]?o.acc:'none',held=['book','camera','tea','popcorn'].includes(acc);
+ const body=`<g class="avbody" transform="translate(40 -66) scale(5.6)"><g class="avlegs">${legs}${shoes}</g>${bottomSvg}${topSvg}${held?ACC[acc]()+hands:hands+ACC[acc]()}</g>`;
  // ---------- hijab (the first, simple shape) ----------
  const hjc=HIJAB[o.hijab]||HIJAB.wine;
  const hijab=hj?`<path fill-rule="evenodd" d="M610 50 C330 50 158 230 160 520 C160 690 172 790 206 870 Q610 950 1014 870 C1048 790 1060 690 1060 520 C1062 230 890 50 610 50 Z M610 316 C434 316 290 410 284 566 C278 712 424 816 610 816 C796 816 942 712 936 566 C930 410 786 316 610 316 Z" fill="${hjc}" ${SW}/><path d="M610 340 C452 340 310 426 306 566 C302 694 438 794 610 794 C782 794 918 694 914 566 C910 426 768 340 610 340" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="18"/><path d="M300 846 Q610 900 920 846" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="10" stroke-linecap="round"/><path d="M280 250 Q350 140 500 100" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="22" stroke-linecap="round"/>`:'';
- return `<svg viewBox="60 40 1110 1340" xmlns="http://www.w3.org/2000/svg">${head}${body}${hijab}</svg>`;}
+ const gx=boy?[440,850]:[452,868],gl=o.glasses?`<g fill="#fff" fill-opacity=".12" stroke="${K}" stroke-width="12"><circle cx="${gx[0]}" cy="528" r="98"/><circle cx="${gx[1]}" cy="532" r="98"/></g><path d="M${gx[0]+96} 520 Q${(gx[0]+gx[1])/2} 490 ${gx[1]-96} 520 M${gx[0]-98} 520 L${gx[0]-150} 500 M${gx[1]+98} 524 L${gx[1]+150} 504" fill="none" stroke="${K}" stroke-width="12" stroke-linecap="round"/>`:'';
+ return `<svg viewBox="60 40 1110 1340" xmlns="http://www.w3.org/2000/svg">${head}${body}${hijab}${gl}</svg>`;}
 
 
 const STYLES=["long","bob","short","buns","hijab"],TOPS_=Object.keys(TOPC),BOTS=Object.keys(BOTTOM);
 const pk=(v,list)=>list.includes(v)?v:undefined;
 function dec(str){const a=String(str||"").split(".");if(a.length<9||!pk(a[2],STYLES))return null;
-  return {gender:a[0]==="b"?"b":"g",skin:pk(a[1],Object.keys(SKIN)),style:a[2],bangs:a[3]==="1",hair:pk(a[4],Object.keys(HAIR)),hijab:pk(a[5],Object.keys(HIJAB)),eyes:pk(a[6],Object.keys(EYES)),bottom:pk(a[7],BOTS),top:pk(a[8],TOPS_),curly:a[9]==="1"};}
-const enc=o=>[o.gender==="b"?"b":"g",o.skin||"porcelain",o.style,o.bangs?"1":"0",o.hair||"brown",o.hijab||"wine",o.eyes||"brown",o.bottom||"basic",o.top||"basic","0"].join(".");
-const draw=o=>avatar({skin:o.skin,hair:o.hair,eyes:o.eyes,top:o.top,bottom:o.bottom,boy:o.gender==="b",style:o.style,bangs:o.bangs,hijab:o.hijab,curly:false});
+  return {gender:a[0]==="b"?"b":"g",skin:pk(a[1],Object.keys(SKIN)),style:a[2],bangs:a[3]==="1",hair:pk(a[4],Object.keys(HAIR)),hijab:pk(a[5],Object.keys(HIJAB)),eyes:pk(a[6],Object.keys(EYES)),bottom:pk(a[7],BOTS),top:pk(a[8],TOPS_),curly:false,acc:pk(a[10],["book","pile","camera","tea","reel","popcorn"]),glasses:a[11]==="1"};}
+const enc=o=>[o.gender==="b"?"b":"g",o.skin||"porcelain",o.style,o.bangs?"1":"0",o.hair||"brown",o.hijab||"wine",o.eyes||"brown",o.bottom||"basic",o.top||"basic","0",o.acc||"none",o.glasses?"1":"0"].join(".");
+const draw=o=>avatar({skin:o.skin,hair:o.hair,eyes:o.eyes,top:o.top,bottom:o.bottom,boy:o.gender==="b",style:o.style,bangs:o.bangs,hijab:o.hijab,curly:false,acc:o.acc,glasses:false});
 return {draw,dec,enc,SKIN,HAIR,EYES,HIJAB,TOPC,BOTTOM,STYLES};
 })();
 window.BANNERS={"velvet": ["Velvet", 1, "background:radial-gradient(circle at 12% 30%,#e9cf8f 0 1.4px,transparent 2px),radial-gradient(circle at 63% 70%,#e9cf8f 0 1.1px,transparent 1.7px),radial-gradient(circle at 38% 55%,#e9cf8f 0 .9px,transparent 1.5px),radial-gradient(circle at 85% 22%,#e9cf8f 0 1.3px,transparent 1.9px),linear-gradient(160deg,#7a2a30,#4a1519);background-size:140px 90px,170px 110px,120px 80px,200px 120px,100% 100%"], "catalogue": ["Card catalogue", 0, "background:linear-gradient(90deg,transparent 64px,#b8484e 64px 65.5px,transparent 65.5px),repeating-linear-gradient(180deg,#f3ecdc 0 21px,#9fb6c9 21px 22px)"], "film": ["Film strip", 1, "background:repeating-linear-gradient(90deg,transparent 0 14px,#f5f4f0cc 14px 26px,transparent 26px 40px) top/40px 12px repeat-x,repeating-linear-gradient(90deg,transparent 0 14px,#f5f4f0cc 14px 26px,transparent 26px 40px) bottom/40px 12px repeat-x,#151413"], "spines": ["Bookshelf", 1, "background:linear-gradient(0deg,#5a4632 0 10px,transparent 10px),repeating-linear-gradient(90deg,#6b2328 0 26px,#2c4a5a 26px 44px,#c9a86a 44px 60px,#151413 60px 82px,#7d8b6a 82px 100px,#e9e1cf 100px 112px,#a0522d 112px 136px,#3b3f63 136px 150px)"], "zellige": ["Zellige", 1, "background:radial-gradient(circle at 50% 50%,#f5f4f0 0 5px,transparent 5.5px) 0 0/34px 34px,conic-gradient(from 45deg,#6b2328 0 25%,#2c4a5a 0 50%,#6b2328 0 75%,#2c4a5a 0) 0 0/34px 34px"], "night": ["Reading by moonlight", 1, "background:radial-gradient(circle at 80% 38%,#efe2a8 0 22px,transparent 23px),radial-gradient(circle at 83% 33%,#16202e 0 20px,transparent 21px),radial-gradient(circle,#efe2a8 0 1px,transparent 1.6px) 0 0/57px 41px,radial-gradient(circle,#efe2a899 0 .8px,transparent 1.3px) 20px 13px/83px 61px,linear-gradient(#16202e,#2b3550)"]};
@@ -1295,7 +1316,7 @@ async function saveBanner(k){const prev=meBanner;meBanner=k;
   if(pb){pb.className="pban "+(bn?(bn[1]?"dk":"lt"):"plain");pb.setAttribute("style",bn?bn[2]:"");}
   document.querySelectorAll("[data-ban]").forEach(b=>{const on=b.dataset.ban===k;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
   try{await put("profiles",me.uid,profDoc(meName,meUser,meUserAt));delete pc[me.uid];}catch(e){meBanner=prev;}}
-const AVNAMES={style:{long:"Long",bob:"Bob",buns:"Buns",hijab:"Hijab"},bottom:{skirt:"Skirt",long:"Long skirt",trousers:"Trousers"},bottomBoy:{trousers:"Trousers",shorts:"Shorts"},top:{sweater:"Sweater",pinafore:"Pinafore",stripes:"Stripes",cardigan:"Cardigan",hoodie:"Hoodie"},topBoy:{sweater:"Sweater",stripes:"Stripes",cardigan:"Cardigan",hoodie:"Hoodie"}};
+const AVNAMES={style:{long:"Long",bob:"Bob",buns:"Buns",hijab:"Hijab"},bottom:{skirt:"Skirt",long:"Long skirt",trousers:"Trousers"},bottomBoy:{trousers:"Trousers",shorts:"Shorts"},top:{sweater:"Sweater",pinafore:"Pinafore",stripes:"Stripes",cardigan:"Cardigan",hoodie:"Hoodie"},topBoy:{sweater:"Sweater",stripes:"Stripes",cardigan:"Cardigan",hoodie:"Hoodie"},acc:{book:"Open book",pile:"Pile of books",camera:"Camcorder",tea:"Cup of tea",popcorn:"Popcorn",reel:"Film reel"}};
 function paintDress(box,st){if(!box)return;const o=st||AV.dec(meAv)||{};
   const boy=o.gender==="b",hij=o.style==="hijab";
   const styles=boy?{short:"Short"}:AVNAMES.style;
@@ -1311,10 +1332,11 @@ function paintDress(box,st){if(!box)return;const o=st||AV.dec(meAv)||{};
    <h4>Eyes</h4><div class="sw">${sw("eyes",AV.EYES,"Eyes")}</div>
    <h4>Bottom</h4><div class="chips">${chips("bottom",boy?AVNAMES.bottomBoy:AVNAMES.bottom)}</div>
    <h4>Top</h4><div class="chips">${chips("top",boy?AVNAMES.topBoy:AVNAMES.top)}</div>
+   <h4>Little extras</h4><div class="chips">${chips("acc",AVNAMES.acc)}</div>
    <div class="dsave"><button class="btn" type="button" data-avsave${ready?"":" disabled"}>Save my avatar</button>${meAv?`<button class="linkbtn" type="button" data-avoff>Take my avatar off the shelf</button>`:""}<span class="quiet" id="avSt">${ready?"":"Choose girl or boy and a hairstyle first."}</span></div></div>`;
   box.onclick=async e=>{const b=e.target.closest("[data-av]");
     if(b){const k=b.dataset.av,v=b.dataset.v;const n={...o};
-      if(k==="bangs")n.bangs=v==="1";else if(k==="curly")n.curly=v==="1";else n[k]=v;
+      if(k==="bangs")n.bangs=v==="1";else if(k==="curly")n.curly=v==="1";else if(k==="glasses")n.glasses=v==="1";else if(k==="acc"&&n.acc===v)n.acc=undefined;else n[k]=v;
       if(k==="gender"&&v==="b"){if(n.style&&n.style!=="short")n.style=undefined;if(n.bottom&&!AVNAMES.bottomBoy[n.bottom])n.bottom=undefined;if(n.top==="pinafore")n.top=undefined;}
       if(k==="gender"&&v==="g"){if(n.bottom==="shorts")n.bottom=undefined;if(n.style==="short")n.style=undefined;}
       if(k==="gender"&&v==="b"&&(n.style==="buns"||n.style==="hijab"))n.style=undefined;
