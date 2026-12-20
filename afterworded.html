@@ -70,6 +70,7 @@ h1 em{color:var(--pom)}
 .hx{font:400 clamp(46px,5.6vw,84px)/.9 "Anton",Impact,sans-serif;text-transform:uppercase;margin:0 0 24px;color:var(--ink);letter-spacing:.005em}
 .hx .r{color:var(--pom)}
 .tagx{font:700 12px/1.6 "Space Mono",ui-monospace,monospace;color:var(--ink);margin:0 0 26px;max-width:46ch;text-transform:uppercase}
+.lx{font:400 clamp(40px,4.6vw,64px)/.95 "Anton",Impact,sans-serif!important;text-transform:uppercase;letter-spacing:.005em;margin:0}
 /* sections */
 .blk{padding-top:clamp(44px,6vw,84px);padding-bottom:clamp(44px,6vw,84px);border-bottom:1px solid var(--ink)}
 .lab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
@@ -220,7 +221,7 @@ footer{background:var(--ink);color:var(--paper);padding-bottom:calc(30px + env(s
 
  <section class="blk" id="inside">
   <div class="wrap">
-   <div class="lab"><h2>What we’ll write <em>about.</em></h2><span class="mono">SIX THEMES · ONE JOURNAL</span></div>
+   <div class="lab"><h2 class="lx">What we write about</h2></div>
    <div class="themes" id="themes"></div>
   </div>
  </section>
@@ -237,7 +238,7 @@ footer{background:var(--ink);color:var(--paper);padding-bottom:calc(30px + env(s
    <div class="scrap s2">
     <span class="tp" style="left:-30px;top:-4px;transform:rotate(-38deg)"></span>
     <p class="tw lined">WHAT WE PUBLISH</p>
-    <ol class="tw lined"><li>essays</li><li>poems</li><li>articles</li><li>anything that needs writing<sup>*</sup></li></ol>
+    <ol class="tw lined"><li>essays</li><li>articles</li><li>reviews</li><li>poems</li><li>anything that needs writing<sup>*</sup></li></ol>
     <p class="hand">* surprise us.</p>
    </div>
    <div class="scrap s3">
@@ -280,7 +281,7 @@ footer{background:var(--ink);color:var(--paper);padding-bottom:calc(30px + env(s
 const INK="#161412",POM="#b3202f",PAPER="#efe8dc",CON="#d9d1c3";
 document.getElementById("yr").textContent=Math.max(2026,new Date().getFullYear());
 /* banner */
-const words=["IDENTITY","HERITAGE","MACHINES","POETRY","POLITICS","DIASPORA","CINEMA"];
+const words=["IDENTITY","HERITAGE","MACHINES","POLITICS","CULTURE","DIASPORA","CINEMA","FOOTBALL"];
 const once=[...words.map(w=>`<span>${w} ✶</span>`),`<b>OPEN FOR SUBMISSIONS ✶</b>`,`<span class="ar" style="font:700 13px Amiri,serif">هوية ✶</span>`,`<span>MÉMOIRE ✶</span>`,`<span class="tf">ⴰⵣⵓⵍ ✶</span>`].join("");
 document.getElementById("run").innerHTML=once+once+once+once;
 
@@ -292,12 +293,12 @@ machines:c=>`<rect x="5" y="5" width="14" height="14" rx="1.5" fill="none" strok
 politics:c=>`<path d="M3 12h18v9H3z" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 12V4h8v8" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 7l1.5 1.5L14.5 5.5" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15.5h10" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`,
 poetry:c=>[[12,4],[12,20],[4,12],[20,12],[12,12],[8,8],[16,16],[8,16],[16,8]].map(([x,y])=>`<path d="M${x-2} ${y-2}l4 4M${x+2} ${y-2}l-4 4" stroke="${c}" stroke-width="1.6"/>`).join(""),
 diaspora:c=>`<path d="M2 18L7 8l5 10 5-10 5 10" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/><path d="M2 21h20" stroke="${c}" stroke-width="1.8"/>`};
-const TH=[["heritage","Heritage","The stories we inherit: history, memory, the things our grandparents knew.","The Amazigh ⵣ"],
-["identity","Identity","Who we are, who we’re told to be, and the space in between.","A profile, looking back"],
-["machines","Machines","Technology, AI and the question of who governs the machine.","A chip that watches"],
-["politics","Politics","Power, borders, myths and the people they’re written about.","A ballot, going in"],
-["poetry","Poetry","Verse from the in-between, in every language we carry.","A tatreez stitch"],
-["diaspora","Diaspora","Leaving, arriving, belonging to more than one shore.","A Sadu weave"]];
+const TH=[["heritage","Heritage","History, memory, and the stories that deserve to be written down."],
+["identity","Identity","Who we are, who we’re told to be, and the space in between."],
+["machines","Machines","Technology, AI, and who is really in control."],
+["politics","Politics","Power, borders, and the myths nations tell about themselves."],
+["poetry","Culture","Cinema, art, literature, football, and the pop culture we live in."],
+["diaspora","Diaspora","Leaving, arriving, and the long search for belonging."]];
 document.getElementById("themes").innerHTML=TH.map(([k,n,d,s],i)=>`<div class="th"><span class="n mono">0${i+1}</span><svg viewBox="0 0 24 24" aria-hidden="true">${SY[k](INK)}</svg><h3>${n}</h3><p>${d}</p></div>`).join("");
 
 /* the collage poster */
