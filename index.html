@@ -496,6 +496,31 @@ textarea{min-height:130px;resize:vertical;border:1px solid var(--ink);padding:12
 .review p{max-width:62ch;font-size:clamp(19px,1.6vw,20px)}
 .review:not(.plain) h2+p:not(.wait)::first-letter{float:left;font-size:3.5em;line-height:.82;padding:6px 10px 0 0;color:var(--wine)}
 .wait{font:500 13px/1.4 Inter,system-ui,sans-serif;color:var(--soft)}
+.fav{position:absolute;top:-11px;right:-11px;width:34px;height:34px;border-radius:50%;background:var(--wine);border:2px solid var(--paper,#f5f4f0);outline:1px solid #c9a86a;display:grid;place-items:center;box-shadow:0 2px 8px #0002;z-index:3}
+.fav svg{width:17px;height:17px;fill:#e9cf8f}
+.work .ledge,.work .hang{position:relative}
+.bio{font:italic 400 21px/1.45 "Cormorant Garamond",Georgia,serif;max-width:52ch;margin:14px 0 4px;overflow-wrap:anywhere}
+.favrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0 6px}.favrow .quiet{margin:0;font-size:13px}
+.favbtn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);background:transparent;min-height:44px;padding:0 16px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;color:var(--ink)}
+.favbtn svg{width:18px;height:18px;fill:none;stroke:var(--wine);stroke-width:1.6;transition:transform .3s}
+.favbtn.on{background:var(--ink);color:#f5f4f0}.favbtn.on svg{fill:#c9a86a;stroke:#c9a86a}
+.favbtn.pop svg,.savebtn.pop svg{animation:starpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes starpop{0%{transform:scale(.6) rotate(-30deg)}60%{transform:scale(1.3) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+.favby{display:flex;align-items:center;gap:8px;font:500 13px Inter,system-ui,sans-serif;color:var(--wine);margin:14px 0 0}.favby svg{width:16px;height:16px;fill:#c9a86a}
+.wbtns{display:flex;gap:12px;flex-wrap:wrap}
+.savebtn{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--ink);background:transparent;min-height:48px;padding:0 18px;font:500 15px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.savebtn svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.6}.savebtn.on svg{fill:var(--wine);stroke:var(--wine)}
+.linkbtn.savedl{color:var(--wine)}
+.saved{position:relative;margin-top:84px;border-top:1px solid var(--ink);padding-top:18px;max-width:900px}
+.rcat.scat{left:auto;right:18px;top:-56px;width:94px;transform:none;transition:none}
+.saved h3{font:400 26px "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
+.stabs{display:flex;gap:22px;margin:8px 0 14px}.stabs button{background:none;border:0;padding:6px 0;font:500 14px Inter,system-ui,sans-serif;color:var(--soft);cursor:pointer;border-bottom:1px solid transparent}.stabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.slist{list-style:none;margin:0;padding:0}.slist li{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sth{width:44px;height:64px;background:#e9e5dc;box-shadow:0 2px 6px #0002;overflow:hidden;display:block}.sth.film{background:#151413}.sth img{width:100%;height:100%;object-fit:cover;display:block}
+.slist .t{font:italic 400 21px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ink)}.slist .b{font:400 13px Inter,system-ui,sans-serif;color:var(--soft);margin-top:2px}
+.slist .go{font:500 13px Inter,system-ui,sans-serif;color:var(--ink);text-decoration:underline;white-space:nowrap}
+.unsave{border:0;background:none;padding:10px;cursor:pointer}.unsave svg{width:17px;height:17px;fill:var(--wine);stroke:var(--wine);stroke-width:1.6}
+@media(max-width:560px){.slist li{grid-template-columns:44px minmax(0,1fr) auto}.slist .go{grid-column:2;justify-self:start}.unsave{grid-row:1;grid-column:3}}
 @media(max-width:760px){.dgrid{grid-template-columns:1fr}.dgrid .plate{max-width:260px}.dgrid .side{position:static}}
 
 /* stars */
@@ -642,7 +667,7 @@ const nowLine=(list,k,verb,word)=>{const n=list.find(w=>w.status);return n?`${ve
 const LIVE=!!DB.projectId;
 const base=`https://firestore.googleapis.com/v1/projects/${DB.projectId}/databases/(default)/documents`;
 const val=v=>v instanceof Date?{timestampValue:v.toISOString()}:typeof v==="number"?{doubleValue:v}:typeof v==="boolean"?{booleanValue:v}:{stringValue:String(v)};
-let me=null,meName="",meSince="",meUser="",meUserAt="",isHost=false,authStarted=false;
+let me=null,meName="",meSince="",meUser="",meUserAt="",meBio="",isHost=false,authStarted=false;
 function fbAuth(){return new Promise((res,rej)=>{if(window.firebase?.auth)return res(firebase.auth());
   const load=src=>new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=no;document.head.appendChild(t);});
   load("https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js").then(()=>load("https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"))
@@ -670,12 +695,12 @@ function startAuth(){if(!LIVE||authStarted)return Promise.resolve();authStarted=
   return fbAuth().then(a=>new Promise(res=>{let first=true;a.onAuthStateChanged(async u=>{await onUser(u);if(first){first=false;res();}});})).catch(()=>{});}
 async function onUser(u){me=u;isHost=!!u&&!!DB.hostUid&&u.uid===DB.hostUid;
   try{u?localStorage.setItem("aw-member","1"):localStorage.removeItem("aw-member")}catch(e){}
-  meName="";meSince="";meUser="";meUserAt="";
-  if(u){const p=await getDoc("profiles",u.uid);if(p){meName=p.name;meSince=p.since;meUser=p.user||"";meUserAt=p.userAt||"";}}
+  meName="";meSince="";meUser="";meUserAt="";meBio="";
+  if(u){const p=await getDoc("profiles",u.uid);if(p){meName=p.name;meSince=p.since;meUser=p.user||"";meUserAt=p.userAt||"";meBio=p.bio||"";}}
   paintCard();paintHost();rerender();}
 function signIn(){return startAuth().then(()=>fbAuth()).then(a=>a.signInWithPopup(new firebase.auth.GoogleAuthProvider())).catch(()=>{});}
 function signOut(){return fbAuth().then(a=>a.signOut());}
-const profDoc=(n,u,at)=>{const o={name:n,since:meSince||monthYear()};if(u){o.user=u;if(at)o.userAt=new Date(at);}return o;};
+const profDoc=(n,u,at,bio=meBio)=>{const o={name:n,since:meSince||monthYear()};if(u){o.user=u;if(at)o.userAt=new Date(at);}if(bio)o.bio=bio;return o;};
 const DAY=864e5,userFree=()=>!meUserAt||Date.now()-new Date(meUserAt)>=30*DAY,userNext=()=>new Date(new Date(meUserAt).getTime()+30*DAY+36e5).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
 async function changeUser(u){
   if(u===meUser)return;
@@ -994,7 +1019,7 @@ function adder(box,kind,done,pre){
       const it=manual?{title:f[`mt-${kind}`].value.trim(),by:f[`mb-${kind}`].value.trim(),year:f[`my-${kind}`].value.trim().replace(/\D/g,"").slice(0,4),cover:lk}:item;
       if(!it.title){err.textContent="Add a title first.";err.hidden=false;return;}
       const b=f.querySelector('button[type="submit"]');b.disabled=true;b.textContent="Putting it on your shelf…";
-      try{await add("shelf",{uid:me.uid,kind,ref:it.ref||"",title:it.title,by:it.by||"",year:it.year||"",cover:it.cover||"",stars:st.v,text:f[`w-${kind}`].value.trim().slice(0,3000)});
+      try{await add("shelf",{uid:me.uid,kind,ref:it.ref||"",title:it.title,by:it.by||"",year:it.year||"",cover:it.cover||"",stars:st.v,text:f[`w-${kind}`].value.trim().slice(0,3000)});if(it.ref)try{await del("saved",me.uid+"_"+it.ref);}catch(e){}
         box.innerHTML=`<div class="mk adder" role="status">${film?ART_SCREEN:ART_READ}<div><p class="done">It’s on your shelf.</p><p class="sub"><i>${esc(it.title)}</i></p></div></div>`;
         setTimeout(done,2600);}
       catch(x){b.disabled=false;b.textContent="Put it on my shelf";err.textContent="Something went wrong. Please try again.";err.hidden=false;}});};
@@ -1022,8 +1047,8 @@ async function showReader(uid,key){key=key||"reader-"+uid;
       [...reads.map(w=>["read",w]),...screens.map(w=>["screen",w])].forEach(([k,w],i)=>{const id=k+"-"+w.no;if(w.mark&&!seen.has(id))marks.push({work:id,stars:w.mark,at:"2026-09-"+String(1+Number(w.no)).padStart(2,"0")+"T12:00:00Z"});
         else if(w.mark){const m=marks.find(m=>m.work===id);m.stars=w.mark;}});}
     const all=[...marks.map(m=>{const [k,no]=m.work.split("-"),w=(k==="read"?reads:screens).find(x=>x.no===no);return w&&{kind:k==="read"?"book":"film",href:"#"+m.work,title:w.ti,by:w.by,cover:w.img,stars:m.stars,club:(k==="read"?"Club read":"Club screen")+" #"+no,at:m.at};}).filter(Boolean),
-      ...items.map(s=>({kind:s.kind,href:"#shelf-"+s.id,title:s.title,by:s.by,cover:s.cover,stars:s.stars,club:"",at:s.at}))].sort((a,b)=>a.at<b.at?1:-1);
-    const tile=(x,j,film)=>`<a class="work" style="--i:${j}" href="${esc(x.href)}"><div class="${film?"hang":"ledge"}">${coverOf(x.cover,x.title,x.by,film)}</div><div class="cap">${x.club?`<div class="no cl">${esc(x.club)}</div>`:""}${x.stars?`<div class="no">${stars(x.stars,"sm")}</div>`:""}<div class="t"><i>${esc(x.title)}</i></div><div class="b">${esc(x.by)}</div></div></a>`;
+      ...items.map(s=>({kind:s.kind,href:"#shelf-"+s.id,title:s.title,by:s.by,cover:s.cover,stars:s.stars,club:"",at:s.at,fav:!!s.fav}))].sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||(a.at<b.at?1:-1));
+    const tile=(x,j,film)=>`<a class="work" style="--i:${j}" href="${esc(x.href)}"><div class="${film?"hang":"ledge"}">${coverOf(x.cover,x.title,x.by,film)}${x.fav?`<span class="fav" title="A favourite">${STAR}</span>`:""}</div><div class="cap">${x.club?`<div class="no cl">${esc(x.club)}</div>`:""}${x.stars?`<div class="no">${stars(x.stars,"sm")}</div>`:""}<div class="t"><i>${esc(x.title)}</i></div><div class="b">${esc(x.by)}</div></div></a>`;
     const row=(kind,i)=>{const list=all.filter(x=>x.kind===kind),film=kind==="film";
       if(!list.length&&!own)return "";
       return `<section class="psec"><div class="psh"><h2>${film?"Films":"Books"}</h2>${own?`<button class="linkbtn" type="button" data-add="${kind}">${film?"Add a film":"Add a book"}</button>`:""}</div>
@@ -1033,21 +1058,25 @@ async function showReader(uid,key){key=key||"reader-"+uid;
     const n=k=>all.filter(x=>x.kind===k).length;
     B.innerHTML=`<div class="label">Library card</div><h1>${esc(name)}</h1>
       <p class="meta">${p?.user?`@${esc(p.user)} · `:""}${founder?"Founder of the club":p?.since?`On the shelves since ${esc(p.since)}`:""}</p>
+      ${p?.bio?`<p class="bio">${esc(p.bio)}</p>`:""}
       <div class="counts"><span><b>${n("book")}</b> book${n("book")===1?"":"s"}</span><span><b>${n("film")}</b> film${n("film")===1?"":"s"}</span><button type="button" data-people="following"><b>${fing.length}</b> following</button><button type="button" data-people="followers"><b>${fol.length}</b> follower${fol.length===1?"":"s"}</button></div>
-      <div class="pacts">${own?`<button class="linkbtn" type="button" data-rename>Edit my card</button><button class="linkbtn" type="button" data-signout>Sign out</button>`
+      <div class="pacts">${own?`<button class="linkbtn" type="button" data-rename>Edit my card</button><button class="linkbtn savedl" type="button" data-saved>Saved for later</button><button class="linkbtn" type="button" data-signout>Sign out</button>`
         :`<button class="btn sm${following?" ghost":""}" type="button" data-follow aria-pressed="${following}">${following?"Following":"Follow"}</button>`}</div>
       ${own?`<div data-rn hidden><form id="nameForm2" novalidate style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;max-width:520px;margin-top:12px"><div style="flex:1;min-width:180px"><label for="nmIn2">Your name on the shelves</label><input id="nmIn2" maxlength="40" value="${esc(meName)}"></div><button class="btn ghost sm" type="submit">Save</button></form>
         <form id="userForm" novalidate style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;max-width:520px;margin-top:16px"><div style="flex:1;min-width:180px"><label for="unIn2">Your username</label><input id="unIn2" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(meUser)}"${userFree()?"":" disabled"}></div><button class="btn ghost sm" type="submit"${userFree()?"":" disabled"}>Save</button></form>
-        <p class="quiet" id="unSt2" style="margin:8px 0 0;font-size:13px">${userFree()?"You can change your username once every 30 days.":`You can change your username again on ${esc(userNext())}.`}</p></div>`:""}
+        <p class="quiet" id="unSt2" style="margin:8px 0 0;font-size:13px">${userFree()?"You can change your username once every 30 days.":`You can change your username again on ${esc(userNext())}.`}</p>
+        <form id="bioForm" novalidate style="max-width:520px;margin-top:16px"><label for="bioIn">A few words about you <span class="opt">(optional)</span></label><textarea id="bioIn" maxlength="200" rows="3" placeholder="What you read, what you watch, what you argue about.">${esc(meBio)}</textarea><div style="display:flex;gap:14px;align-items:center;margin-top:10px"><button class="btn ghost sm" type="submit">Save</button><span class="quiet" id="bioSt" style="font-size:13px"></span></div></form></div>
+      <div data-sv hidden></div>`:""}
       <div data-plist></div>
       ${own&&!all.length?`<div class="emptyp"><p>Your shelf is empty for now.</p><p class="quiet">Open any <a href="#reads">Reads</a> or <a href="#screens">Screens</a> and leave your first mark, or add your own.</p></div>`:""}
       ${!own&&!all.length?`<p class="quiet" style="margin-top:28px">Nothing on this shelf yet.</p>`:""}
       ${row("book")}${row("film")}`;
     roam(B.querySelector(".pshelf"));
     B.onclick=async e=>{
-      const t=e.target.closest("[data-add],[data-follow],[data-people],[data-rename]");if(!t)return;
+      const t=e.target.closest("[data-add],[data-follow],[data-people],[data-rename],[data-saved]");if(!t)return;
       if(t.dataset.add){const box=B.querySelector(`[data-adder="${t.dataset.add}"]`);if(box.innerHTML)box.innerHTML="";else adder(box,t.dataset.add,()=>{wakeCat=true;showReader(uid,key).then(()=>{wakeCat=false;});});return;}
-      if(t.hasAttribute("data-rename")){const r=B.querySelector("[data-rn]");r.hidden=!r.hidden;if(!r.hidden)r.querySelector("input").focus();return;}
+      if(t.hasAttribute("data-rename")){const r=B.querySelector("[data-rn]");r.hidden=!r.hidden;B.querySelector("[data-sv]").hidden=true;if(!r.hidden)r.querySelector("input").focus();return;}
+      if(t.hasAttribute("data-saved")){const v=B.querySelector("[data-sv]");v.hidden=!v.hidden;B.querySelector("[data-rn]").hidden=true;if(!v.hidden)paintSaved(v);return;}
       if(t.hasAttribute("data-follow")){if(!me||!meName||!meUser){startAuth();openCard();return;}
         t.disabled=true;const fid=me.uid+"_"+uid;
         try{if(following)await del("follows",fid);else await put("follows",fid,{from:me.uid,to:uid});showReader(uid,key);}catch(x){t.disabled=false;}return;}
@@ -1061,6 +1090,8 @@ async function showReader(uid,key){key=key||"reader-"+uid;
 
 /* one book or film from a member's own shelf */
 
+const BMARK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>';
+const FAVMAX=4;
 /* Likes and replies under any member's words, on any book or film */
 const wkey=s=>s.ref||("sh-"+s.id);
 function thrHTML(mid,reps,ls){const n=ls.length,on=!!me&&ls.some(l=>l.uid===me.uid);
@@ -1092,6 +1123,21 @@ function bindThreads(root,work){
     const b=f.querySelector("button");b.disabled=true;b.textContent="Sending…";
     try{await add("replies",{work,parent:li.dataset.m,name:meName,text:text.slice(0,800),uid:me.uid});fillThreads(root,work);}
     catch(x){b.disabled=false;b.textContent="Reply";err.textContent="Something went wrong. Please try again.";err.hidden=false;}});}
+/* Saved for later: a private list of books to read and films to watch */
+async function paintSaved(v,tab){v.innerHTML=`<div class="saved"><p class="quiet">Opening your list…</p></div>`;
+  let list=[];try{list=await query("saved","uid",me.uid);}catch(e){v.innerHTML=`<div class="saved"><p class="quiet">Your list couldn’t open just now. Please try again later.</p></div>`;return;}
+  list.sort((a,b)=>a.at<b.at?1:-1);const bk=list.filter(x=>x.kind==="book"),fm=list.filter(x=>x.kind==="film");
+  tab=tab||(bk.length||!fm.length?"book":"film");const cur=tab==="book"?bk:fm;
+  v.innerHTML=`<div class="saved"><div class="rcat scat" data-pose="curl" role="img" aria-label="The shelf cat, guarding your list">${ROAM_CAT}<span class="prr" aria-hidden="true">prrr</span></div><h3>Saved for later</h3><div class="stabs" role="tablist"><button type="button" role="tab" data-st="book" aria-selected="${tab==="book"}">To read · ${bk.length}</button><button type="button" role="tab" data-st="film" aria-selected="${tab==="film"}">To watch · ${fm.length}</button></div>
+    ${cur.length?`<ul class="slist">${cur.map(x=>`<li><a class="sth${x.kind==="film"?" film":""}" href="#m-${esc(x.ref)}" aria-hidden="true" tabindex="-1">${x.cover?`<img src="${esc(x.cover)}" alt="" loading="lazy">`:""}</a><div><a class="t" href="#m-${esc(x.ref)}">${esc(x.title)}</a><div class="b">${esc([x.by,x.year].filter(Boolean).join(" · "))}</div></div><a class="go" href="#m-${esc(x.ref)}">Add to my shelf</a><button class="unsave" type="button" data-un="${esc(x.id)}" aria-label="Remove ${esc(x.title)} from your list">${BMARK}</button></li>`).join("")}</ul>`
+      :`<p class="quiet" style="margin:6px 0 0">Nothing saved ${tab==="book"?"to read":"to watch"} yet. Tap <b>Save for later</b> on any ${tab==="book"?"book":"film"} in <a href="#mediatheque" style="text-decoration:underline">La Médiathèque</a>, and the cat will keep it safe.</p>`}</div>`;
+  v.onclick=async e=>{const c=e.target.closest(".scat");if(c){c.classList.remove("purr");void c.offsetWidth;c.classList.add("purr");return;}
+    const s=e.target.closest("[data-st]");if(s){paintSaved(v,s.dataset.st);return;}
+    const u=e.target.closest("[data-un]");if(u){u.disabled=true;try{await del("saved",u.dataset.un);paintSaved(v,tab);}catch(x){u.disabled=false;}}};}
+document.addEventListener("submit",async e=>{if(e.target.id!=="bioForm")return;e.preventDefault();const f=e.target,st=document.getElementById("bioSt"),b=f.querySelector("button"),bio=f.bioIn.value.replace(/\s+/g," ").trim().slice(0,200);
+  b.disabled=true;try{await put("profiles",me.uid,profDoc(meName,meUser,meUserAt,bio));meBio=bio;delete pc[me.uid];st.textContent="Saved.";const p=document.querySelector("#readerBody .bio");
+    if(p){if(bio)p.textContent=bio;else p.remove();}else if(bio)document.querySelector("#readerBody .meta")?.insertAdjacentHTML("afterend",`<p class="bio">${esc(bio)}</p>`);}
+  catch(x){st.textContent="Something went wrong. Please try again.";}b.disabled=false;});
 async function showItem(id){
   home.hidden=true;det.hidden=false;window.scrollTo(0,0);
   body.innerHTML=`<p class="quiet">Opening…</p>`;back.href="#";back.textContent="← Back";
@@ -1104,6 +1150,8 @@ async function showItem(id){
   body.innerHTML=`<div class="side">${coverOf(s.cover,s.title,s.by,film)}</div><div>
     <div class="label">${film?"Film":"Book"} · on <a class="wname" href="#reader-${esc(s.uid)}">${esc(name)}</a>’s shelf</div>
     <h1>${esc(s.title)}</h1><p class="by">${esc([s.by,s.year].filter(Boolean).join(" · "))}</p>
+    ${own?`<div class="favrow"><button class="favbtn${s.fav?" on":""}" type="button" id="favBtn" aria-pressed="${!!s.fav}">${STAR}<span>${s.fav?"One of my favourites":"Make it a favourite"}</span></button><span class="quiet" id="favNote">${s.fav?`Starred ${film?"films":"books"} sit first on your shelf.`:`Up to ${FAVMAX} favourite ${film?"films":"books"}.`}</span></div>`
+      :s.fav?`<p class="favby">${STAR}One of ${esc(name)}’s favourites</p>`:""}
     <div class="review plain"><h2>${esc(name)}’s words</h2>${s.text?s.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(""):`<p class="wait">No words, just the ${film?"film":"book"}.</p>`}
     ${s.stars?`<div class="mine"><span class="nmk">${esc(name)}</span>${stars(s.stars,"big")}<span class="num">${fmt(s.stars)} / 5</span></div>`:""}</div>
     <p class="quiet">Added ${esc(day(s.at))}</p>
@@ -1113,9 +1161,18 @@ async function showItem(id){
   play(det);last="shelf-"+id;
   const it=body.querySelector(".ithr");if(it){bindThreads(it,wkey(s));fillThreads(it,wkey(s));}
   if(!own)return;
+  const fb=document.getElementById("favBtn"),fn=document.getElementById("favNote");
+  fb.addEventListener("click",async()=>{const on=!s.fav,kindW=film?"films":"books";fb.disabled=true;
+    try{if(on){const mine=await query("shelf","uid",me.uid);if(mine.filter(x=>x.kind===s.kind&&x.fav&&x.id!==id).length>=FAVMAX){fn.textContent=`You already have ${FAVMAX} favourite ${kindW}. Unstar one first.`;fb.disabled=false;return;}}
+      await put("shelf",id,{uid:s.uid,kind:s.kind,ref:s.ref||"",title:s.title,by:s.by||"",year:s.year||"",cover:s.cover||"",stars:s.stars||0,text:s.text||"",fav:on});
+      s.fav=on;fb.classList.toggle("on",on);fb.setAttribute("aria-pressed",String(on));fb.querySelector("span").textContent=on?"One of my favourites":"Make it a favourite";
+      if(on){fb.classList.remove("pop");void fb.offsetWidth;fb.classList.add("pop");}
+      fn.textContent=on?`Starred ${kindW} sit first on your shelf.`:`Up to ${FAVMAX} favourite ${kindW}.`;delete peeks[me.uid];}
+    catch(x){fn.textContent="Something went wrong. Please try again.";}
+    fb.disabled=false;});
   const f=document.getElementById("iform"),st=starInput(f.querySelector("[data-stars]"),s.stars),err=f.querySelector(".err"),d=document.getElementById("idel");
   f.addEventListener("submit",async e=>{e.preventDefault();const b=f.querySelector('button[type="submit"]');b.disabled=true;b.textContent="Saving…";
-    try{await put("shelf",id,{uid:s.uid,kind:s.kind,ref:s.ref||"",title:s.title,by:s.by||"",year:s.year||"",cover:s.cover||"",stars:st.v,text:f.itext.value.trim().slice(0,3000)});showItem(id);}
+    try{await put("shelf",id,{uid:s.uid,kind:s.kind,ref:s.ref||"",title:s.title,by:s.by||"",year:s.year||"",cover:s.cover||"",stars:st.v,text:f.itext.value.trim().slice(0,3000),fav:!!s.fav});showItem(id);}
     catch(x){b.disabled=false;b.textContent="Save changes";err.textContent="Something went wrong. Please try again.";err.hidden=false;}});
   d.addEventListener("click",async()=>{if(!d.dataset.sure){d.dataset.sure="1";d.textContent="Take it off for good? Tap again";return;}
     d.disabled=true;try{await del("shelf",id);location.hash="reader-"+s.uid;}catch(x){d.disabled=false;d.textContent="Couldn’t remove. Try again";delete d.dataset.sure;}});}
@@ -1196,6 +1253,7 @@ async function showWork(ref){
   try{const items=await query("shelf","ref",ref),w=await workMeta(ref,items);
     if(location.hash.slice(1)!==key)return;
     const film=w.kind==="film",mine=me?items.find(x=>x.uid===me.uid):null,rated=items.filter(x=>x.stars>0);
+    let isSaved=false;if(me&&!mine)isSaved=!!(await getDoc("saved",me.uid+"_"+ref));if(location.hash.slice(1)!==key)return;
     const ppl=await Promise.all(items.map(x=>profOf(x.uid)));
     items.forEach((x,i)=>x.p=ppl[i]);items.sort((a,b)=>a.at<b.at?1:-1);
     document.title=w.title+" · La Médiathèque · Afterword Club";
@@ -1204,13 +1262,20 @@ async function showWork(ref){
       <h1>${esc(w.title)}</h1><p class="by">${esc([w.by,w.year].filter(Boolean).join(" · "))}</p>
       ${rated.length?`<section class="club"><h2>The ${film?"watchers":"readers"}’ mark</h2>${clubHTML(rated)}</section>`:""}
       <div class="leave" id="wadd" style="margin-top:28px">${mine?`<p class="quiet" style="margin:0">It’s on <a class="wname" href="#shelf-${esc(mine.id)}" style="text-decoration:underline">your shelf</a>.</p>`
-        :`<button class="btn" type="button" data-wadd>Add to my shelf</button><div data-adder="w"></div>`}</div>
+        :`<div class="wbtns"><button class="btn" type="button" data-wadd>Add to my shelf</button><button class="savebtn${isSaved?" on":""}" type="button" data-wsave aria-pressed="${isSaved}">${BMARK}<span>${isSaved?`Saved to ${film?"watch":"read"} later`:"Save for later"}</span></button></div><div data-adder="w"></div>`}</div>
       <div class="said"><h3>${items.length?"On the shelves":"Not on any shelf yet"}</h3>${items.length?`<ul class="ulist">${items.map(x=>`<li data-m="${esc(x.id)}"><div class="who"><b><a class="wname" href="#reader-${esc(x.uid)}">${esc(x.p.name)}</a></b>${x.p.user?`<span class="handle">@${esc(x.p.user)}</span>`:""}${x.stars?stars(x.stars,"sm"):""}<time>${esc(day(x.at))}</time></div>${x.text?`<p>${esc(x.text.length>420?x.text.slice(0,420).trim()+"…":x.text)}</p>`:""}${x.text&&x.text.length>420?`<a class="more" href="#shelf-${esc(x.id)}">Read all of it</a>`:""}${x.text?`<div class="thr"></div>`:""}</li>`).join("")}</ul>`:`<p class="quiet">Be the first to put it on your shelf.</p>`}</div></div>`;
     play(det);last=key;
     const ul=body.querySelector(".ulist");if(ul){bindThreads(ul,ref);fillThreads(ul,ref);}
+    const sv=body.querySelector("[data-wsave]");
+    if(sv)sv.addEventListener("click",async()=>{if(!me||!meName||!meUser){startAuth();openCard();window.scrollTo({top:0,behavior:"smooth"});return;}
+      const on=!sv.classList.contains("on"),sid=me.uid+"_"+ref;sv.disabled=true;
+      try{on?await put("saved",sid,{uid:me.uid,kind:w.kind,ref,title:w.title.slice(0,200),by:(w.by||"").slice(0,200),year:String(w.year||"").slice(0,10),cover:w.cover||""}):await del("saved",sid);
+        sv.classList.toggle("on",on);sv.setAttribute("aria-pressed",String(on));sv.querySelector("span").textContent=on?`Saved to ${film?"watch":"read"} later`:"Save for later";
+        if(on){sv.classList.remove("pop");void sv.offsetWidth;sv.classList.add("pop");}}catch(x){}
+      sv.disabled=false;});
     const b=body.querySelector("[data-wadd]");
     if(b)b.addEventListener("click",()=>{if(!me||!meName||!meUser){startAuth();openCard();window.scrollTo({top:0,behavior:"smooth"});return;}
-      b.hidden=true;adder(body.querySelector('[data-adder="w"]'),w.kind,()=>showWork(ref),{ref,title:w.title,by:w.by,year:w.year,cover:w.cover});});}
+      b.closest(".wbtns").hidden=true;adder(body.querySelector('[data-adder="w"]'),w.kind,()=>showWork(ref),{ref,title:w.title,by:w.by,year:w.year,cover:w.cover});});}
   catch(e){body.innerHTML=`<p class="quiet">This page couldn’t open just now. Please try again later.</p>`;}}
 async function showHandle(u){const d=await getDoc("usernames",u);if(location.hash.slice(1)!=="@"+u)return;
   if(d?.uid){const subs_=[...document.querySelectorAll(".sub")];subs_.forEach(x=>x.hidden=x.id!=="reader");gals.forEach(x=>x.hidden=true);showReader(d.uid,"@"+u);}
