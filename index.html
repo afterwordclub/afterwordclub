@@ -451,7 +451,7 @@ textarea{min-height:130px;resize:vertical;border:1px solid var(--ink);padding:12
 .entries a:hover b{color:var(--wine)}
 </style>
 <section class="band sub" id="mediatheque" hidden><div class="wrap">
-  <div class="sh"><h2>La Médiathèque</h2><span class="mline">Every book, every film, every reader.</span></div>
+  <div class="sh"><h2>La Médiathèque</h2><span class="mline">Every book, every film, every member.</span></div>
   <div class="mstage" id="mStage"><div class="desk">
    <span class="mcat" aria-hidden="true"></span>
    <div class="mon"><div class="scr">
@@ -494,7 +494,7 @@ textarea{min-height:130px;resize:vertical;border:1px solid var(--ink);padding:12
 .dgrid .by{font-size:22px;font-style:italic;margin:0 0 10px}
 .review h2,.club h2{font-size:30px;margin-top:40px}
 .review p{max-width:62ch;font-size:clamp(19px,1.6vw,20px)}
-.review h2+p:not(.wait)::first-letter{float:left;font-size:3.5em;line-height:.82;padding:6px 10px 0 0;color:var(--wine)}
+.review:not(.plain) h2+p:not(.wait)::first-letter{float:left;font-size:3.5em;line-height:.82;padding:6px 10px 0 0;color:var(--wine)}
 .wait{font:500 13px/1.4 Inter,system-ui,sans-serif;color:var(--soft)}
 @media(max-width:760px){.dgrid{grid-template-columns:1fr}.dgrid .plate{max-width:260px}.dgrid .side{position:static}}
 
@@ -641,8 +641,8 @@ const nowLine=(list,k,verb,word)=>{const n=list.find(w=>w.status);return n?`${ve
 /* ---------- members, marks, replies and likes (Firebase) ---------- */
 const LIVE=!!DB.projectId;
 const base=`https://firestore.googleapis.com/v1/projects/${DB.projectId}/databases/(default)/documents`;
-const val=v=>typeof v==="number"?{doubleValue:v}:typeof v==="boolean"?{booleanValue:v}:{stringValue:String(v)};
-let me=null,meName="",meSince="",meUser="",isHost=false,authStarted=false;
+const val=v=>v instanceof Date?{timestampValue:v.toISOString()}:typeof v==="number"?{doubleValue:v}:typeof v==="boolean"?{booleanValue:v}:{stringValue:String(v)};
+let me=null,meName="",meSince="",meUser="",meUserAt="",isHost=false,authStarted=false;
 function fbAuth(){return new Promise((res,rej)=>{if(window.firebase?.auth)return res(firebase.auth());
   const load=src=>new Promise((ok,no)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=no;document.head.appendChild(t);});
   load("https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js").then(()=>load("https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"))
@@ -650,7 +650,7 @@ function fbAuth(){return new Promise((res,rej)=>{if(window.firebase?.auth)return
 async function api(path,opt={}){const h={"Content-Type":"application/json"};if(me)h.Authorization="Bearer "+await me.getIdToken();
   const r=await fetch(`${base}${path}${path.includes("?")?"&":"?"}key=${DB.apiKey}`,{...opt,headers:h});
   if(!r.ok)throw new Error(r.status);const t=await r.text();return t?JSON.parse(t):null;}
-const parse=d=>{const f=d.fields||{},o={id:d.name.split("/").pop(),at:d.createTime};for(const k in f)o[k]=f[k].stringValue??f[k].booleanValue??Number(f[k].doubleValue??f[k].integerValue);return o;};
+const parse=d=>{const f=d.fields||{},o={id:d.name.split("/").pop(),at:d.createTime};for(const k in f)o[k]=f[k].stringValue??f[k].booleanValue??f[k].timestampValue??Number(f[k].doubleValue??f[k].integerValue);return o;};
 async function query(coll,field,value){const r=await api(":runQuery",{method:"POST",body:JSON.stringify({structuredQuery:{from:[{collectionId:coll}],where:{fieldFilter:{field:{fieldPath:field},op:"EQUAL",value:{stringValue:value}}}}})});
   return (r||[]).filter(x=>x.document).map(x=>parse(x.document));}
 const body_=o=>{const f={};for(const k in o)f[k]=val(o[k]);return JSON.stringify({fields:f});};
@@ -670,14 +670,24 @@ function startAuth(){if(!LIVE||authStarted)return Promise.resolve();authStarted=
   return fbAuth().then(a=>new Promise(res=>{let first=true;a.onAuthStateChanged(async u=>{await onUser(u);if(first){first=false;res();}});})).catch(()=>{});}
 async function onUser(u){me=u;isHost=!!u&&!!DB.hostUid&&u.uid===DB.hostUid;
   try{u?localStorage.setItem("aw-member","1"):localStorage.removeItem("aw-member")}catch(e){}
-  meName="";meSince="";meUser="";
-  if(u){const p=await getDoc("profiles",u.uid);if(p){meName=p.name;meSince=p.since;meUser=p.user||"";}}
+  meName="";meSince="";meUser="";meUserAt="";
+  if(u){const p=await getDoc("profiles",u.uid);if(p){meName=p.name;meSince=p.since;meUser=p.user||"";meUserAt=p.userAt||"";}}
   paintCard();paintHost();rerender();}
 function signIn(){return startAuth().then(()=>fbAuth()).then(a=>a.signInWithPopup(new firebase.auth.GoogleAuthProvider())).catch(()=>{});}
 function signOut(){return fbAuth().then(a=>a.signOut());}
+const profDoc=(n,u,at)=>{const o={name:n,since:meSince||monthYear()};if(u){o.user=u;if(at)o.userAt=new Date(at);}return o;};
+const DAY=864e5,userFree=()=>!meUserAt||Date.now()-new Date(meUserAt)>=30*DAY,userNext=()=>new Date(new Date(meUserAt).getTime()+30*DAY+36e5).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+async function changeUser(u){
+  if(u===meUser)return;
+  if(!userFree())throw "wait";
+  const d=await getDoc("usernames",u);if(d&&d.uid!==me.uid)throw "taken";if(!d)await put("usernames",u,{uid:me.uid});
+  const at=new Date().toISOString(),old=meUser;
+  await put("profiles",me.uid,profDoc(meName,u,at));
+  meUser=u;meUserAt=at;delete pc[me.uid];
+  if(old)try{await del("usernames",old);}catch(e){}}
 const monthYear=()=>new Date().toLocaleDateString("en-GB",{month:"long",year:"numeric"});
 async function saveName(n){n=n.trim().slice(0,40);if(!n||!me)return;
-  const first=!meName;await put("profiles",me.uid,meUser?{name:n,since:meSince||monthYear(),user:meUser}:{name:n,since:meSince||monthYear()});
+  const first=!meName;await put("profiles",me.uid,profDoc(n,meUser,meUserAt));
   if(first&&DB.hostUid&&me.uid!==DB.hostUid)try{await put("follows",me.uid+"_"+DB.hostUid,{from:me.uid,to:DB.hostUid});}catch(e){}
   if(!first&&n!==meName){const mine=await query("marks","uid",me.uid);await Promise.all(mine.map(m=>put("marks",m.id,{work:m.work,stars:m.stars,name:n,text:m.text||"",uid:me.uid})));}
   meName=n;if(!meSince)meSince=monthYear();paintCard();rerender();}
@@ -687,7 +697,7 @@ const cb=document.getElementById("cardBtn"),cp=document.getElementById("cardPane
 function paintCard(){cb.querySelector(".cdot").hidden=!me;
   if(!LIVE){cp.innerHTML=`<div class="label">Your library card</div><p>Member cards open soon.</p>`;return;}
   if(!me)cp.innerHTML=`<div class="label">Your library card</div><p>Sign in to leave your marks, and keep them all on your own shelf.</p><button class="btn" type="button" data-signin>Continue with Google</button>`;
-  else if(!meName||!meUser)cp.innerHTML=`<div class="label">Your library card</div><p>${meName?"One last thing: choose a username, so friends can find you.":"Welcome. Two small things for your card."}</p><form id="cardForm" novalidate><label for="nmIn">Your name or a nickname</label><input id="nmIn" maxlength="40" autocomplete="nickname" value="${esc(meName||(me.displayName||"").split(" ")[0])}"><label for="unIn">Your username</label><input id="unIn" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(suggestUser(meName||(me.displayName||"").split(" ")[0]))}"><p class="quiet" id="unSt" style="margin:-8px 0 14px"></p><div class="row"><button class="btn" type="submit">Save my card</button><button class="linkbtn" type="button" data-signout>Sign out</button></div></form>`;
+  else if(!meName||!meUser)cp.innerHTML=`<div class="label">Your library card</div><p>${meName?"One last thing: choose a username, so friends can find you.":"Welcome. Two small things for your card."}</p><form id="cardForm" novalidate><label for="nmIn">Your name or a nickname</label><input id="nmIn" maxlength="40" autocomplete="nickname" value="${esc(meName||(me.displayName||"").split(" ")[0])}"><label for="unIn">Your username</label><input id="unIn" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(suggestUser(meName||(me.displayName||"").split(" ")[0]))}"><p class="quiet" id="unSt" style="margin:-8px 0 6px"></p><p class="quiet" style="margin:0 0 14px;font-size:13px">Choose it with care: you can change your name whenever you like, but your username only once every 30 days.</p><div class="row"><button class="btn" type="submit">Save my card</button><button class="linkbtn" type="button" data-signout>Sign out</button></div></form>`;
   else cp.innerHTML=`<div class="label">Your library card</div><p>Signed in as <b>${esc(meName)}</b>.</p><div class="row"><a class="btn ghost" href="#reader-${esc(me.uid)}" data-close>My shelf</a><button class="linkbtn" type="button" data-signout>Sign out</button></div>`;}
 let cardAt=0;const openCard=()=>{cardAt=Date.now();cp.hidden=false;cb.setAttribute("aria-expanded","true");bp.hidden=true;};
 cb.addEventListener("click",()=>{if(cp.hidden){startAuth();openCard();}else{cp.hidden=true;cb.setAttribute("aria-expanded","false");}});
@@ -708,12 +718,18 @@ async function saveCard(f){const n=f.nmIn.value.trim().slice(0,40),u=suggestUser
   if(!goodUser(u)){st.className="quiet uno";st.textContent="Choose a username of at least 2 letters or numbers.";return;}
   b.disabled=true;b.textContent="Saving…";
   try{const d=await getDoc("usernames",u);if(d&&d.uid!==me.uid)throw "taken";if(!d)await put("usernames",u,{uid:me.uid});
-    const first=!meName;await put("profiles",me.uid,{name:n,since:meSince||monthYear(),user:u});
+    const first=!meName,at=u===meUser?meUserAt:new Date().toISOString();await put("profiles",me.uid,profDoc(n,u,at));if(meUser&&u!==meUser)try{await del("usernames",meUser);}catch(e){}
     if(first&&DB.hostUid&&me.uid!==DB.hostUid)try{await put("follows",me.uid+"_"+DB.hostUid,{from:me.uid,to:DB.hostUid});}catch(e){}
     if(!first&&n!==meName){const mine=await query("marks","uid",me.uid);await Promise.all(mine.map(m=>put("marks",m.id,{work:m.work,stars:m.stars,name:n,text:m.text||"",uid:me.uid})));}
-    meName=n;meUser=u;if(!meSince)meSince=monthYear();delete pc[me.uid];paintCard();rerender();}
+    meName=n;meUser=u;meUserAt=at;if(!meSince)meSince=monthYear();delete pc[me.uid];paintCard();rerender();}
   catch(x){b.disabled=false;b.textContent="Save my card";st.className="quiet uno";st.textContent=x==="taken"?`@${u} is taken. Try another.`:"Something went wrong. Please try again.";}}
-document.addEventListener("submit",e=>{if(e.target.id==="cardForm"){e.preventDefault();saveCard(e.target);return;}
+document.addEventListener("input",e=>{if(e.target.id==="unIn2")e.target.value=suggestUser(e.target.value);});
+document.addEventListener("submit",async e=>{if(e.target.id==="userForm"){e.preventDefault();const f=e.target,i=f.querySelector("input"),b=f.querySelector("button"),st=document.getElementById("unSt2"),u=suggestUser(i.value);
+    if(u===meUser)return;if(!goodUser(u)){st.className="quiet uno";st.textContent="At least 2 letters or numbers.";return;}
+    b.disabled=true;b.textContent="Saving…";
+    try{await changeUser(u);st.className="quiet uok";st.textContent=`You’re now @${u}. You can change it again on ${userNext()}.`;i.disabled=true;b.textContent="Saved";paintCard();}
+    catch(x){b.disabled=false;b.textContent="Save";st.className="quiet uno";st.textContent=x==="taken"?`@${u} is taken. Try another.`:x==="wait"?`You can change your username again on ${userNext()}.`:"Something went wrong. Please try again.";}return;}
+  if(e.target.id==="cardForm"){e.preventDefault();saveCard(e.target);return;}
   if(e.target.id==="nameForm"||e.target.id==="nameForm2"){e.preventDefault();const i=e.target.querySelector("input");saveName(i.value);if(e.target.id==="nameForm")cp.hidden=true;}});
 
 /* host page */
@@ -1018,9 +1034,11 @@ async function showReader(uid,key){key=key||"reader-"+uid;
     B.innerHTML=`<div class="label">Library card</div><h1>${esc(name)}</h1>
       <p class="meta">${p?.user?`@${esc(p.user)} · `:""}${founder?"Founder of the club":p?.since?`On the shelves since ${esc(p.since)}`:""}</p>
       <div class="counts"><span><b>${n("book")}</b> book${n("book")===1?"":"s"}</span><span><b>${n("film")}</b> film${n("film")===1?"":"s"}</span><button type="button" data-people="following"><b>${fing.length}</b> following</button><button type="button" data-people="followers"><b>${fol.length}</b> follower${fol.length===1?"":"s"}</button></div>
-      <div class="pacts">${own?`<button class="linkbtn" type="button" data-rename>Change my name</button><button class="linkbtn" type="button" data-signout>Sign out</button>`
+      <div class="pacts">${own?`<button class="linkbtn" type="button" data-rename>Edit my card</button><button class="linkbtn" type="button" data-signout>Sign out</button>`
         :`<button class="btn sm${following?" ghost":""}" type="button" data-follow aria-pressed="${following}">${following?"Following":"Follow"}</button>`}</div>
-      ${own?`<div data-rn hidden><form id="nameForm2" novalidate style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;max-width:520px;margin-top:12px"><div style="flex:1;min-width:180px"><label for="nmIn2">Your name on the shelves</label><input id="nmIn2" maxlength="40" value="${esc(meName)}"></div><button class="btn ghost sm" type="submit">Save</button></form></div>`:""}
+      ${own?`<div data-rn hidden><form id="nameForm2" novalidate style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;max-width:520px;margin-top:12px"><div style="flex:1;min-width:180px"><label for="nmIn2">Your name on the shelves</label><input id="nmIn2" maxlength="40" value="${esc(meName)}"></div><button class="btn ghost sm" type="submit">Save</button></form>
+        <form id="userForm" novalidate style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;max-width:520px;margin-top:16px"><div style="flex:1;min-width:180px"><label for="unIn2">Your username</label><input id="unIn2" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(meUser)}"${userFree()?"":" disabled"}></div><button class="btn ghost sm" type="submit"${userFree()?"":" disabled"}>Save</button></form>
+        <p class="quiet" id="unSt2" style="margin:8px 0 0;font-size:13px">${userFree()?"You can change your username once every 30 days.":`You can change your username again on ${esc(userNext())}.`}</p></div>`:""}
       <div data-plist></div>
       ${own&&!all.length?`<div class="emptyp"><p>Your shelf is empty for now.</p><p class="quiet">Open any <a href="#reads">Reads</a> or <a href="#screens">Screens</a> and leave your first mark, or add your own.</p></div>`:""}
       ${!own&&!all.length?`<p class="quiet" style="margin-top:28px">Nothing on this shelf yet.</p>`:""}
@@ -1042,6 +1060,38 @@ async function showReader(uid,key){key=key||"reader-"+uid;
   catch(e){B.innerHTML=`<p class="quiet">This shelf couldn’t open just now. Please try again later.</p>`;}}
 
 /* one book or film from a member's own shelf */
+
+/* Likes and replies under any member's words, on any book or film */
+const wkey=s=>s.ref||("sh-"+s.id);
+function thrHTML(mid,reps,ls){const n=ls.length,on=!!me&&ls.some(l=>l.uid===me.uid);
+  return `<div class="acts"><button class="like${on?" on":""}" type="button" aria-pressed="${on}" aria-label="Like these words">${HEART}<span>${n||""}</span></button><button class="rep" type="button">Reply${reps.length?` · ${reps.length}`:""}</button></div>
+  ${reps.length?`<ol class="reps">${reps.map(r=>`<li><div class="who"><b>${who(r.name,r.uid)}</b><time>${esc(day(r.at))}</time></div><p>${esc(r.text)}</p>${me&&(isHost||r.uid===me.uid)?`<div class="acts"><button class="rm" type="button" data-id="${esc(r.id)}">Remove</button></div>`:""}</li>`).join("")}</ol>`:""}`;}
+async function fillThreads(root,work){
+  try{const [reps,likes]=await Promise.all([query("replies","work",work),query("likes","work",work).catch(()=>[])]);
+    [...(root.matches("[data-m]")?[root]:[]),...root.querySelectorAll("[data-m]")].forEach(li=>{const m=li.dataset.m,slot=li.querySelector(":scope>.thr");if(!slot)return;
+      slot.innerHTML=thrHTML(m,reps.filter(r=>r.parent===m).sort((a,b)=>a.at<b.at?-1:1),likes.filter(l=>l.mark===m));});}catch(e){}}
+function bindThreads(root,work){
+  root.addEventListener("click",async e=>{
+    const rm=e.target.closest(".thr .rm");
+    if(rm){if(!me)return;if(!rm.dataset.sure){rm.dataset.sure="1";rm.textContent="Remove for good? Tap again";return;}
+      rm.disabled=true;rm.textContent="Removing…";
+      try{await del("replies",rm.dataset.id);fillThreads(root,work);}catch(x){rm.disabled=false;rm.textContent="Couldn’t remove. Try again";delete rm.dataset.sure;}return;}
+    const li=e.target.closest("[data-m]");if(!li||!e.target.closest(".thr"))return;const m=li.dataset.m;
+    const lb=e.target.closest(".like");
+    if(lb){if(!me){startAuth();openCard();window.scrollTo({top:0,behavior:"smooth"});return;}
+      const lid=m+"_"+me.uid,on=lb.classList.contains("on"),sp=lb.querySelector("span");
+      lb.classList.toggle("on",!on);lb.classList.remove("pop");void lb.offsetWidth;if(!on)lb.classList.add("pop");lb.setAttribute("aria-pressed",String(!on));
+      sp.textContent=Math.max(0,(+sp.textContent||0)+(on?-1:1))||"";
+      try{on?await del("likes",lid):await put("likes",lid,{work,mark:m,uid:me.uid});}catch(x){}return;}
+    if(e.target.closest(".rep")){if(!me||!meName){startAuth();openCard();window.scrollTo({top:0,behavior:"smooth"});return;}
+      const slot=li.querySelector(":scope>.thr");let f=slot.querySelector(".rform");if(f){f.remove();return;}
+      slot.querySelector(".acts").insertAdjacentHTML("afterend",`<form class="rform" novalidate><p class="quiet" style="margin:0">Replying as ${esc(meName)}</p><textarea name="rtext" maxlength="800" placeholder="Your reply" aria-label="Your reply"></textarea><p class="err" hidden></p><div><button class="btn" type="submit">Reply</button></div></form>`);
+      slot.querySelector(".rform textarea").focus();}});
+  root.addEventListener("submit",async e=>{if(!e.target.closest(".thr"))return;e.preventDefault();const f=e.target,li=f.closest("[data-m]"),err=f.querySelector(".err");
+    const text=f.rtext.value.trim();if(!text){err.textContent="Write a few words first.";err.hidden=false;return;}
+    const b=f.querySelector("button");b.disabled=true;b.textContent="Sending…";
+    try{await add("replies",{work,parent:li.dataset.m,name:meName,text:text.slice(0,800),uid:me.uid});fillThreads(root,work);}
+    catch(x){b.disabled=false;b.textContent="Reply";err.textContent="Something went wrong. Please try again.";err.hidden=false;}});}
 async function showItem(id){
   home.hidden=true;det.hidden=false;window.scrollTo(0,0);
   body.innerHTML=`<p class="quiet">Opening…</p>`;back.href="#";back.textContent="← Back";
@@ -1054,12 +1104,14 @@ async function showItem(id){
   body.innerHTML=`<div class="side">${coverOf(s.cover,s.title,s.by,film)}</div><div>
     <div class="label">${film?"Film":"Book"} · on <a class="wname" href="#reader-${esc(s.uid)}">${esc(name)}</a>’s shelf</div>
     <h1>${esc(s.title)}</h1><p class="by">${esc([s.by,s.year].filter(Boolean).join(" · "))}</p>
-    <div class="review"><h2>${esc(name)}’s words</h2>${s.text?s.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(""):`<p class="wait">No words, just the ${film?"film":"book"}.</p>`}
+    <div class="review plain"><h2>${esc(name)}’s words</h2>${s.text?s.text.split(/\n+/).map(t=>`<p>${esc(t)}</p>`).join(""):`<p class="wait">No words, just the ${film?"film":"book"}.</p>`}
     ${s.stars?`<div class="mine"><span class="nmk">${esc(name)}</span>${stars(s.stars,"big")}<span class="num">${fmt(s.stars)} / 5</span></div>`:""}</div>
     <p class="quiet">Added ${esc(day(s.at))}</p>
+    ${s.text?`<div class="said ithr" data-m="${esc(s.id)}"><div class="thr"></div></div>`:""}
     ${own?`<div class="club"><h2>Your mark</h2><form id="iform" novalidate><div data-stars></div><div><label for="itext">Your words <span class="opt">(optional)</span></label><textarea id="itext" maxlength="3000">${esc(s.text||"")}</textarea></div><p class="err" hidden></p>
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px"><button class="btn" type="submit">Save changes</button><button class="linkbtn" type="button" id="idel">Take it off my shelf</button></div></form></div>`:""}</div>`;
   play(det);last="shelf-"+id;
+  const it=body.querySelector(".ithr");if(it){bindThreads(it,wkey(s));fillThreads(it,wkey(s));}
   if(!own)return;
   const f=document.getElementById("iform"),st=starInput(f.querySelector("[data-stars]"),s.stars),err=f.querySelector(".err"),d=document.getElementById("idel");
   f.addEventListener("submit",async e=>{e.preventDefault();const b=f.querySelector('button[type="submit"]');b.disabled=true;b.textContent="Saving…";
@@ -1150,11 +1202,12 @@ async function showWork(ref){
     body.innerHTML=`<div class="side">${coverOf(w.cover,w.title,w.by,film)}</div><div>
       <div class="label">${film?"Film":"Book"}${items.length?` · on ${plural(items.length,"shelf").replace("shelfs","shelves")}`:""}</div>
       <h1>${esc(w.title)}</h1><p class="by">${esc([w.by,w.year].filter(Boolean).join(" · "))}</p>
-      ${rated.length?`<section class="club"><h2>The readers’ mark</h2>${clubHTML(rated)}</section>`:""}
+      ${rated.length?`<section class="club"><h2>The ${film?"watchers":"readers"}’ mark</h2>${clubHTML(rated)}</section>`:""}
       <div class="leave" id="wadd" style="margin-top:28px">${mine?`<p class="quiet" style="margin:0">It’s on <a class="wname" href="#shelf-${esc(mine.id)}" style="text-decoration:underline">your shelf</a>.</p>`
         :`<button class="btn" type="button" data-wadd>Add to my shelf</button><div data-adder="w"></div>`}</div>
-      <div class="said"><h3>${items.length?"On the shelves":"Not on any shelf yet"}</h3>${items.length?`<ul class="ulist">${items.map(x=>`<li><div class="who"><b><a class="wname" href="#reader-${esc(x.uid)}">${esc(x.p.name)}</a></b>${x.p.user?`<span class="handle">@${esc(x.p.user)}</span>`:""}${x.stars?stars(x.stars,"sm"):""}<time>${esc(day(x.at))}</time></div>${x.text?`<p>${esc(x.text.length>420?x.text.slice(0,420).trim()+"…":x.text)}</p>`:""}${x.text&&x.text.length>420?`<a class="more" href="#shelf-${esc(x.id)}">Read all of it</a>`:""}</li>`).join("")}</ul>`:`<p class="quiet">Be the first to put it on your shelf.</p>`}</div></div>`;
+      <div class="said"><h3>${items.length?"On the shelves":"Not on any shelf yet"}</h3>${items.length?`<ul class="ulist">${items.map(x=>`<li data-m="${esc(x.id)}"><div class="who"><b><a class="wname" href="#reader-${esc(x.uid)}">${esc(x.p.name)}</a></b>${x.p.user?`<span class="handle">@${esc(x.p.user)}</span>`:""}${x.stars?stars(x.stars,"sm"):""}<time>${esc(day(x.at))}</time></div>${x.text?`<p>${esc(x.text.length>420?x.text.slice(0,420).trim()+"…":x.text)}</p>`:""}${x.text&&x.text.length>420?`<a class="more" href="#shelf-${esc(x.id)}">Read all of it</a>`:""}${x.text?`<div class="thr"></div>`:""}</li>`).join("")}</ul>`:`<p class="quiet">Be the first to put it on your shelf.</p>`}</div></div>`;
     play(det);last=key;
+    const ul=body.querySelector(".ulist");if(ul){bindThreads(ul,ref);fillThreads(ul,ref);}
     const b=body.querySelector("[data-wadd]");
     if(b)b.addEventListener("click",()=>{if(!me||!meName||!meUser){startAuth();openCard();window.scrollTo({top:0,behavior:"smooth"});return;}
       b.hidden=true;adder(body.querySelector('[data-adder="w"]'),w.kind,()=>showWork(ref),{ref,title:w.title,by:w.by,year:w.year,cover:w.cover});});}
