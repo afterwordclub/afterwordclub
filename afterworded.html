@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Afterworded · An independent journal of ideas, identity and culture</title>
-<meta name="description" content="Afterworded is an independent journal of ideas, identity and culture, written from the North African diaspora in Europe. Open to anyone who carries more than one place.">
+<meta name="description" content="Afterworded is an independent journal of ideas, identity and culture. From the diaspora, for everyone in between.">
 <meta property="og:title" content="Afterworded">
-<meta property="og:description" content="Written from the North African diaspora in Europe. Open to anyone who carries more than one place.">
+<meta property="og:description" content="From the diaspora, for everyone in between.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161412'/%3E%3Cpath d='M32 10v44M18 15c0 12 28 12 28 0M18 49c0-12 28-12 28 0' fill='none' stroke='%23b3202f' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Amiri:wght@400;700&family=Noto+Sans+Tifinagh&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
@@ -112,7 +112,12 @@ nav a.sub:hover{background:var(--ink)}
 .maddr{display:inline-block;font:400 clamp(30px,7.4vw,96px)/.9 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;color:var(--paper);text-decoration:none;margin:0 0 20px;overflow-wrap:anywhere;text-shadow:4px 4px 0 #16141266}
 .maddr:hover{color:var(--saffron)}
 .mrow{display:flex;justify-content:space-between;align-items:center;gap:16px 30px;flex-wrap:wrap}
-.mnote{margin:0;max-width:60ch}
+.mlist{list-style:none;margin:0;padding:0;columns:2;column-gap:34px}
+.mlist li{padding:3px 0 3px 18px;position:relative;break-inside:avoid}
+.mlist li::before{content:"✶";position:absolute;left:0;color:var(--saffron)}
+.callout .mbtns .btn.pop{min-width:0;min-height:46px;font-size:11px;padding:0 20px}
+.mbtns .btn{justify-content:center}
+@media(max-width:560px){.mlist{columns:1}.mbtns .btn{flex:1 1 100%}}
 .mbtns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .callout .btn.dk{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .callout .btn.dk:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
@@ -148,7 +153,7 @@ input:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--i
   </nav>
  </div>
  <div class="kab ink" aria-hidden="true"></div>
- <div class="wrap subhd mono"><span>AN INDEPENDENT JOURNAL OF IDEAS, IDENTITY AND CULTURE</span><span class="r">WRITTEN FROM THE NORTH AFRICAN DIASPORA IN EUROPE</span></div>
+ <div class="wrap subhd mono"><span>AN INDEPENDENT JOURNAL OF IDEAS, IDENTITY AND CULTURE</span><span class="r">FROM THE DIASPORA, FOR EVERYONE IN BETWEEN</span></div>
 </header>
 
 <main>
@@ -177,9 +182,9 @@ input:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--i
   <div class="wrap deskin">
    <div class="scrap s1">
     <p class="tw">ABOUT</p>
-    <p class="tw">Afterworded is an independent journal of ideas, identity and culture, written from the North African diaspora in Europe.</p>
+    <p class="tw">Afterworded is an independent journal of ideas, identity and culture, for those who belong to more than one place.</p>
     <p class="tw">We write about where we come from, where we live now, and everything that happens in between. Culture, politics, history, technology. Africa, Asia, the Middle East, the Gulf, Europe, and further.</p>
-    <p class="tw">If you carry more than one place within you, this is your journal too.</p>
+    <p class="tw">Whoever you are, you are welcome to read, and to write.</p>
    </div>
    <div class="scrap s2">
     <p class="tw">WHAT WE PUBLISH</p>
@@ -203,9 +208,9 @@ input:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--i
   <div class="wrap" id="formWrap" hidden>
    <div class="mail">
     <p class="k mono">SEND IT TO</p>
-    <a class="maddr" href="mailto:afterworded@gmail.com?subject=Submission%20for%20Afterworded">afterworded@gmail.com</a>
-    <div class="mrow"><p class="mnote mono">YOUR NAME, WHAT IT IS AND THE LANGUAGE IT’S IN. ATTACH THE FILE OR PASTE THE TEXT.</p>
-    <div class="mbtns"><button class="btn dk mono" type="button" id="copyMail">COPY THE ADDRESS</button><span class="mono" id="copied" aria-live="polite"></span></div></div>
+    <a class="maddr" href="mailto:afterworded@gmail.com?subject=Submission%20for%20Afterworded&body=Hello%20Afterworded%2C%0A%0A%E2%9C%B6%20MY%20NAME%3A%0A%0A%E2%9C%B6%20A%20FEW%20LINES%20ABOUT%20ME%3A%0A%0A%E2%9C%B6%20THE%20THEME%20%2801%20Heritage%20%C2%B7%2002%20Identity%20%C2%B7%2003%20Machines%20%C2%B7%2004%20Politics%20%C2%B7%2005%20Culture%20%C2%B7%2006%20Diaspora%29%3A%0A%0A%E2%9C%B6%20MY%20PIECE%20%28attached%2C%20or%20pasted%20below%29%3A%0A%0A%0A%0A%E2%B5%A3">afterworded@gmail.com</a>
+    <div class="mrow"><ul class="mlist mono"><li>YOUR NAME</li><li>A FEW LINES ABOUT YOU</li><li>THE THEME, 01 TO 06</li><li>YOUR PIECE, ATTACHED OR PASTED IN</li></ul>
+    <div class="mbtns"><a class="btn pop mono" href="https://mail.google.com/mail/?view=cm&fs=1&to=afterworded@gmail.com&su=Submission%20for%20Afterworded&body=Hello%20Afterworded%2C%0A%0A%E2%9C%B6%20MY%20NAME%3A%0A%0A%E2%9C%B6%20A%20FEW%20LINES%20ABOUT%20ME%3A%0A%0A%E2%9C%B6%20THE%20THEME%20%2801%20Heritage%20%C2%B7%2002%20Identity%20%C2%B7%2003%20Machines%20%C2%B7%2004%20Politics%20%C2%B7%2005%20Culture%20%C2%B7%2006%20Diaspora%29%3A%0A%0A%E2%9C%B6%20MY%20PIECE%20%28attached%2C%20or%20pasted%20below%29%3A%0A%0A%0A%0A%E2%B5%A3" target="_blank" rel="noopener">WRITE IT IN GMAIL ↗</a><a class="btn dk mono" href="mailto:afterworded@gmail.com?subject=Submission%20for%20Afterworded&body=Hello%20Afterworded%2C%0A%0A%E2%9C%B6%20MY%20NAME%3A%0A%0A%E2%9C%B6%20A%20FEW%20LINES%20ABOUT%20ME%3A%0A%0A%E2%9C%B6%20THE%20THEME%20%2801%20Heritage%20%C2%B7%2002%20Identity%20%C2%B7%2003%20Machines%20%C2%B7%2004%20Politics%20%C2%B7%2005%20Culture%20%C2%B7%2006%20Diaspora%29%3A%0A%0A%E2%9C%B6%20MY%20PIECE%20%28attached%2C%20or%20pasted%20below%29%3A%0A%0A%0A%0A%E2%B5%A3">OTHER MAIL APP ↗</a><button class="btn dk mono" type="button" id="copyMail">COPY THE ADDRESS</button><span class="mono" id="copied" aria-live="polite"></span></div></div>
    </div>
   </div>
  </section>
