@@ -9,9 +9,9 @@
 <meta property="og:description" content="From the diaspora, for everyone in between.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161412'/%3E%3Cpath d='M32 10v44M18 15c0 12 28 12 28 0M18 49c0-12 28-12 28 0' fill='none' stroke='%23b3202f' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Amiri:wght@400;700&family=Noto+Sans+Tifinagh&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Amiri:wght@400;700&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#efe8dc;--ink:#161412;--pom:#b3202f;--concrete:#d9d1c3;--saffron:#f0b429;--soft:#5f5a52;color-scheme:light}
+:root{--paper:#f7f3ec;--ink:#161412;--pom:#b3202f;--concrete:#d9d1c3;--saffron:#f0b429;--soft:#5f5a52;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.55 "Instrument Serif",Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -55,7 +55,7 @@ nav a.sub:hover{background:var(--ink)}
 .hx{font:400 clamp(46px,5.6vw,84px)/.9 "Anton",Impact,sans-serif;text-transform:uppercase;margin:0 0 24px;color:var(--ink);letter-spacing:.005em}
 .hx .r{color:var(--pom)}
 .tagx{font:700 12px/1.6 "Space Mono",ui-monospace,monospace;color:var(--ink);margin:0 0 26px;max-width:46ch;text-transform:uppercase}
-.status{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--ink);padding:8px 12px;margin-bottom:26px}
+.status{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px}
 .status i{width:9px;height:9px;border-radius:50%;background:var(--pom);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25}}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
@@ -72,36 +72,36 @@ nav a.sub:hover{background:var(--ink)}
 
 /* sections */
 .lx{font:400 clamp(40px,4.6vw,64px)/.95 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0}
-.blk{padding-top:clamp(44px,6vw,84px);padding-bottom:clamp(44px,6vw,84px)}
-.lab{margin-bottom:clamp(24px,3vw,40px)}
-.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));border-top:1.5px solid var(--ink);border-left:1.5px solid var(--ink)}
-.th{border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:22px 22px 26px;position:relative;background:var(--paper);transition:background .25s}
-.th:hover{background:var(--concrete)}
-.th svg{width:46px;height:46px;display:block;margin-bottom:18px;transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.blk{padding-top:clamp(56px,8vw,120px);padding-bottom:clamp(40px,6vw,80px)}
+.lab{margin-bottom:clamp(28px,4vw,56px)}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,4vw,60px)}
+.th{border-top:1px solid #16141255;padding:26px 0 44px;position:relative}
+.th svg{width:34px;height:34px;display:block;margin-bottom:22px;transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
 .th:hover svg{transform:rotate(-8deg) scale(1.08)}
-.th h3{font:400 30px/1 "Anton",sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 8px}
-.th p{margin:0;font-size:18px;line-height:1.4}
-.th .n{position:absolute;top:18px;right:18px;color:var(--pom)}
+.th h3{font:400 28px/1 "Anton",sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 10px}
+.th p{margin:0;font-size:19px;line-height:1.45;max-width:30ch}
+.th .n{position:absolute;top:28px;right:0;color:var(--pom)}
+@media(max-width:860px){.themes{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.themes{grid-template-columns:1fr}}
 
-/* the whiteboard */
-.desk{background:linear-gradient(115deg,#e9e1d1 0%,#f3ede2 38%,#e7dfcf 39%,#f0e9dd 62%,#e6dece 63%,#efe8dc 100%);overflow:hidden}
-.deskin{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr) minmax(0,.8fr);gap:clamp(26px,4vw,56px);align-items:start;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(64px,8vw,110px)}
-.deskin::before{content:"";position:absolute;inset:clamp(30px,4vw,50px) max(2vw,8px);border:9px solid #d6ccb8;border-radius:4px;pointer-events:none;box-shadow:inset 0 0 0 1px #fff9,0 1px 0 #00000014}
-.scrap{position:relative;padding:10px 6px}
-.s1{transform:rotate(-1.4deg)}.s2{transform:rotate(1.8deg);margin-top:40px}.s3{transform:rotate(-2.6deg);margin-top:110px}
-.tw,.langs2{font:500 27px/1.25 "Caveat","Segoe Print",cursive;color:#1f1d1b;margin:0 0 8px}
-.scrap .tw:first-child{font:400 34px/1 "Caveat",cursive;color:var(--pom);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-.s2 ol{margin:0 0 14px;padding-left:28px;line-height:1.25}
-.s2 sup{color:var(--pom)}
-.hand{font:400 30px/1.15 "Caveat","Segoe Print",cursive;color:var(--pom);margin:4px 0 0}
-.langs2 .ar{font:700 26px Amiri,serif}
-.tw .tf{font-size:.8em;color:var(--pom)}
-@media(max-width:860px){.deskin{grid-template-columns:1fr}.s2,.s3{margin-top:0}.s2{margin-left:8%}.s3{margin-right:12%}}
+/* about: set like a magazine page */
+.about{padding-top:clamp(24px,3vw,40px);padding-bottom:clamp(56px,8vw,120px)}
+.abin{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,7vw,120px)}
+.lbl{display:flex;align-items:center;gap:10px;margin:0 0 22px}
+.lz{width:9px;height:9px;background:var(--pom);transform:rotate(45deg);flex:none}
+.ab1 p.lead{font:400 clamp(30px,3.2vw,44px)/1.15 "Instrument Serif",serif;margin:0 0 26px;max-width:24ch}
+.ab1 p:not(.lbl):not(.lead){font-size:clamp(19px,1.5vw,21px);line-height:1.6;margin:0 0 1em;max-width:58ch}
+.pub{list-style:none;margin:0;padding:0;counter-reset:p}
+.pub li{counter-increment:p;display:flex;gap:18px;align-items:baseline;padding:11px 0;border-top:1px solid #16141233;font-size:24px}
+.pub li:last-child{border-bottom:1px solid #16141233}
+.pub li::before{content:"0" counter(p);font:700 11px "Space Mono",monospace;color:var(--pom)}
+.langs{font-size:24px;margin:0}.langs .ar{font-size:23px}
+@media(max-width:860px){.abin{grid-template-columns:1fr}}
 
 /* submissions */
 .callout{background:var(--pom);color:var(--paper)}
 .callin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px clamp(24px,4vw,60px);align-items:end;padding-top:clamp(34px,4.5vw,56px);padding-bottom:clamp(34px,4.5vw,56px)}
-.ch{font:400 clamp(44px,6vw,84px)/.9 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0 0 18px;text-shadow:4px 4px 0 #16141266}
+.ch{font:400 clamp(44px,6vw,84px)/.9 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0 0 18px}
 .cl{font:700 13px/1.65 "Space Mono",ui-monospace,monospace;text-transform:uppercase;margin:0;max-width:52ch}
 .cl .ar{font:700 15px/1 Amiri,serif}
 .btn.pop{min-width:260px;justify-content:center;background:var(--saffron);border-color:var(--saffron);color:var(--ink);min-height:54px;padding:0 26px;font-size:13px}
@@ -109,7 +109,7 @@ nav a.sub:hover{background:var(--ink)}
 #formWrap{padding-bottom:clamp(36px,5vw,60px)}
 .mail{border-top:1.5px solid var(--paper);padding-top:22px}
 .mail .k{margin:0 0 10px;color:#f3c6ca}
-.maddr{display:inline-block;font:400 clamp(30px,7.4vw,96px)/.9 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;color:var(--paper);text-decoration:none;margin:0 0 20px;overflow-wrap:anywhere;text-shadow:4px 4px 0 #16141266}
+.maddr{display:inline-block;font:400 clamp(30px,7.4vw,96px)/.9 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;color:var(--paper);text-decoration:none;margin:0 0 20px;overflow-wrap:anywhere}
 .maddr:hover{color:var(--saffron)}
 .mrow{display:flex;justify-content:space-between;align-items:center;gap:16px 30px;flex-wrap:wrap}
 .mlist{list-style:none;margin:0;padding:0;columns:2;column-gap:34px}
@@ -139,7 +139,7 @@ footer{background:var(--ink);color:var(--paper);padding-bottom:calc(30px + env(s
 @media(max-width:560px){.ft{grid-template-columns:1fr}.soc{text-align:left}.hd{align-items:flex-start}nav{gap:2px 16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pc{opacity:1}}
 input:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-</style>
+.ab1 p.lead{font:700 clamp(15px,1.25vw,18px)/1.6 'Space Mono',monospace;text-transform:uppercase;max-width:40ch;margin:0 0 30px}</style>
 </head>
 <body>
 
@@ -167,8 +167,6 @@ input:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--i
   <div class="poster" aria-hidden="true"><svg id="poster" viewBox="0 0 520 620"></svg></div>
  </section>
 
- <div class="kab ink" aria-hidden="true"></div>
-
  <section class="blk" id="inside">
   <div class="wrap">
    <div class="lab"><h2 class="lx">What we write about</h2></div>
@@ -176,30 +174,24 @@ input:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--i
   </div>
  </section>
 
- <div class="kab ink" aria-hidden="true"></div>
-
- <section class="desk" id="desk">
-  <div class="wrap deskin">
-   <div class="scrap s1">
-    <p class="tw">ABOUT</p>
-    <p class="tw">Afterworded is an independent journal of ideas, identity and culture, for those who belong to more than one place.</p>
-    <p class="tw">We write about where we come from, where we live now, and everything that happens in between. Culture, politics, history, technology. Africa, Asia, the Middle East, the Gulf, Europe, and further.</p>
-    <p class="tw">Whoever you are, you are welcome to read, and to write.</p>
+ <section class="about" id="desk">
+  <div class="wrap abin">
+   <div class="ab1">
+    <p class="lbl mono"><i class="lz"></i>ABOUT</p>
+    <p class="lead">Afterworded is an independent journal of ideas, identity and culture, for those who belong to more than one place.</p>
+    <p>We write about where we come from, where we live now, and everything that happens in between. Culture, politics, history, technology. Africa, Asia, the Middle East, the Gulf, Europe, and further.</p>
+    <p>Whoever you are, you are welcome to read, and to write.</p>
    </div>
-   <div class="scrap s2">
-    <p class="tw">WHAT WE PUBLISH</p>
-    <ol class="tw"><li>essays</li><li>articles</li><li>reviews</li><li>poems</li><li>anything that needs writing<sup>*</sup></li></ol>
-    <p class="hand">* surprise us.</p>
-   </div>
-   <div class="scrap s3">
-    <p class="tw">WRITTEN IN</p>
-    <p class="langs2">English · Français · <span class="ar">العربية</span></p>
+   <div class="ab2">
+    <p class="lbl mono"><i class="lz"></i>WHAT WE PUBLISH</p>
+    <ol class="pub"><li>Essays</li><li>Articles</li><li>Reviews</li><li>Poems</li><li>Anything that needs writing</li></ol>
+    <p class="lbl mono" style="margin-top:34px"><i class="lz"></i>WRITTEN IN</p>
+    <p class="langs">English · Français · <span class="ar">العربية</span></p>
    </div>
   </div>
  </section>
 
  <section class="callout" id="submit">
-  <div class="kab light" aria-hidden="true"></div>
   <div class="wrap callin">
    <div><h2 class="ch">Open for submissions.</h2>
    <p class="cl">Essays, poems, articles, anything really, in English, French or Arabic, from anywhere.</p></div>
